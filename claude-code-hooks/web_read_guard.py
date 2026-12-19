@@ -1,4 +1,4 @@
-"""Claude Code hook: read web pages in this order: Firefox -> Exa -> Keenable -> WebFetch.
+"""Claude Code hook: read web pages in this order: browser (Firefox, else Chrome) -> Exa -> Keenable -> WebFetch.
 
 Two modes:
   python web_read_guard.py              hook mode (JSON event on stdin, from ~/.claude/settings.json)
@@ -8,11 +8,11 @@ Two modes:
 
 One script for every event (configured in ~/.claude/settings.json):
   SessionStart                              -> tell Claude the policy
-  PostToolUse/Failure firefox navigate/new  -> record "firefox tried <url>"
+  PostToolUse/Failure firefox/chrome navigate/new -> record "browser tried <url>"
   PostToolUse/Failure Bash "... exa <url>" -> record "exa tried <url>"
   PostToolUse/Failure keenable fetch        -> record "keenable tried <url>"
   PreToolUse firefox get_page_text          -> lift the 20,000-char default cap
-  PreToolUse keenable fetch_page_content    -> deny unless Firefox and Exa tried every URL;
+  PreToolUse keenable fetch_page_content    -> deny unless the browser and Exa tried every URL;
                                                otherwise lift the 20,000-char cap, drop `prompt`
   PreToolUse WebFetch / web-fetch agent     -> deny unless Keenable tried every URL
   PostToolUse/Failure keenable search       -> record a failed search (error / rate limit)
@@ -38,20 +38,28 @@ SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable sear
 MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
 MAX_PAGES = 3                # ...and requires one different page read per search, up to this many
 MIN_PAGE_CHARS = 500         # a read that returned less text than this (blank/blocked page) doesn't count
-ORDER = ["firefox", "exa", "keenable"]
+ORDER = ["browser", "exa", "keenable"]
+FF_PREFIX = "mcp__firefox-devtools__"
+CR_PREFIX = "mcp__chrome-devtools__"  # Google's chrome-devtools-mcp
+OPEN_TOOLS = {p + t for p in (FF_PREFIX, CR_PREFIX) for t in ("new_page", "navigate_page")}
+READ_TOOLS = {FF_PREFIX + "get_page_text", FF_PREFIX + "evaluate_script",
+              CR_PREFIX + "evaluate_script", CR_PREFIX + "take_snapshot"}
 
 POLICY = f"""Web search and page reading policy (set by the user via hooks):
 To search the web, use Keenable ({KSEARCH}). WebSearch is blocked by a hook unless a Keenable search
 just failed (error or rate limit), when it is allowed for 10 minutes, or Keenable is not connected.
 To read a web page (e.g. URLs found with WebSearch or Keenable search during research), use this order:
-1. Firefox (headless; skip this step if the firefox-devtools tools are not available): mcp__firefox-devtools__new_page or navigate_page with the URL, then
-   mcp__firefox-devtools__get_page_text. For infinite-scroll / "load more" pages, scroll first with
-   evaluate_script (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
-2. Only if Firefox returned an error, an empty page, a block/captcha page or clearly incomplete text:
+1. A browser, if its tools are available (Firefox first, else Chrome; neither: skip to step 2).
+   Firefox: mcp__firefox-devtools__new_page or navigate_page with the URL, then mcp__firefox-devtools__get_page_text.
+   Chrome: mcp__chrome-devtools__new_page with the URL, then mcp__chrome-devtools__evaluate_script with
+   function "() => document.body.innerText" (pass the pageId new_page reported).
+   For infinite-scroll / "load more" pages, scroll first with evaluate_script
+   (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
+2. Only if the browser returned an error, an empty page, a block/captcha page or clearly incomplete text:
    Exa via Bash: {EXA} "<url>"
 3. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
 4. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
-A hook enforces this: Keenable page fetches are blocked until Firefox and Exa tried the URL, and WebFetch
+A hook enforces this: Keenable page fetches are blocked until the browser and Exa tried the URL, and WebFetch
 and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
 Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
 (every chunk, using offset/limit), do not grep or sample it.
@@ -59,7 +67,8 @@ If you search {MIN_SEARCHES} or more times in a turn, read at least one differen
 before answering: a hook sends you back once if you answer mostly from search snippets."""
 
 HOW = {
-    "firefox": "Firefox first: mcp__firefox-devtools__navigate_page then get_page_text",
+    "browser": "Browser first: Firefox (mcp__firefox-devtools__navigate_page then get_page_text) or, without "
+               "Firefox, Chrome (mcp__chrome-devtools__new_page then evaluate_script returning document.body.innerText)",
     "exa": 'Exa next: %s "{u}"' % EXA,
     "keenable": f"Keenable next: {KEENABLE} with this URL",
 }
@@ -131,30 +140,30 @@ def missing_steps(sid, urls, needed):
     s = load(sid)
     lines = []
     for u in urls:
-        todo = next((k for k in needed if norm(u) not in s.get(k, [])), None)
+        todo = next((k for k in needed if norm(u) not in s.get(k, []) + (s.get("firefox", []) if k == "browser" else [])), None)
         if todo:
             lines.append(f"- {u}: " + HOW[todo].format(u=u))
     if not lines:
         return None
-    return ("Blocked by the user's web-reading hook: read pages with Firefox, then Exa, then Keenable, "
+    return ("Blocked by the user's web-reading hook: read pages with a browser (Firefox or Chrome), then Exa, then Keenable, "
             "and WebFetch only after all three failed.\n" + "\n".join(lines))
 
 
-FF_PREFIX = "mcp__firefox-devtools__"
 CONN = {  # state key -> (is this one of its tool names?, substring of its MCP server name)
     "kconn": (lambda n: n == KSEARCH, "keenable"),
     "fconn": (lambda n: n.startswith(FF_PREFIX), "firefox"),
+    "cconn": (lambda n: n.startswith(CR_PREFIX), "chrome-devtools"),
 }
 
 
 def mcp_connected(transcript_path, s, key):
     """True/False from the session transcript's deferred_tools_delta entries (tool names added/removed,
     failed MCP servers); None if it can't tell. Scans only what was appended since the last call
-    (offset and result cached in the session state `s` under `key`: "kconn" Keenable, "fconn" Firefox)."""
+    (offset and result cached in the session state `s` under `key`: "kconn" Keenable, "fconn" Firefox, "cconn" Chrome)."""
     if not transcript_path:
         return None
     is_tool, server = CONN[key]
-    needle = KSEARCH if key == "kconn" else FF_PREFIX
+    needle = {"kconn": KSEARCH, "fconn": FF_PREFIX, "cconn": CR_PREFIX}[key]
     cache = s.get(key) or {}
     status, offset = cache.get("status"), cache.get("offset", 0)
     try:
@@ -189,13 +198,14 @@ def mcp_connected(transcript_path, s, key):
 
 
 def read_order(sid, d, needed):
-    """`needed` without Firefox when its MCP tools aren't connected in this session (nothing to try)."""
-    if "firefox" not in needed:
+    """`needed` without the browser step when neither Firefox's nor Chrome's MCP tools are connected in this
+    session (nothing to try)."""
+    if "browser" not in needed:
         return needed
     s = load(sid)
-    connected = mcp_connected(d.get("transcript_path"), s, "fconn")
+    connected = any([mcp_connected(d.get("transcript_path"), s, k) for k in ("fconn", "cconn")])
     save(sid, s)
-    return needed if connected is True else [k for k in needed if k != "firefox"]
+    return needed if connected else [k for k in needed if k != "browser"]
 
 
 # a command that actually runs the Exa fetch or a download: at the start of a line or after ; & | do then
@@ -205,7 +215,7 @@ READ_CMD_RE = re.compile(_CMD_START + r"(?:python\S*\s+\"?[^\"\n]*web_read_guard
                          r"|(?:curl|wget|Invoke-WebRequest|iwr)\s)", re.I | re.M)
 STOP_REASON = ("You searched the web {n} times this turn but read {r} different page(s) in full; {m} are required "
                "(one per search, up to {cap}), so the answer rests too much on search snippets. Before answering, "
-               "read more of the main sources (Firefox first, per the reading policy). If snippets really are enough "
+               "read more of the main sources (browser first, per the reading policy). If snippets really are enough "
                "for this question (e.g. a one-line fact), say so in your answer and finish.")
 
 
@@ -276,17 +286,17 @@ def too_short(u):
 
 
 def pages_read(uses):
-    """Distinct pages read in these tool calls (oldest first). Firefox: the page open when get_page_text or
-    evaluate_script ran. Exa/curl/wget: each URL in the command (a command with none counts as one page).
+    """Distinct pages read in these tool calls (oldest first). Firefox/Chrome: the page open when get_page_text,
+    evaluate_script or take_snapshot ran. Exa/curl/wget: each URL in the command (a command with none counts as one page).
     Reads that returned less than MIN_PAGE_CHARS of text are skipped."""
     pages, ff_page = set(), None
     for k, u in enumerate(uses):
         n, i = u.get("name", ""), u.get("input") or {}
-        if n in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and i.get("url"):
+        if n in OPEN_TOOLS and i.get("url"):
             ff_page = norm(i["url"])
         elif too_short(u):
             continue
-        elif n in ("mcp__firefox-devtools__get_page_text", "mcp__firefox-devtools__evaluate_script"):
+        elif n in READ_TOOLS:
             pages.add(ff_page or "firefox-page")
         elif n == KEENABLE:
             pages.update(norm(x) for x in keenable_urls(i))
@@ -327,7 +337,7 @@ def note_turn(sid, d, tool, ti):
     t = turn_state(s, pid)
     if tool in (KSEARCH, "WebSearch"):
         t["searches"] += 1
-    elif tool in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and ti.get("url"):
+    elif tool in OPEN_TOOLS and ti.get("url"):
         s["ff_page"] = norm(ti["url"])
     elif ev_ok(d):
         new = pages_read([{"name": tool, "input": ti, "_chars": result_chars(d.get("tool_response"))}])
@@ -370,8 +380,8 @@ def main():
 
     elif ev in ("PostToolUse", "PostToolUseFailure"):
         note_turn(sid, d, tool, ti)
-        if tool.startswith("mcp__firefox-devtools__") and ti.get("url"):
-            record(sid, "firefox", [ti["url"]])
+        if tool in OPEN_TOOLS and ti.get("url"):
+            record(sid, "browser", [ti["url"]])
         elif tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
             record(sid, "exa", URL_RE.findall(ti["command"]))
         elif tool == KEENABLE:
@@ -404,7 +414,7 @@ def main():
                 # default cap is 20,000 chars; Claude Code saves results over 25k tokens to a file itself
                 out("allow", "web_read_guard: full page text", {**ti, "maxLength": FULL})
         elif tool == KEENABLE:
-            why = missing_steps(sid, keenable_urls(ti), read_order(sid, d, ["firefox", "exa"]))
+            why = missing_steps(sid, keenable_urls(ti), read_order(sid, d, ["browser", "exa"]))
             if why:
                 out("deny", why)
             else:

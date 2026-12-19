@@ -58,7 +58,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__firefox-devtools__get_page_text|mcp__firefox-devtools__evaluate_script|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages|WebSearch|WebFetch|Agent|Task",
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__firefox-devtools__get_page_text|mcp__firefox-devtools__evaluate_script|mcp__chrome-devtools__navigate_page|mcp__chrome-devtools__new_page|mcp__chrome-devtools__evaluate_script|mcp__chrome-devtools__take_snapshot|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages|WebSearch|WebFetch|Agent|Task",
         "hooks": [
           {
             "type": "command",
@@ -101,7 +101,7 @@
     ],
     "PostToolUseFailure": [
       {
-        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__firefox-devtools__get_page_text|mcp__firefox-devtools__evaluate_script|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages|WebSearch|WebFetch|Agent|Task",
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__firefox-devtools__get_page_text|mcp__firefox-devtools__evaluate_script|mcp__chrome-devtools__navigate_page|mcp__chrome-devtools__new_page|mcp__chrome-devtools__evaluate_script|mcp__chrome-devtools__take_snapshot|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages|WebSearch|WebFetch|Agent|Task",
         "hooks": [
           {
             "type": "command",
@@ -149,7 +149,11 @@
       "mcp__firefox-devtools__new_page",
       "mcp__firefox-devtools__navigate_page",
       "mcp__firefox-devtools__get_page_text",
-      "mcp__firefox-devtools__evaluate_script"
+      "mcp__firefox-devtools__evaluate_script",
+      "mcp__chrome-devtools__new_page",
+      "mcp__chrome-devtools__navigate_page",
+      "mcp__chrome-devtools__evaluate_script",
+      "mcp__chrome-devtools__take_snapshot"
     ]
   }
 }

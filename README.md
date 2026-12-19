@@ -4,7 +4,7 @@ Benchmarks of web search and page-reading tools, and Claude Code hooks that appl
 
 - this page: page-reading benchmark (which tool returns a web page's full content)
 - [`search/`](search/README.md): search benchmark (Claude Code WebSearch vs Keenable search)
-- [`claude-code-hooks/`](claude-code-hooks/README.md): hooks that make Claude Code use the winners (Keenable search; Firefox → Exa → Keenable → WebFetch for reading)
+- [`claude-code-hooks/`](claude-code-hooks/README.md): hooks that make Claude Code use the winners (Keenable search; browser (Firefox or Chrome) → Exa → Keenable → WebFetch for reading)
 
 # Page-reading benchmark: does the tool return the whole page?
 
