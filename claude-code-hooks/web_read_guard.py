@@ -1,6 +1,8 @@
 """Claude Code hook: Keenable search, and an enforced order for reading web pages. Two read orders (WEB_READ_FIRST):
-  browser  (default) browser (Firefox, else Chrome) -> Exa -> Keenable -> WebFetch. Claude gets the page itself.
-  webfetch WebFetch first; when WebFetch fails on a site, browser -> Exa -> Keenable, and the host is remembered
+  browser  (default) browser (Firefox, else Chrome) -> Exa -> Firecrawl -> Keenable -> WebFetch. Claude gets the
+           page itself.
+  webfetch WebFetch first; when WebFetch fails on a site, browser -> Exa -> Firecrawl -> Keenable, and the host is
+           remembered
            with the tool that worked, so later reads of that site start there. Cheaper: pages stay out of context.
 Set it with WEB_READ_FIRST=webfetch in the environment or in .env next to this script.
 
@@ -9,18 +11,20 @@ Two modes:
   python web_read_guard.py exa <url>... fetch full page text via Exa /contents (EXA_API_KEY in ./.env),
                                         or without a key via Exa's hosted MCP server (web_fetch_exa, all chunks);
                                         pages over 20,000 chars are saved to a temp file whose path is printed
+  python web_read_guard.py firecrawl <url>... page markdown via Firecrawl /v2/scrape: keyless (free, daily per-IP
+                                        cap), or FIRECRAWL_API_KEY in ./.env; same output as exa
 
 One script for every event (configured in ~/.claude/settings.json):
   SessionStart                              -> tell Claude the policy
   PostToolUse/Failure WebFetch / web-fetch agent -> record "webfetch tried <url>"
   PostToolUse/Failure firefox/chrome navigate/new -> record "browser tried <url>"
-  PostToolUse/Failure Bash "... exa <url>" -> record "exa tried <url>"
+  PostToolUse/Failure Bash "... exa|firecrawl <url>" -> record "exa|firecrawl tried <url>"
   PostToolUse/Failure keenable fetch        -> record "keenable tried <url>"
      ...each of the last three, after the URL's first step was tried this session -> learn "<host>: use this tool"
-  PreToolUse firefox/chrome navigate/new, Bash exa -> deny until WebFetch tried the URL (not on learned hosts,
+  PreToolUse firefox/chrome navigate/new, Bash exa/firecrawl -> deny until WebFetch tried the URL (not on learned hosts,
                                                local/private addresses or non-http URLs)
   PreToolUse firefox get_page_text          -> lift the 20,000-char default cap
-  PreToolUse keenable fetch_page_content    -> deny unless the browser and Exa tried every URL;
+  PreToolUse keenable fetch_page_content    -> deny unless the browser, Exa and Firecrawl tried every URL;
                                                otherwise lift the 20,000-char cap, drop `prompt`
   PreToolUse WebFetch / web-fetch agent     -> on a learned host, deny until the learned tool and the steps
                                                after it were tried; elsewhere allow (WebFetch is the first step)
@@ -40,6 +44,8 @@ HOOKS = os.path.dirname(SELF)
 STATE = os.path.join(HOOKS, "state")
 PY = "python" if sys.platform == "win32" else "python3"  # must match the `if` filters in settings.json
 EXA = '%s "%s" exa' % (PY, SELF)
+FIRECRAWL = '%s "%s" firecrawl' % (PY, SELF)
+SCRIPT_RE = re.compile(r"web_read_guard\.py\"?\s+(exa|firecrawl)\s")  # Claude running a read step of this script
 INLINE_MAX = 20000
 FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")
@@ -66,7 +72,8 @@ def setting(name, default=None):
 
 
 FIRST = "webfetch" if (setting("WEB_READ_FIRST", "browser") or "").lower() == "webfetch" else "browser"
-ORDER = ["webfetch", "browser", "exa", "keenable"] if FIRST == "webfetch" else ["browser", "exa", "keenable", "webfetch"]
+ORDER = (["webfetch", "browser", "exa", "firecrawl", "keenable"] if FIRST == "webfetch"
+         else ["browser", "exa", "firecrawl", "keenable", "webfetch"])
 SITES = os.path.join(HOOKS, "sites.json")
 SITE_DAYS = 30               # a learned host goes back to WebFetch first after this many days
 FF_PREFIX = "mcp__firefox-devtools__"
@@ -85,9 +92,10 @@ READ_STEPS = {
    (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
 2. Only if the browser returned an error, an empty page, a block/captcha page or clearly incomplete text:
    Exa via Bash: {EXA} "<url>"
-3. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
-4. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
-A hook enforces this: Keenable page fetches are blocked until the browser and Exa tried the URL, and WebFetch
+3. Only if Exa also failed (error, block page, missing content): Firecrawl via Bash: {FIRECRAWL} "<url>"
+4. Only if Firecrawl also failed: Keenable {KEENABLE}, one URL per call.
+5. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
+A hook enforces this: Keenable page fetches are blocked until the browser, Exa and Firecrawl tried the URL, and WebFetch
 and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
 """,
     "webfetch": f"""To read a web page (e.g. URLs found with WebSearch or Keenable search during research):
@@ -104,9 +112,10 @@ and the web-fetch agent are blocked until Keenable tried it. Keenable search (se
    (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
 3. Only if the browser returned an error, an empty page, a block/captcha page or clearly incomplete text:
    Exa via Bash: {EXA} "<url>"
-4. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
-A hook enforces this: the browser and Exa are blocked for a URL until WebFetch tried it, and Keenable page
-fetches until the browser and Exa did. It remembers sites where WebFetch didn't work (it saw you move on to
+4. Only if Exa also failed (error, block page, missing content): Firecrawl via Bash: {FIRECRAWL} "<url>"
+5. Only if Firecrawl also failed: Keenable {KEENABLE}, one URL per call.
+A hook enforces this: the browser, Exa and Firecrawl are blocked for a URL until WebFetch tried it, and Keenable
+page fetches until the browser, Exa and Firecrawl did. It remembers sites where WebFetch didn't work (it saw you move on to
 another tool for the same URL) and there sends you straight to the tool used instead. Local and private
 addresses are not affected, nor is Keenable search (search_web_pages).
 """,
@@ -126,6 +135,7 @@ HOW = {
                "Firefox (mcp__firefox-devtools__navigate_page then get_page_text) or, without "
                "Firefox, Chrome (mcp__chrome-devtools__new_page then evaluate_script returning document.body.innerText)",
     "exa": ('Exa next: ' if FIRST == "browser" else 'Exa: ') + '%s "{u}"' % EXA,
+    "firecrawl": ('Firecrawl next: ' if FIRST == "browser" else 'Firecrawl: ') + '%s "{u}"' % FIRECRAWL,
     "keenable": ("Keenable next: " if FIRST == "browser" else "Keenable: ") + f"{KEENABLE} with this URL",
 }
 
@@ -220,9 +230,9 @@ def chain(u, sites, browser=True):
 
 def required(c, tool):
     """Steps that must have been tried before `tool` ("webfetch" or "keenable") in chain `c`. Keenable needs only
-    the browser and Exa: a read that skipped WebFetch (exact text needed) may go on down the chain."""
+    the browser, Exa and Firecrawl: a read that skipped WebFetch (exact text needed) may go on down the chain."""
     if tool == "keenable":
-        return [k for k in ("browser", "exa") if k in c[:c.index("keenable")]]
+        return [k for k in ("browser", "exa", "firecrawl") if k in c[:c.index("keenable")]]
     return c[:c.index(tool)]
 
 
@@ -244,10 +254,10 @@ def missing_steps(sid, urls, tool, browser=True):
         return None
     if FIRST == "browser":
         head = ("Blocked by the user's web-reading hook: read pages with a browser (Firefox or Chrome), then Exa, "
-                "then Keenable, and WebFetch only after all three failed.")
+                "then Firecrawl, then Keenable, and WebFetch only after all four failed.")
     else:
         head = ("Blocked by the user's web-reading hook: WebFetch first, then a browser (Firefox or Chrome), Exa, "
-                "Keenable; sites where WebFetch failed start at the tool that worked there.")
+                "Firecrawl, Keenable; sites where WebFetch failed start at the tool that worked there.")
     return head + "\n" + "\n".join(lines)
 
 
@@ -357,10 +367,10 @@ def has_browser(sid, d):
     return connected
 
 
-# a command that actually runs the Exa fetch or a download: at the start of a line or after ; & | do then
+# a command that actually runs the Exa or Firecrawl fetch or a download: at the start of a line or after ; & | do then
 # (not the same words inside quoted text, e.g. a test script)
 _CMD_START = r"(?:^|[;&|]|\bdo\b|\bthen\b)\s*"
-READ_CMD_RE = re.compile(_CMD_START + r"(?:python\S*\s+\"?[^\"\n]*web_read_guard\.py\"?\s+exa\s"
+READ_CMD_RE = re.compile(_CMD_START + r"(?:python\S*\s+\"?[^\"\n]*web_read_guard\.py\"?\s+(?:exa|firecrawl)\s"
                          r"|(?:curl|wget|Invoke-WebRequest|iwr)\s)", re.I | re.M)
 STOP_REASON = ("You searched the web {n} times this turn but read {r} different page(s) in full; {m} are required "
                "(one per search, up to {cap}), so the answer rests too much on search snippets. Before answering, "
@@ -413,7 +423,7 @@ def is_search(u):
 
 def result_chars(res):
     """Size of the page text a read returned. Uses the tools' own counts where they print one: Firefox
-    "[full content, N chars]", the Exa command's "chars: N" (also when it saved the page to a file)."""
+    "[full content, N chars]", the Exa/Firecrawl command's "chars: N" (also when it saved the page to a file)."""
     if isinstance(res, dict):
         res = res.get("content", res.get("result", res.get("stdout", json.dumps(res))))
     if isinstance(res, list):
@@ -429,14 +439,14 @@ def too_short(u):
     so their output size says nothing and they are never too short)."""
     if "_chars" not in u:
         return False
-    if u.get("name") in ("Bash", "PowerShell") and "exa" not in (u.get("input") or {}).get("command", ""):
+    if u.get("name") in ("Bash", "PowerShell") and not SCRIPT_RE.search((u.get("input") or {}).get("command", "")):
         return False
     return u["_chars"] < MIN_PAGE_CHARS
 
 
 def pages_read(uses):
     """Distinct pages read in these tool calls (oldest first). Firefox/Chrome: the page open when get_page_text,
-    evaluate_script or take_snapshot ran. Exa/curl/wget: each URL in the command (a command with none counts as one page).
+    evaluate_script or take_snapshot ran. Exa/Firecrawl/curl/wget: each URL in the command (a command with none counts as one page).
     Reads that returned less than MIN_PAGE_CHARS of text are skipped."""
     pages, ff_page = set(), None
     for k, u in enumerate(uses):
@@ -532,8 +542,8 @@ def main():
         kind, urls = None, []
         if tool in OPEN_TOOLS and ti.get("url"):
             kind, urls = "browser", [ti["url"]]
-        elif tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
-            kind, urls = "exa", URL_RE.findall(ti["command"])
+        elif tool in ("Bash", "PowerShell") and SCRIPT_RE.search(ti.get("command") or ""):
+            kind, urls = SCRIPT_RE.search(ti["command"]).group(1), URL_RE.findall(ti["command"])
         elif tool == KEENABLE:
             kind, urls = "keenable", keenable_urls(ti)
         elif tool == "WebFetch" and ti.get("url"):
@@ -571,8 +581,9 @@ def main():
             if why:
                 out("deny", why)
             return
-        if tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
-            why = webfetch_first(sid, URL_RE.findall(ti["command"]), "Exa")
+        if tool in ("Bash", "PowerShell") and SCRIPT_RE.search(ti.get("command") or ""):
+            step = SCRIPT_RE.search(ti["command"]).group(1)
+            why = webfetch_first(sid, URL_RE.findall(ti["command"]), "Exa" if step == "exa" else "Firecrawl")
             if why:
                 out("deny", why)
             return
@@ -613,14 +624,14 @@ def exa_key():
     return None  # no key: exa() uses Exa's hosted MCP server, which needs none
 
 
-def exa_print(title, url, text):
+def page_print(title, url, text):
     import hashlib, tempfile
     from pathlib import Path
     head = f"## {title or ''}\nURL: {url}\nchars: {len(text)}\n"
     if len(text) <= INLINE_MAX:
         print(head + "\n" + text + "\n")
         return
-    out_dir = Path(tempfile.gettempdir()) / "exa_pages"
+    out_dir = Path(tempfile.gettempdir()) / "web_pages"
     out_dir.mkdir(exist_ok=True)
     f = out_dir / (hashlib.sha1((url or "").encode()).hexdigest()[:12] + ".md")
     f.write_text(f"# {title or ''}\nURL: {url}\n\n{text}", encoding="utf-8")
@@ -673,7 +684,7 @@ def exa(urls):
             if err:
                 print(f"## {u}\nEXA FAILED: {err}\n")
             else:
-                exa_print(page[0], u, page[1])
+                page_print(page[0], u, page[1])
         return
     import requests
     r = requests.post("https://api.exa.ai/contents", timeout=90,
@@ -686,17 +697,38 @@ def exa(urls):
         if st.get("status") != "success":
             print(f"## {st.get('id')}\nEXA FAILED: {json.dumps(st.get('error') or st)}\n")
     for x in data.get("results", []):
-        exa_print(x.get("title"), x.get("url"), x.get("text") or "")
+        page_print(x.get("title"), x.get("url"), x.get("text") or "")
     if not data.get("results") and not data.get("statuses"):
         print("EXA returned no results")
 
 
+def firecrawl(urls):
+    """Page markdown via Firecrawl /v2/scrape. Without FIRECRAWL_API_KEY it runs keyless: free, capped per IP per
+    day (429 when used up). The Authorization header must be left out entirely to be keyless."""
+    import requests
+    key = setting("FIRECRAWL_API_KEY")
+    headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {key}"} if key else {})}
+    for u in urls:
+        try:
+            r = requests.post("https://api.firecrawl.dev/v2/scrape", timeout=90, headers=headers,
+                              json={"url": u, "formats": ["markdown"]})
+            d = r.json()
+        except Exception as e:
+            print(f"## {u}\nFIRECRAWL FAILED: {e}\n")
+            continue
+        if r.status_code != 200 or not d.get("success"):
+            print(f"## {u}\nFIRECRAWL FAILED: HTTP {r.status_code}: {str(d.get('error') or d)[:300]}\n")
+            continue
+        data = d.get("data") or {}
+        page_print((data.get("metadata") or {}).get("title"), u, data.get("markdown") or "")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        if sys.argv[1] != "exa" or len(sys.argv) < 3:
+        if sys.argv[1] not in ("exa", "firecrawl") or len(sys.argv) < 3:
             sys.exit(__doc__)
         sys.stdout.reconfigure(encoding="utf-8")
-        exa(sys.argv[2:])
+        (exa if sys.argv[1] == "exa" else firecrawl)(sys.argv[2:])
         sys.exit(0)
     try:
         main()

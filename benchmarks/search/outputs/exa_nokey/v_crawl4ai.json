@@ -1,0 +1,48 @@
+{
+ "results": [
+  {
+   "title": "Release v0.9.6",
+   "url": "https://github.com/unclecode/crawl4ai/releases/tag/v0.9.6"
+  },
+  {
+   "title": "Crawl4AI v0.9.6",
+   "url": "https://pypi.org/project/Crawl4AI/"
+  },
+  {
+   "title": "unclecode/crawl4ai",
+   "url": "https://github.com/unclecode/crawl4ai/"
+  },
+  {
+   "title": "Releases · unclecode/crawl4ai · GitHub",
+   "url": "https://github.com/unclecode/crawl4ai/releases"
+  },
+  {
+   "title": "CHANGELOG.md",
+   "url": "https://github.com/unclecode/crawl4ai/blob/HEAD/CHANGELOG.md"
+  },
+  {
+   "title": "piwheels - Crawl4AI",
+   "url": "https://www.piwheels.org/project/crawl4ai/"
+  },
+  {
+   "title": "crawl4ai 0.9.5 | Snyk",
+   "url": "https://security.snyk.io/package/pip/crawl4ai/0.9.5"
+  },
+  {
+   "title": "unclecode/crawl4ai - Docker Image",
+   "url": "https://hub.docker.com/r/unclecode/crawl4ai"
+  },
+  {
+   "title": "Crawl4AI — PyPI Stats",
+   "url": "https://pypistats.com/packages/crawl4ai"
+  },
+  {
+   "title": "Crawl4AI: Web Scraping | Open Source Tools",
+   "url": "https://www.open-source-tools.com/crawl4ai-web-crawler"
+  }
+ ],
+ "text": "Title: Release v0.9.6\nURL: https://github.com/unclecode/crawl4ai/releases/tag/v0.9.6\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Release v0.9.6\n\n- Tag: v0.9.6\n- Repository: unclecode/crawl4ai\n- Published: 2026-11-20T09:46:52Z\n- Author: github-actions[bot]\n\n---\n\n## 🎉 Crawl4AI v0.9.6 Released!\n\n### 📦 Installation\n\n**PyPI:**\n```bash\npip install crawl4ai==0.9.6\n```\n\n**Docker:**\n```bash\ndocker pull unclecode/crawl4ai:0.9.6\ndocker pull unclecode/crawl4ai:latest\n```\n\n**Note:** Docker images are being built and will be available shortly.\nCheck the Docker Release workflow for build status.\n\n### 📝 What's Changed\nSee CHANGELOG.md for details.\n\n---\n\nTitle: Crawl4AI v0.9.6\nURL: https://pypi.org/project/Crawl4AI/\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Crawl4AI v0.9.6\n\n🚀🤖 Crawl4AI: Open-source LLM Friendly Web Crawler & scraper\n\n- Author: Unclecode\n- Author email: Unclecode <unclecode@kidocode.com>\n- License: Apache-2.0\n- Python: >=3.10\n- Homepage: https://github.com/unclecode/crawl4ai\n- Package URL: https://pypi.org/project/Crawl4AI/\n\n## Project URLs\n\n- Homepage: https://github.com/unclecode/crawl4ai\n\n...\n\n## Version History\n\n| Version | Uploaded | Type | Yanked |\n| --- | --- | --- | --- |\n| 0.9.6 | 2026-11-20T09:46:46.814093Z | sdist | no |\n| 0.9.5 | 2026-10-14T10:25:32.935811Z | sdist | no |\n| 0.9.4 | 2026-09-23T12:14:49.422318Z | sdist | no |\n| 0.9.3 | 2026-08-31T11:34:09.028686Z | sdist | no |\n\n...\n\n## Run Crawl4AI yourself\n\n**Latest: v0.9.6 (20 Nov 2026)** · all releases →\n\n```bash\npip install -U crawl4ai\ncrawl4ai-setup        # installs the browser, once\n```\n\n...\n\n```\n\n---\n\nTitle: unclecode/crawl4ai\nURL: https://github.com/unclecode/crawl4ai/\nPublished: N/A\nAuthor: N/A\nHighlights:\n## Run Crawl4AI yourself\n\n**Latest: v0.9.6 (20 Nov 2026)** · all releases →\n\n```bash\npip install -U crawl4ai\ncrawl4ai-setup        # installs the browser, once\n```\n\n```python\nimport asyncio\n\n...\n\nasync def main():\n    async\n\n...\n\nprint(result.markdown)\n\n---\n\nTitle: Releases · unclecode/crawl4ai · GitHub\nURL: https://github.com/unclecode/crawl4ai/releases\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Releases\n\n## Release v0.9.6\n\nRelease v0.9.6\n\ngithub-actions released this \n\n 20 Nov 09:46 \n\n v0.9.6 \n\n `7fc14a5` \n\n## 🎉 Crawl4AI v0.9.6 Released!\n\n### 📦 Installation\n\nPyPI:\n\n```\npip install crawl4ai==0.9.6\n```\n\nDocker:\n\n```\ndocker pull unclecode/crawl4ai:0.9.6\ndocker pull unclecode/crawl4ai:latest\n```\n\nNote: Docker images are being built and will be available shortly. Check the Docker Release workflow for build status.\n\n### 📝 What's Changed\n\nSee CHANGELOG.md for details.\n\n---\n\nTitle: CHANGELOG.md\nURL: https://github.com/unclecode/crawl4ai/blob/HEAD/CHANGELOG.md\nPublished: N/A\nAuthor: N/A\nHighlights:\n## [0.9.6] - 2026-11-20\n\n0.9.6 is a security release. It closes eleven coordinated-disclosure advisories. Nine are in the Docker server: one more SSRF path, a browser context and declarative hooks shared between API callers, a list-form bypass of the 0.9.5 ReDoS fix, unchecked markdown options, a request-size limit that skipped chunked bodies, a TLS fetch that blocked the event loop, an uncapped `screenshot_wait_for`, and a monitor leak. Two reach the library too: unbounded sitemap index following in the URL seeder, and dependency floors that allowed a vulnerable Brotli decoder. It also ships the bug fixes that landed on `develop` since 0.9.5. Users who self-host the Docker server should upgrade.\n\nGHSA ids are filled in when the advisories are drafted.\n\n...\n\n## [0.9.5] - 2026-10-14\n\n---\n\nTitle: piwheels - Crawl4AI\nURL: https://www.piwheels.org/project/crawl4ai/\nPublished: N/A\nAuthor: N/A\nHighlights:\n### Releases\n\n| Version | Released | Bookworm Python 3.11 | Trixie Python 3.13 | Files |\n| --- | --- | --- | --- | --- |\n| 0.9.6 | 2026-11-20 | | | |\n| crawl4ai-0.9.6-py3-none-any.whl (491 KB) | | | | |\n| 0.9.5 | 2026-10-14 | | | |\n|\n\n---\n\nTitle: crawl4ai 0.9.5 | Snyk\nURL: https://security.snyk.io/package/pip/crawl4ai/0.9.5\nPublished: N/A\nAuthor: N/A\nHighlights:\ncrawl4ai 0.9.5 | Snyk\n\n# crawl4ai@0.9.5\n\n## 🚀🤖 Crawl4AI: Open-source LLM Friendly Web Crawler & scraper\n\n### latest version\n\n0.9.6\n\n### first published\n\n2 years ago\n\n### latest version published\n\n23 days ago\n\n### licenses detected\n\n- Apache-2.0\n\n[0.6.0rc1,\n\n---\n\nTitle: unclecode/crawl4ai - Docker Image\nURL: https://hub.docker.com/r/unclecode/crawl4ai\nPublished: N/A\nAuthor: N/A\nHighlights:\n##\n\n...\n\n```bash\n\n...\n\ndocker run -d -p 11235:11235 --name crawl4ai --shm-size=1g \\\n  -e CRAWL4AI_API_TOKEN=\"$CRAWL4AI_API_TOKEN\" \\\n  unclecode/crawl4ai:latest\n\n...\n\nImages are multi-arch (`amd64`, `arm64`). Tags: `latest`, or a version such as `0.9.6`.\n\n---\n\nTitle: Crawl4AI — PyPI Stats\nURL: https://pypistats.com/packages/crawl4ai\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Crawl4AI\n\n🚀🤖 Crawl4AI: Open-source LLM Friendly Web Crawler & scraper\n\nv0.9.6 by Unclecode Apache-2.0\n\n$ pip install Crawl4AI\n\n...\n\nBased on latest version 0.9.6. If you're running an older version, check OSV for your specific version.\n\n...\n\n### Package Info\n\nLatest Version\n: 0.9.6\n\nAuthor\n: Unclecode\n\nLicense\n: Apache-2.0\n\nFirst Release\n: 2024-09-25\n\n---\n\nTitle: Crawl4AI: Web Scraping | Open Source Tools\nURL: https://www.open-source-tools.com/crawl4ai-web-crawler\nPublished: 2026-12-01T00:00:00.000Z\nAuthor: Kornel Dubieniecki\nHighlights:\n# Crawl4AI\n\n...\n\nCrawl4AI is built in Python, distributed under the Apache License 2.0, 88.3k GitHub stars from 100 contributors, latest release v0.9.6. \n\n Updated Dec 1, 2026\n\n...\n\nStats refreshed on Dec 2, 2026 \n\nLanguage\n\nPython\n\nLatest Release\n\nv0.9.6",
+ "seconds": 0.64,
+ "error": null,
+ "query": "crawl4ai latest version"
+}

@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "chrome-devtools-mcp npm package Security Report | OX.Radar",
+   "url": "https://www.ox.security/ox-radar/npm/chrome-devtools-mcp/",
+   "snippet": "Latest version: v1.16.0 Overview. Releases: 10 versions; the latest was published on 9 Dec 2026. Findings: No rules fired in version 1.16.0."
+  },
+  {
+   "title": "chrome-devtools-mcp/CONTRIBUTING.md at main",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/CONTRIBUTING.md",
+   "snippet": "To release a new version, search for a PR titled chore(main): release chrome-devtools-mcp and review, test, and land it. The npm version is currently used for ..."
+  },
+  {
+   "title": "ChromeDevTools/chrome-devtools-mcp",
+   "url": "https://gitcode.com/GitHub_Trending/chr/chrome-devtools-mcp",
+   "snippet": "Using chrome-devtools-mcp@latest ensures that your MCP client will always use the latest version of the Chrome DevTools MCP server."
+  },
+  {
+   "title": "mcp-b/extension-tools",
+   "url": "https://www.npmjs.com/package/@mcp-b/extension-tools",
+   "snippet": "Overview. This package provides a comprehensive set of tool classes that expose Chrome Extension APIs through the Model Context Protocol (MCP)."
+  },
+  {
+   "title": "AGENTS.md - ChromeDevTools/chrome-devtools-mcp",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/AGENTS.md",
+   "snippet": "Chrome DevTools for coding agents. This directory contains the chrome-devtools-mcp MCP server and CLI inside devtools-frontend . Run npm run commands"
+  },
+  {
+   "title": "chrome-devtools-mcp-for-extension",
+   "url": "https://www.jsdelivr.com/package/npm/chrome-devtools-mcp-for-extension",
+   "snippet": "A free, fast, and reliable CDN for chrome-devtools-mcp-for-extension. MCP server for Chrome extension development with Web Store automation. Version 0.26.3 ..."
+  },
+  {
+   "title": "next-devtools-mcp",
+   "url": "https://www.npmjs.com/package/next-devtools-mcp?ref=explainx",
+   "snippet": "Latest version: 0.4.2, last published: a day ago. next-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like ..."
+  },
+  {
+   "title": "next-devtools-mcp",
+   "url": "https://www.npmjs.com/package/next-devtools-mcp?ref=agentbuffs.com",
+   "snippet": "Latest version: 0.4.2, last published: 10 days ago. next-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like ..."
+  },
+  {
+   "title": "npmrc - ChromeDevTools/chrome-devtools-mcp",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/.npmrc",
+   "snippet": "Chrome DevTools for coding agents. Contribute to ChromeDevTools/chrome-devtools-mcp development by creating an account on GitHub."
+  },
+  {
+   "title": "[AskJS] what makes NPM less secure than other package providers? : r/javascript",
+   "url": "https://www.reddit.com/r/javascript/comments/1nkw6gr/askjs_what_makes_npm_less_secure_than_other/",
+   "snippet": "After shai halud, I find myself wondering what it is that makes NPM less secure than, say, maven? Based on what I know, stealing publishing credentials ..."
+  }
+ ],
+ "text": "chrome-devtools-mcp npm package Security Report | OX.Radar\nLatest version: v1.16.0 Overview. Releases: 10 versions; the latest was published on 9 Dec 2026. Findings: No rules fired in version 1.16.0.\nchrome-devtools-mcp/CONTRIBUTING.md at main\nTo release a new version, search for a PR titled chore(main): release chrome-devtools-mcp and review, test, and land it. The npm version is currently used for ...\nChromeDevTools/chrome-devtools-mcp\nUsing chrome-devtools-mcp@latest ensures that your MCP client will always use the latest version of the Chrome DevTools MCP server.\nmcp-b/extension-tools\nOverview. This package provides a comprehensive set of tool classes that expose Chrome Extension APIs through the Model Context Protocol (MCP).\nAGENTS.md - ChromeDevTools/chrome-devtools-mcp\nChrome DevTools for coding agents. This directory contains the chrome-devtools-mcp MCP server and CLI inside devtools-frontend . Run npm run commands\nchrome-devtools-mcp-for-extension\nA free, fast, and reliable CDN for chrome-devtools-mcp-for-extension. MCP server for Chrome extension development with Web Store automation. Version 0.26.3 ...\nnext-devtools-mcp\nLatest version: 0.4.2, last published: a day ago. next-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like ...\nnext-devtools-mcp\nLatest version: 0.4.2, last published: 10 days ago. next-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like ...\nnpmrc - ChromeDevTools/chrome-devtools-mcp\nChrome DevTools for coding agents. Contribute to ChromeDevTools/chrome-devtools-mcp development by creating an account on GitHub.\n[AskJS] what makes NPM less secure than other package providers? : r/javascript\nAfter shai halud, I find myself wondering what it is that makes NPM less secure than, say, maven? Based on what I know, stealing publishing credentials ...",
+ "seconds": 3.1,
+ "error": null,
+ "query": "chrome-devtools-mcp latest version npm"
+}

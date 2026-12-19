@@ -1,0 +1,48 @@
+{
+ "results": [
+  {
+   "title": "Claude Code changelog - Claude Code Docs",
+   "url": "https://code.claude.com/docs/en/changelog"
+  },
+  {
+   "title": "N/A",
+   "url": "https://api.github.com/repos/anthropics/claude-code/releases/latest"
+  },
+  {
+   "title": "Tags · anthropics/claude-code · GitHub",
+   "url": "https://github.com/anthropics/claude-code/tags"
+  },
+  {
+   "title": "N/A",
+   "url": "https://raw.githubusercontent.com/anthropics/claude-code/HEAD/CHANGELOG.md"
+  },
+  {
+   "title": "Claude Code changelog: latest version (2.1.353) and every release",
+   "url": "https://tesseract.dev/reports/coding-agents/claude-code/"
+  },
+  {
+   "title": "Claude Code (Latest channel) Release Notes (Latest 2.1.353)",
+   "url": "https://opennavo.com/apps/claude-code@latest/versions"
+  },
+  {
+   "title": "Claude Code versions | Terma Harness Reference",
+   "url": "https://terma.ai/harnesses/claude"
+  },
+  {
+   "title": "What's the Latest Version of Claude Code? · AI Drops",
+   "url": "https://getaidrops.com/latest"
+  },
+  {
+   "title": "claude | mise versions",
+   "url": "https://mise-tools.jdx.dev/tools/claude"
+  },
+  {
+   "title": "@anthropic-ai/claude-code - npm",
+   "url": "https://www.npmjs.com/package/%40anthropic-ai/claude-code?activeTab=versions"
+  }
+ ],
+ "text": "Title: Claude Code changelog - Claude Code Docs\nURL: https://code.claude.com/docs/en/changelog\nPublished: N/A\nAuthor: N/A\nHighlights:\nClaude Code changelog - Claude Code Docs\n\n# Claude Code changelog\n\nRelease notes for Claude Code, including new features, improvements, and bug fixes by version.\n\nThis page is generated from the CHANGELOG.md on GitHub. Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. Run `claude --version` to check your installed version.\n\n2.1.353\n\nDecember 18, 2026\n\n- Added `earlier_results` to `claude -p --output-format json`: the answers of earlier turns, when background work starts another turn\n- Added `ctrl+x d` to deny a blocked site or command and go on to the next prompt\n\n...\n\n2.1.308\n\nOctober 22, 2026\n\n---\n\nTitle: N/A\nURL: https://api.github.com/repos/anthropics/claude-code/releases/latest\nPublished: N/A\nAuthor: N/A\nHighlights:\nurl: https://api.github.com/repos/anthropics/claude-code/releases/488229910\n\n...\n\nhtml_url: https://github.com/anthropics/claude-code/releases/tag/v2.1.353\nid: 488229910\n\n...\n\nnode_id: RE_kwDON91aY84dGcwW\ntag_name: v2.1.353\ntarget_commitish: main\nname: v2.1.353\ndraft: false\nimmutable: true\nprerelease: false\ncreated_at: 2026-12-18T20:34:20Z\nupdated_at: 2026-12-18T20:34:55Z\npublished_at: 2026-12-18T20:34:55Z\n\n---\n\nTitle: Tags · anthropics/claude-code · GitHub\nURL: https://github.com/anthropics/claude-code/tags\nPublished: N/A\nAuthor: N/A\nHighlights:\nTags · anthropics/claude-code · GitHub\n\n# Tags\n\n## v2.1.353\n\n```\nchore: Update CHANGELOG.md and feed.xml\n\nFixes #73837\nFixes #81842\nFixes #85473\nFixes #89161\nFixes #93710\nFixes #96982\nFixes #99650\nFixes #100990\nFixes #101029\nFixes #102304\nFixes #102379\nFixes #103206\nFixes #103308\nFixes #105395\nFixes #110876\nFixes #114158\nFixes #115958\nFixes #118110\n```\n\n- Dec 18, 2026\n- fbe9d92 \n- zip \n- tar.gz \n- Immutable . This tag is bound to an immutable release and cannot be reused. \n- Notes \n- Downloads \n\n## v2.1.352\n\n---\n\nTitle: N/A\nURL: https://raw.githubusercontent.com/anthropics/claude-code/HEAD/CHANGELOG.md\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Changelog\n\n## 2.1.353\n\n- Skills from MCP servers are now generally available\n- Added \\`earlier_results\\` to \\`claude -p --output-format json\\`: the answers of earlier turns, when background work starts another turn\n- Added \\`ctrl+x d\\` to deny a blocked site or command and go on to the next prompt\n\n---\n\nTitle: Claude Code changelog: latest version (2.1.353) and every release\nURL: https://tesseract.dev/reports/coding-agents/claude-code/\nPublished: 2025-02-24T00:00:00.000Z\nAuthor: N/A\nHighlights:\n# Claude Code release history\n\nClaude Code, by Anthropic, has published 587 stable releases since February 24, 2025. The latest is 2.1.353, released on December 18, 2026. In the 90 days to December 19, 2026 it shipped 66 releases, a new version every day at the median over the last year.\n\nAnthropic’s coding agent for the terminal, also in VS Code, JetBrains and a desktop app: it reads a project, edits files and runs commands.\n\nCounted from the npm registry and the makers’ release notes, stable versions only, up to December 19, 2026.\n\n...\n\n| Maker | Anthropic |\n| --- | --- |\n\n...\n\n| Latest stable release | 2.1.353, December 18, 2026 |\n\n...\n\n## Every stable release\n\n587 releases, newest first. A version links to its own page when its makers published notes for it.\n\n| Version | Released | What the notes list |\n| --- | --- | --- |\n| 2.1.353 | 2026-12-18 | 79 fixes, 22 other notes, 19 changes in behaviour, 11 additions, 5 improvements and 1 removal |\n\n---\n\nTitle: Claude Code (Latest channel) Release Notes (Latest 2.1.353)\nURL: https://opennavo.com/apps/claude-code@latest/versions\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Claude Code (Latest channel) Release Notes\n\nAnthropic PBC · Anthropic’s terminal\n\n...\n\nLatest version\n\n2.1.353\n\nDec 18, 2026\n\n...\n\n1. 2.1.353 Latest Patch Dec 18, 2026\n\nGitHub Release Dec 18, 2026 20:34 UTC Added to Homebrew Dec 19, 2026 00:01 UTC\n\n---\n\nTitle: Claude Code versions | Terma Harness Reference\nURL: https://terma.ai/harnesses/claude\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Claude Code\n\nMade by Anthropic. Terma has read 130 builds of it since Jul 9, 2026.\n\nLatest\n\n2.1.353 released Dec 18, 2026\n\nTerma\n\nSupported checked on the newest build\n\nBuil\n\n...\n\n130 since Jul 9, 2026\n\nLast capture\n\nDec 19, 2026 darwin/arm64 linux/amd64\n\n---\n\nTitle: What's the Latest Version of Claude Code? · AI Drops\nURL: https://getaidrops.com/latest\nPublished: N/A\nAuthor: N/A\nHighlights:\n# What's the latest version of Claude Code?\n\nThe latest Claude Code release is\n\n2.1.353\n\nReleased December 18, 2026\n\nWhat's new in 2.1.353\n\n...\n\nVersions are synced from the official Claude Code changelog. New\n\n...\n\nRun claude --version in your terminal.\n\n---\n\nTitle: claude | mise versions\nURL: https://mise-tools.jdx.dev/tools/claude\nPublished: N/A\nAuthor: N/A\nHighlights:\naqua:anthropics/claude-code· 2.1.353· 288 versions· 2,006,188 downloads all time\n\n...\n\n## Version\n\n...\n\n| Version ↓ (288 ) | Downloads | Released |\n| --- | --- | --- |\n| 2.1.353 | – | today (Dec 18, 2026) |\n| 2.1.352 | – | yesterday (Dec 17, 2026) |\n\n---\n\nTitle: @anthropic-ai/claude-code - npm\nURL: https://www.npmjs.com/package/%40anthropic-ai/claude-code?activeTab=versions\nPublished: N/A\nAuthor: N/A\nHighlights:\n@anthropic-ai/claude-code - npm\n\n# @anthropic-ai/claude-code\n\n2.1.347 • Public • Published 7 hours ago\n\n...\n\n## Versions\n\n| Version | Downloads (Last 7 Days) | Tag |\n| --- | --- | --- |\n| 2.1.347 | 0 | latest |\n| 2.1.347 | 0 | next |\n| 2.1.345 | 84,839 | stable |",
+ "seconds": 0.7,
+ "error": null,
+ "query": "claude code latest version"
+}

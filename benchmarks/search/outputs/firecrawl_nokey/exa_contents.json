@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Exa Agent: An API for Hands-Off Web Research",
+   "url": "https://tpc-agent.exa.ai/exa-agent-an-api-for-hands-off-web-research",
+   "snippet": "Exa Agent is an API that plans and runs multi-step web research for you, returning structured, cited JSON. Effort-based pricing from $0.012 ..."
+  },
+  {
+   "title": "Exa MCP Server — Claude & AI Agents",
+   "url": "https://agentman.ai/agentskills/connections/mcp-server/exa",
+   "snippet": "The Exa MCP server gives an AI agent live search over the open web and the ability to read any URL as clean markdown. Two read-only tools ship ..."
+  },
+  {
+   "title": "Exa Search API — OpenAPI & Docs",
+   "url": "https://apis.io/apis/exa-ai/exa-ai-search-api/",
+   "snippet": "Exa Search API is one of 19 APIs that Exa publishes on the APIs.io network, described by a machine-readable OpenAPI specification. This API exposes 2 JSON ..."
+  },
+  {
+   "title": "Best web search API for agents: Exa, Parallel, Firecrawl, Crustdata",
+   "url": "https://www.youtube.com/watch?v=4OxG_FLUmFY",
+   "snippet": "The best web search API for an agent depends on what the agent does with the answer: Exa for search built for agents, Parallel for search, ..."
+  },
+  {
+   "title": "Exa Connector for AI Agents",
+   "url": "https://www.scalekit.com/connectors/exa",
+   "snippet": "Connect your research agent to Exa over MCP with API key per-user scopes, vaulted tokens and a 90-day audit trail."
+  },
+  {
+   "title": "Exa AI Review 2026 for Data Search and AI Agents",
+   "url": "https://afina.io/en/blog/exa-ai-review",
+   "snippet": "# Exa AI Review 2026 for Data Search and AI Agents\n## FAQ — Frequently Asked Questions\n### How do you retrieve a fresh page version through Exa?\nSet `maxAgeHours: 0` in the Contents API to request a live crawl instead of a cached copy."
+  },
+  {
+   "title": "Exa search - OpenClaw Community",
+   "url": "https://openclaw.cc/en/tools/exa-search",
+   "snippet": "Exa offers neural, keyword, and hybrid search modes with built-in content extraction (highlights, text, summaries). The resolved endpoint is included in the ..."
+  },
+  {
+   "title": "Developer Control Over Deep Research: How Exa Handles Sources, Structure, and Citations",
+   "url": "https://tpc-deep.exa.ai/developer-control-over-deep-research-how-exa-handles-sources-structure",
+   "snippet": "How Exa's Deep Search API gives developers control over sources, output schemas, and field-level citations at $12 per 1000 requests."
+  },
+  {
+   "title": "Exa API for AI agents: what it does well, price per call",
+   "url": "https://vaaya.ai/tools/exa",
+   "snippet": "Search by meaning with Exa, using date and domain filters and full page text. Call it through Vaaya with your existing account."
+  },
+  {
+   "title": "What is an API?",
+   "url": "https://www.redhat.com/en/topics/api/what-are-application-programming-interfaces",
+   "snippet": "API stands for application programming interface—a set of definitions and protocols to build and integrate application software."
+  }
+ ],
+ "text": "Exa Agent: An API for Hands-Off Web Research\nExa Agent is an API that plans and runs multi-step web research for you, returning structured, cited JSON. Effort-based pricing from $0.012 ...\nExa MCP Server — Claude & AI Agents\nThe Exa MCP server gives an AI agent live search over the open web and the ability to read any URL as clean markdown. Two read-only tools ship ...\nExa Search API — OpenAPI & Docs\nExa Search API is one of 19 APIs that Exa publishes on the APIs.io network, described by a machine-readable OpenAPI specification. This API exposes 2 JSON ...\nBest web search API for agents: Exa, Parallel, Firecrawl, Crustdata\nThe best web search API for an agent depends on what the agent does with the answer: Exa for search built for agents, Parallel for search, ...\nExa Connector for AI Agents\nConnect your research agent to Exa over MCP with API key per-user scopes, vaulted tokens and a 90-day audit trail.\nExa AI Review 2026 for Data Search and AI Agents\n# Exa AI Review 2026 for Data Search and AI Agents\n## FAQ — Frequently Asked Questions\n### How do you retrieve a fresh page version through Exa?\nSet `maxAgeHours: 0` in the Contents API to request a live crawl instead of a cached copy.\nExa search - OpenClaw Community\nExa offers neural, keyword, and hybrid search modes with built-in content extraction (highlights, text, summaries). The resolved endpoint is included in the ...\nDeveloper Control Over Deep Research: How Exa Handles Sources, Structure, and Citations\nHow Exa's Deep Search API gives developers control over sources, output schemas, and field-level citations at $12 per 1000 requests.\nExa API for AI agents: what it does well, price per call\nSearch by meaning with Exa, using date and domain filters and full page text. Call it through Vaaya with your existing account.\nWhat is an API?\nAPI stands for application programming interface—a set of definitions and protocols to build and integrate application software.",
+ "seconds": 3.44,
+ "error": null,
+ "query": "exa api contents endpoint livecrawl"
+}

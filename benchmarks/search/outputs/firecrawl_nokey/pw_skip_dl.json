@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Browsers",
+   "url": "https://playwright.dev/docs/browsers",
+   "snippet": "You can override default behavior using environment variables. When installing Playwright, ask it to download browsers into a specific location: Bash ..."
+  },
+  {
+   "title": "Java Playwright + Browserless ignore browser download",
+   "url": "https://stackoverflow.com/questions/71484254/java-playwright-browserless-ignore-browser-download",
+   "snippet": "# [Java Playwright + Browserless ignore browser download](https://stackoverflow.com/questions/71484254/java-playwright-browserless-ignore-browser-download)\n## 3 Answers 3\nYou can skip the browser download by setting an environment variable `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`\n\n## 2 Comments\n```java\nUse with AICopy\nMap<String,String> env = new HashMap<>();\nenv.put(\"PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD\",\"1\");\ntry (Playwright playwright = Playwright.create(new Playwright.CreateOptions().setEnv(env))) {\n        BrowserType chromium = playwright.chromium();\n        Browser browser = chromium.launch();\n        Page page = browser.newPage();\n        page.onRequest(request -> System.out.println(\">> \" + request.method() + \" \" + request.url()));\n        page.onResponse(response -> System.out.println(\"<<\" + response.status() + \" \" + response.url()));\n        page.navigate(\"https://example.com\");\n        browser.close();\n    }\n}\n```"
+  },
+  {
+   "title": "Library",
+   "url": "https://playwright.dev/docs/library",
+   "snippet": "# Library\n## Browser downloads [​](https://playwright.dev/docs/library#browser-downloads)\n**Skip browser download**\n\nThis can be done by setting `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` variable before installing packages.\n\n```powershell\n# When using @playwright/browser-chromium, @playwright/browser-firefox\n\n# and @playwright/browser-webkit helper packages\n\n$Env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nnpm install\n```\n\n```batch\n# When using @playwright/browser-chromium, @playwright/browser-firefox\n\n# and @playwright/browser-webkit helper packages\n\nset PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nnpm install\n```"
+  },
+  {
+   "title": "PLAYWRIGHT_SKIP_BROWSE...",
+   "url": "https://github.com/microsoft/playwright/issues/10489",
+   "snippet": "# PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD doesn't seem to be working as advertised#10489\n## Description\n- Browser: [N/A]\n\n## Activity\n2. yury-scommentedon Nov 23, 2021onNov 23, 2021 [![@yury-s](https://avatars.githubusercontent.com/u/9798949?u=e2f3709ac9d0b51c03536ec6a09861014047c809&v=4&size=48)](https://github.com/yury-s) [Yury Semikhatsky (yury-s)](https://github.com/yury-s) [on Nov 23, 2021on Nov 23, 2021](https://github.com/microsoft/playwright/issues/10489#issuecomment-976866062) Member More actions In the docs, it says to use PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD to avoid downloading the browsers. This applies to the case when you install playwright package via `npm install`. If the env variable is set npm will only install the node package but will skip automatic browser downloads. I have them installed already and don't want to do so again. Then you don't need to run `npx playwright install` command, the only thing it does is ensuring that the browsers are installed. If you have custom browser location, you'll need to set [PLAYWRIGHT_BROWSERS_PATH](https://playwright.dev/docs/next/browsers#managing-browser-binaries) to tell playwright where to search for them. If playwright finds required versions of the browsers it will use them and not download anything. As you can see, it's still attempting to download Chromium until I stop it from doing so. This means that playwright didn't find installed browsers. Did you install them via `npx playwright install` before?"
+  },
+  {
+   "title": "How can I specific which browsers are suppose to be downloanded automatically in Java?",
+   "url": "https://www.reddit.com/r/Playwright/comments/1gwm60c/how_can_i_specific_which_browsers_are_suppose_to/",
+   "snippet": ""
+  },
+  {
+   "title": "Alternative Ways to Download Browsers to get Around Firewalls",
+   "url": "https://www.reddit.com/r/Playwright/comments/1w6ie91/alternative_ways_to_download_browsers_to_get/",
+   "snippet": ""
+  },
+  {
+   "title": "How to use installed version of chrome in Playwright?",
+   "url": "https://stackoverflow.com/questions/62281859/how-to-use-installed-version-of-chrome-in-playwright",
+   "snippet": ""
+  },
+  {
+   "title": "Browsers | Playwright Java",
+   "url": "https://playwright.dev/java/docs/browsers",
+   "snippet": "# Browsers\n## Managing browser binaries [​](https://playwright.dev/java/docs/browsers#managing-browser-binaries)\n### Skip browser downloads [​](https://playwright.dev/java/docs/browsers#skip-browser-downloads)\nThis can be done by setting `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` variable before installation.\n\n```powershell\n$Env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nmvn test\n```"
+  },
+  {
+   "title": "PLAYWRIGHT_BROWSERS_PA...",
+   "url": "https://qaskills.sh/blog/playwright-browsers-path-environment-variable-guide",
+   "snippet": "# PLAYWRIGHT_BROWSERS_PATH: The Complete Reference Guide\n## Skipping the Browser Download\nThe variable for that is `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD`.\n\n| Variable | Effect |\n|-|-|\n| `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` | `npm install` / `pip install` installs the package but downloads **no** browser binaries. |\n\n## Frequently Asked Questions\n### What is the difference between PLAYWRIGHT_BROWSERS_PATH and PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD?\n`PLAYWRIGHT_BROWSERS_PATH` chooses _where_ browsers are stored. `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` skips the automatic browser download during package install entirely, leaving you to run `playwright install` manually later."
+  },
+  {
+   "title": "Advanced installation | Playwright 中文文档",
+   "url": "https://playwright.bootcss.com/docs/1.2.0/installation",
+   "snippet": "Playwright can be configured to download from a custom location using the PLAYWRIGHT_DOWNLOAD_HOST env variable. This can be done by setting PLAYWRIGHT_SKIP_ ..."
+  }
+ ],
+ "text": "Browsers\nYou can override default behavior using environment variables. When installing Playwright, ask it to download browsers into a specific location: Bash ...\nJava Playwright + Browserless ignore browser download\n# [Java Playwright + Browserless ignore browser download](https://stackoverflow.com/questions/71484254/java-playwright-browserless-ignore-browser-download)\n## 3 Answers 3\nYou can skip the browser download by setting an environment variable `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`\n\n## 2 Comments\n```java\nUse with AICopy\nMap<String,String> env = new HashMap<>();\nenv.put(\"PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD\",\"1\");\ntry (Playwright playwright = Playwright.create(new Playwright.CreateOptions().setEnv(env))) {\n        BrowserType chromium = playwright.chromium();\n        Browser browser = chromium.launch();\n        Page page = browser.newPage();\n        page.onRequest(request -> System.out.println(\">> \" + request.method() + \" \" + request.url()));\n        page.onResponse(response -> System.out.println(\"<<\" + response.status() + \" \" + response.url()));\n        page.navigate(\"https://example.com\");\n        browser.close();\n    }\n}\n```\nLibrary\n# Library\n## Browser downloads [​](https://playwright.dev/docs/library#browser-downloads)\n**Skip browser download**\n\nThis can be done by setting `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` variable before installing packages.\n\n```powershell\n# When using @playwright/browser-chromium, @playwright/browser-firefox\n\n# and @playwright/browser-webkit helper packages\n\n$Env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nnpm install\n```\n\n```batch\n# When using @playwright/browser-chromium, @playwright/browser-firefox\n\n# and @playwright/browser-webkit helper packages\n\nset PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nnpm install\n```\nPLAYWRIGHT_SKIP_BROWSE...\n# PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD doesn't seem to be working as advertised#10489\n## Description\n- Browser: [N/A]\n\n## Activity\n2. yury-scommentedon Nov 23, 2021onNov 23, 2021 [![@yury-s](https://avatars.githubusercontent.com/u/9798949?u=e2f3709ac9d0b51c03536ec6a09861014047c809&v=4&size=48)](https://github.com/yury-s) [Yury Semikhatsky (yury-s)](https://github.com/yury-s) [on Nov 23, 2021on Nov 23, 2021](https://github.com/microsoft/playwright/issues/10489#issuecomment-976866062) Member More actions In the docs, it says to use PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD to avoid downloading the browsers. This applies to the case when you install playwright package via `npm install`. If the env variable is set npm will only install the node package but will skip automatic browser downloads. I have them installed already and don't want to do so again. Then you don't need to run `npx playwright install` command, the only thing it does is ensuring that the browsers are installed. If you have custom browser location, you'll need to set [PLAYWRIGHT_BROWSERS_PATH](https://playwright.dev/docs/next/browsers#managing-browser-binaries) to tell playwright where to search for them. If playwright finds required versions of the browsers it will use them and not download anything. As you can see, it's still attempting to download Chromium until I stop it from doing so. This means that playwright didn't find installed browsers. Did you install them via `npx playwright install` before?\nHow can I specific which browsers are suppose to be downloanded automatically in Java?\n\nAlternative Ways to Download Browsers to get Around Firewalls\n\nHow to use installed version of chrome in Playwright?\n\nBrowsers | Playwright Java\n# Browsers\n## Managing browser binaries [​](https://playwright.dev/java/docs/browsers#managing-browser-binaries)\n### Skip browser downloads [​](https://playwright.dev/java/docs/browsers#skip-browser-downloads)\nThis can be done by setting `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` variable before installation.\n\n```powershell\n$Env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1\n\nmvn test\n```\nPLAYWRIGHT_BROWSERS_PA...\n# PLAYWRIGHT_BROWSERS_PATH: The Complete Reference Guide\n## Skipping the Browser Download\nThe variable for that is `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD`.\n\n| Variable | Effect |\n|-|-|\n| `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` | `npm install` / `pip install` installs the package but downloads **no** browser binaries. |\n\n## Frequently Asked Questions\n### What is the difference between PLAYWRIGHT_BROWSERS_PATH and PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD?\n`PLAYWRIGHT_BROWSERS_PATH` chooses _where_ browsers are stored. `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` skips the automatic browser download during package install entirely, leaving you to run `playwright install` manually later.\nAdvanced installation | Playwright 中文文档\nPlaywright can be configured to download from a custom location using the PLAYWRIGHT_DOWNLOAD_HOST env variable. This can be done by setting PLAYWRIGHT_SKIP_ ...",
+ "seconds": 6.0,
+ "error": null,
+ "query": "playwright skip browser download environment variable"
+}

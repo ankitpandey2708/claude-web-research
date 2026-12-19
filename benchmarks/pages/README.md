@@ -6,7 +6,7 @@ Same 10 pages (`pages.json`), two questions. Part of [claude-web-research](../..
 |---|---|---|
 | tests | the tool: does it return the page's own text? | Claude using the tools: right answers, and at what cost? |
 | how | a script calls each tool directly | real `claude -p` sessions |
-| setups | 12 tools | built-in, hooks `browser`, hooks `webfetch` |
+| setups | 13 tools | built-in, hooks `browser`, hooks `webfetch` |
 | checked with | `canaries.json` (3–8 phrases per page) | `questions.json` (4 questions per page) |
 | results | `outputs/`, `results/<tool>.json`, `results/scores.json` | `results/answers.json` (raw sessions in `runs/`, not in git) |
 
@@ -97,7 +97,7 @@ python answers.py --score-only
 
 ## Reading: does the tool return the page's own text?
 
-2026-12-19, one run, Windows 11, Python 3.14. 10 pages, 12 configurations. Score = check phrases found in the
+2026-12-19, one run, Windows 11, Python 3.14. 10 pages, 13 configurations. Score = check phrases found in the
 returned text. `reading.py` calls each tool directly, without Claude.
 
 This measures the text a tool hands over, not answer quality. `WebFetch` scores 0 because it returns a small
@@ -112,6 +112,7 @@ about G2, Medium and the two quotes pages): see the [answers benchmark](#answers
 | firefox_headless | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.0 |
 | chrome | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 0/4 (Cloudflare block) | 8/8 | 44/53 | 4.3 |
 | firecrawl | 7/7 | 6/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 5/5 | 4/4 | 8/8 | 48/53 | 4.0 |
+| firecrawl_nokey | 7/7 | 6/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 5/5 | 4/4 | 8/8 | 48/53 | 2.6 |
 | keenable_full | 6/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 47/53 | 2.0 |
 | keenable_nokey | 6/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 47/53 | 2.9 |
 | crawl4ai | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 3/5 | 4/4 | error (DataDome) | 4/4 | 8/8 | 46/53 | 7.7 |
@@ -129,6 +130,7 @@ about G2, Medium and the two quotes pages): see the [answers benchmark](#answers
 | firefox_headless | firefox-devtools MCP 0.10.7 `--headless`: navigate, scroll until height stops changing (max 40 × 0.8 s), `get_page_text` |
 | chrome | chrome-devtools-mcp 1.17.0 `--headless --isolated`: same scroll, `evaluate_script` returning `document.body.innerText` |
 | firecrawl | `scrape`, `formats: ["markdown"]` |
+| firecrawl_nokey | REST `/v2/scrape` with no `Authorization` header (free, daily per-IP cap), same body |
 | keenable | MCP `fetch_page_content`, defaults (20,000-char cap) |
 | keenable_full | + `max_chars: 2000000` |
 | keenable_nokey | keenable_full without a key |

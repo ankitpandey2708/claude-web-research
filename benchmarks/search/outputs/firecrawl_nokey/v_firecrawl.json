@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Product Updates | Firecrawl Blog",
+   "url": "https://www.firecrawl.dev/blog/category/product-updates",
+   "snippet": "# Product Updates — Firecrawl Blog\n[Video **Launch Week II - Day 6: Announcing Mobile Scraping and Screenshots** \\\n\\\nInteract with sites as if from a mobile device using Firecrawl's new mobile device emulation.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nNov 02, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-6-introducing-mobile-scraping) [Video **Launch Week II - Day 5: Announcing New Actions** \\\n\\\nCapture page content at any point and wait for specific elements with our new Scrape and Wait for Selector actions.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nNov 01, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-5-introducing-two-new-actions) [Video **Launch Week II - Day 4: Advanced iframe Scraping** \\\n\\\nWe are thrilled to announce comprehensive iframe scraping support in Firecrawl, enabling seamless handling of nested iframes, dynamically loaded content, and cross-origin frames.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nOct 31, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-4-advanced-iframe-scraping)"
+  },
+  {
+   "title": "Introducing Search",
+   "url": "https://www.firecrawl.dev/changelog/search-launch",
+   "snippet": "Full SDK support for Python and Node.js. NewerFirecrawl v1.11.0 is here."
+  },
+  {
+   "title": ".SRCINFO - aur.git - AUR Package Repositories - Arch Linux",
+   "url": "https://aur.archlinux.org/cgit/aur.git/tree/.SRCINFO?h=python-firecrawl-py",
+   "snippet": "pkgbase = python-firecrawl-py pkgdesc = Python SDK for Firecrawl API pkgver = 4.55.0 pkgrel = 1 url = https://github.com/mendableai/firecrawl arch = any ..."
+  },
+  {
+   "title": "Releases · firecrawl/cli",
+   "url": "https://github.com/firecrawl/cli/releases",
+   "snippet": "Firecrawl CLI v1.31.0 · 6 hours ago. v1.31.0 · 5de741d · on Dec 17, 2026, 09:04 AM ; Firecrawl CLI v1.30.0 · last month. v1.30.0 · a9ce64e · on Nov 18, 2026, 12:36 ..."
+  },
+  {
+   "title": "v2.9.0 is live",
+   "url": "https://www.firecrawl.dev/changelog/v29",
+   "snippet": "Firecrawl v2.9.0 includes browser interaction via /interact , new scrape formats, smarter PDF handling, two new SDKs, and a long list of ..."
+  },
+  {
+   "title": "v2.6.0 available now",
+   "url": "https://www.firecrawl.dev/changelog/v26",
+   "snippet": "Introducing Unified Billing, Reliability and Speed Improvements, Branding Format, and More."
+  },
+  {
+   "title": "Firecrawl Developer Index",
+   "url": "https://www.firecrawl.dev/changelog/developer-index-launch",
+   "snippet": "The Firecrawl Developer Index is now available, a specialized index for coding agents. It covers 70M+ artifacts across READMEs, ..."
+  },
+  {
+   "title": "Firecrawl Research Index",
+   "url": "https://www.firecrawl.dev/changelog/research-index-launch",
+   "snippet": "Firecrawl Research Index is a specialized index for agents pushing the frontier of AI/ML research. It has state-of-the-art recall on arXivQA ..."
+  },
+  {
+   "title": "Introducing our most accurate /search yet",
+   "url": "https://www.firecrawl.dev/changelog/improved-search-launch",
+   "snippet": "Firecrawl /search now returns the excerpts that best answer your query from each result. Agents using it achieve state-of-the-art accuracy ..."
+  },
+  {
+   "title": "firecrawl",
+   "url": "https://www.npmjs.com/package/firecrawl",
+   "snippet": "... Latest version: 4.60.0, last published: 10 hours ago. Start using firecrawl in your project by running `npm i firecrawl`. There are 25 other ..."
+  }
+ ],
+ "text": "Product Updates | Firecrawl Blog\n# Product Updates — Firecrawl Blog\n[Video **Launch Week II - Day 6: Announcing Mobile Scraping and Screenshots** \\\n\\\nInteract with sites as if from a mobile device using Firecrawl's new mobile device emulation.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nNov 02, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-6-introducing-mobile-scraping) [Video **Launch Week II - Day 5: Announcing New Actions** \\\n\\\nCapture page content at any point and wait for specific elements with our new Scrape and Wait for Selector actions.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nNov 01, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-5-introducing-two-new-actions) [Video **Launch Week II - Day 4: Advanced iframe Scraping** \\\n\\\nWe are thrilled to announce comprehensive iframe scraping support in Firecrawl, enabling seamless handling of nested iframes, dynamically loaded content, and cross-origin frames.\\\n\\\n![Eric Ciarla](https://www.firecrawl.dev/_next/image?url=%2Fblog%2Fauthors%2Feric-portrait.jpg&w=48&q=75&dpl=dpl_7KLpUivSd5PavT1FDZ4gN49op6jn)\\\n\\\nEric Ciarla\\\n\\\nOct 31, 2024](https://www.firecrawl.dev/blog/launch-week-ii-day-4-advanced-iframe-scraping)\nIntroducing Search\nFull SDK support for Python and Node.js. NewerFirecrawl v1.11.0 is here.\n.SRCINFO - aur.git - AUR Package Repositories - Arch Linux\npkgbase = python-firecrawl-py pkgdesc = Python SDK for Firecrawl API pkgver = 4.55.0 pkgrel = 1 url = https://github.com/mendableai/firecrawl arch = any ...\nReleases · firecrawl/cli\nFirecrawl CLI v1.31.0 · 6 hours ago. v1.31.0 · 5de741d · on Dec 17, 2026, 09:04 AM ; Firecrawl CLI v1.30.0 · last month. v1.30.0 · a9ce64e · on Nov 18, 2026, 12:36 ...\nv2.9.0 is live\nFirecrawl v2.9.0 includes browser interaction via /interact , new scrape formats, smarter PDF handling, two new SDKs, and a long list of ...\nv2.6.0 available now\nIntroducing Unified Billing, Reliability and Speed Improvements, Branding Format, and More.\nFirecrawl Developer Index\nThe Firecrawl Developer Index is now available, a specialized index for coding agents. It covers 70M+ artifacts across READMEs, ...\nFirecrawl Research Index\nFirecrawl Research Index is a specialized index for agents pushing the frontier of AI/ML research. It has state-of-the-art recall on arXivQA ...\nIntroducing our most accurate /search yet\nFirecrawl /search now returns the excerpts that best answer your query from each result. Agents using it achieve state-of-the-art accuracy ...\nfirecrawl\n... Latest version: 4.60.0, last published: 10 hours ago. Start using firecrawl in your project by running `npm i firecrawl`. There are 25 other ...",
+ "seconds": 5.18,
+ "error": null,
+ "query": "firecrawl-py latest version"
+}

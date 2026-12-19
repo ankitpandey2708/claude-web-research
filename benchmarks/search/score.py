@@ -1,14 +1,15 @@
 """Score outputs/<tool>/<query>.json against queries.json.
 
 url hit  = an expected URL substring appears in a result URL (case-insensitive); rank = position of the first such result
-fact hit = an expected string appears in the returned text (titles + snippets for Keenable, summary + titles for WebSearch)
+fact hit = an expected string appears in the returned text (titles + snippets/highlights for Keenable, Exa and Firecrawl;
+           summary + titles for WebSearch)
 """
 import json, statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 QUERIES = json.loads((ROOT / "queries.json").read_text(encoding="utf-8"))
-TOOLS = ["websearch", "websearch_extended", "keenable"]
+TOOLS = ["websearch", "websearch_extended", "keenable", "exa", "exa_nokey", "firecrawl_nokey"]
 
 
 def score(tool, item):

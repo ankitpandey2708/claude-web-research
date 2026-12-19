@@ -1,0 +1,156 @@
+{
+ "py_removeprefix": {
+  "seconds": 0.94,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "react_useeffect": {
+  "seconds": 0.89,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "cc_mcp_tokens": {
+  "seconds": 0.92,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "chrome_mcp_repo": {
+  "seconds": 1.06,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "firecrawl_scrape": {
+  "seconds": 0.83,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "exa_contents": {
+  "seconds": 0.87,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "pw_skip_dl": {
+  "seconds": 0.85,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "mcp_spec": {
+  "seconds": 0.83,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "karpathy_sw2": {
+  "seconds": 0.95,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "awesome": {
+  "seconds": 0.92,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "hn_dropbox": {
+  "seconds": 0.86,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "wiki_ushist": {
+  "seconds": 0.91,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "sahaj_blog": {
+  "seconds": 0.85,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "toscrape": {
+  "seconds": 0.85,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "g2_slack": {
+  "seconds": 0.84,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_crawl4ai": {
+  "seconds": 0.64,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_chrome_mcp": {
+  "seconds": 0.6,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_firecrawl": {
+  "seconds": 0.63,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_claude_code": {
+  "seconds": 0.7,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_mcp_py": {
+  "seconds": 0.78,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "v_ffx_mcp": {
+  "seconds": 0.97,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ },
+ "india_2026": {
+  "seconds": 0.86,
+  "wall_seconds": null,
+  "cost_usd": null,
+  "error": null,
+  "sent_input": null
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Firecrawl Tutorial: Turn Any Web Page into Markdown for AI",
+   "url": "https://www.youtube.com/watch?v=RuYOVajxnPA",
+   "snippet": "# Firecrawl Tutorial: Turn Any Web Page into Markdown for AI\nYou'll scrape, crawl and map sites in Python, cloud or local.\n\n## Firecrawl Tutorial: Turn Any Web Page into Markdown for AI\nYou'll scrape, crawl and map sites in Python, cloud or local.\n\n• Scrape one URL into markdown, with JavaScript rendered, menus and footers stripped, and metadata included\n\n[2:21](https://www.youtube.com/watch?v=RuYOVajxnPA&t=141s) Python or Node, your pick"
+  },
+  {
+   "title": "jsfstudio/firecrawl_selfhost: 🔥 Turn entire websites into LLM-ready markdown or structured data. Scrape, crawl and extract with a single API.",
+   "url": "https://github.com/jsfstudio/firecrawl_selfhost",
+   "snippet": "## About\nScrape, crawl and extract with a single API.\n\n# 🔥 Firecrawl\n## How to use it?\n### Scraping\nResponse:\n\n## Using Python SDK\n### Crawl a website\n```\nfrom firecrawl import FirecrawlApp\n\napp = FirecrawlApp(api_key=\"YOUR_API_KEY\")\n\ncrawl_result = app.crawl_url('mendable.ai', {'crawlerOptions': {'excludes': ['blog/*']}})\n\n# Get the markdown\nfor result in crawl_result:\n    print(result['markdown'])\n```\n\n### Scraping a URL\n[Permalink: Scraping a URL](https://github.com/jsfstudio/firecrawl_selfhost#scraping-a-url)\n\nTo scrape a single URL, use the `scrape_url` method. It takes the URL as a parameter and returns the scraped data as a dictionary.\n\n```\nurl = 'https://example.com'\nscraped_data = app.scrape_url(url)\n```\n\n### Search for a query\nPerforms a web search, retrieve the top results, extract data from each page, and returns their markdown.\n\n## About\nScrape, crawl and extract with a single API."
+  },
+  {
+   "title": "Firecrawl",
+   "url": "https://docs.haystack.deepset.ai/reference/integrations-firecrawl",
+   "snippet": "# Firecrawl\n## haystack_integrations.components.fetchers.firecrawl.firecrawl_crawler [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#haystack_integrationscomponentsfetchersfirecrawlfirecrawl_crawler)\n### Usage example [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#usage-example)\npython\n\n#### run [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#run)\npython\n\n#### warm_up [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#warm_up)\npython"
+  },
+  {
+   "title": "Launch Week II - Day 7: Introducing Faster Markdown Parsing",
+   "url": "https://www.firecrawl.dev/blog/launch-week-ii-day-7-introducing-faster-markdown-parsing",
+   "snippet": "Our new HTML to Markdown parser is 4x faster, more reliable, and produces cleaner Markdown, built from the ground up for speed and performance ..."
+  },
+  {
+   "title": "FireCrawl - ️   LangChain Python 教程",
+   "url": "https://python.langchain.ac.cn/docs/integrations/document_loaders/firecrawl/",
+   "snippet": "scrape ：抓取单个 URL 并返回 Markdown。 · crawl ：抓取 URL 和所有可访问的子页面，并返回每个页面的 Markdown。 · map ：映射 URL 并返回语义相关页面的列表。"
+  },
+  {
+   "title": "firecrawl/apps/python-sdk/README.md at 5eb0235ccb6a5c5d59eb31b0c285c6907c6c026e - MKD Repo",
+   "url": "http://23.29.118.76:3000/Iyeoluwads/firecrawl/src/commit/5eb0235ccb6a5c5d59eb31b0c285c6907c6c026e/apps/python-sdk/README.md",
+   "snippet": "To scrape a single URL, use the scrape_url method. It takes the URL as a parameter and returns the scraped data as a dictionary. url = 'https://example ..."
+  },
+  {
+   "title": "firecrawl/README.md at dbc6d078710a063ed8ff502c2568e34a34fe23ac - MKD Repo",
+   "url": "http://23.29.118.76:3000/Iyeoluwads/firecrawl/src/commit/dbc6d078710a063ed8ff502c2568e34a34fe23ac/README.md",
+   "snippet": "Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. Using Python SDK Installing"
+  },
+  {
+   "title": "Firecrawl API Documentation",
+   "url": "https://www.facebook.com/fb-answers/firecrawl-api-documentation/",
+   "snippet": "## Firecrawl API Documentation\nFirecrawl is an open-source API that turns any website into clean markdown or structured JSON for AI apps, with SDKs for Python, Node, Go, and Rust."
+  },
+  {
+   "title": "firecrawl/README.md at e5fe9e1534cc80dc94b811604081bbe07606af38 - MKD Repo",
+   "url": "http://23.29.118.76:3000/Iyeoluwads/firecrawl/src/commit/e5fe9e1534cc80dc94b811604081bbe07606af38/README.md",
+   "snippet": "Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. We crawl all accessible subpages and give you ..."
+  },
+  {
+   "title": "Best Python Courses + Tutorials",
+   "url": "https://www.codecademy.com/catalog/language/python",
+   "snippet": "Learn Python programming with AI tools. This course takes you from fundamentals to best practices using Codex CLI for serious development."
+  }
+ ],
+ "text": "Firecrawl Tutorial: Turn Any Web Page into Markdown for AI\n# Firecrawl Tutorial: Turn Any Web Page into Markdown for AI\nYou'll scrape, crawl and map sites in Python, cloud or local.\n\n## Firecrawl Tutorial: Turn Any Web Page into Markdown for AI\nYou'll scrape, crawl and map sites in Python, cloud or local.\n\n• Scrape one URL into markdown, with JavaScript rendered, menus and footers stripped, and metadata included\n\n[2:21](https://www.youtube.com/watch?v=RuYOVajxnPA&t=141s) Python or Node, your pick\njsfstudio/firecrawl_selfhost: 🔥 Turn entire websites into LLM-ready markdown or structured data. Scrape, crawl and extract with a single API.\n## About\nScrape, crawl and extract with a single API.\n\n# 🔥 Firecrawl\n## How to use it?\n### Scraping\nResponse:\n\n## Using Python SDK\n### Crawl a website\n```\nfrom firecrawl import FirecrawlApp\n\napp = FirecrawlApp(api_key=\"YOUR_API_KEY\")\n\ncrawl_result = app.crawl_url('mendable.ai', {'crawlerOptions': {'excludes': ['blog/*']}})\n\n# Get the markdown\nfor result in crawl_result:\n    print(result['markdown'])\n```\n\n### Scraping a URL\n[Permalink: Scraping a URL](https://github.com/jsfstudio/firecrawl_selfhost#scraping-a-url)\n\nTo scrape a single URL, use the `scrape_url` method. It takes the URL as a parameter and returns the scraped data as a dictionary.\n\n```\nurl = 'https://example.com'\nscraped_data = app.scrape_url(url)\n```\n\n### Search for a query\nPerforms a web search, retrieve the top results, extract data from each page, and returns their markdown.\n\n## About\nScrape, crawl and extract with a single API.\nFirecrawl\n# Firecrawl\n## haystack_integrations.components.fetchers.firecrawl.firecrawl_crawler [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#haystack_integrationscomponentsfetchersfirecrawlfirecrawl_crawler)\n### Usage example [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#usage-example)\npython\n\n#### run [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#run)\npython\n\n#### warm_up [​](https://docs.haystack.deepset.ai/reference/integrations-firecrawl#warm_up)\npython\nLaunch Week II - Day 7: Introducing Faster Markdown Parsing\nOur new HTML to Markdown parser is 4x faster, more reliable, and produces cleaner Markdown, built from the ground up for speed and performance ...\nFireCrawl - ️   LangChain Python 教程\nscrape ：抓取单个 URL 并返回 Markdown。 · crawl ：抓取 URL 和所有可访问的子页面，并返回每个页面的 Markdown。 · map ：映射 URL 并返回语义相关页面的列表。\nfirecrawl/apps/python-sdk/README.md at 5eb0235ccb6a5c5d59eb31b0c285c6907c6c026e - MKD Repo\nTo scrape a single URL, use the scrape_url method. It takes the URL as a parameter and returns the scraped data as a dictionary. url = 'https://example ...\nfirecrawl/README.md at dbc6d078710a063ed8ff502c2568e34a34fe23ac - MKD Repo\nFirecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. Using Python SDK Installing\nFirecrawl API Documentation\n## Firecrawl API Documentation\nFirecrawl is an open-source API that turns any website into clean markdown or structured JSON for AI apps, with SDKs for Python, Node, Go, and Rust.\nfirecrawl/README.md at e5fe9e1534cc80dc94b811604081bbe07606af38 - MKD Repo\nFirecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. We crawl all accessible subpages and give you ...\nBest Python Courses + Tutorials\nLearn Python programming with AI tools. This course takes you from fundamentals to best practices using Codex CLI for serious development.",
+ "seconds": 3.21,
+ "error": null,
+ "query": "firecrawl python sdk scrape markdown"
+}

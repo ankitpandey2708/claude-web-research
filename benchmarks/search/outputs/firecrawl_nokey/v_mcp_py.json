@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "mcp-directory",
+   "url": "https://pypi.org/project/mcp-directory/",
+   "snippet": "MCP Directory and Marketplace plugin is the index service for fetching MCP configuration. This release May 8, 2025 1. Developed and maintained ..."
+  },
+  {
+   "title": "tumf/mcp-python-sdk: The official Python SDK for Model Context Protocol servers and clients",
+   "url": "https://github.com/tumf/mcp-python-sdk.git?rev=fix%2Fhandle-cancelled-notifications",
+   "snippet": "Python implementation of the Model Context Protocol (MCP), providing both client and server capabilities for integrating with LLM surfaces."
+  },
+  {
+   "title": "sop-mcp",
+   "url": "https://pypi.org/project/sop-mcp/",
+   "snippet": "An MCP server for guiding users through Standard Operating Procedures. brings process automation to AI agents through Standard Operating Procedures. ..."
+  },
+  {
+   "title": "mcp.science",
+   "url": "https://pypi.org/project/mcp.science/",
+   "snippet": "An MCP-enabled client application. Requires Python >=3.10 Release files for mcp.science 0.1.7. Developed and maintained by the Python Software Foundation and ..."
+  },
+  {
+   "title": "MCP Python SDK Review: Score, Pros and Cons",
+   "url": "https://faun.dev/toolbox/mcp-python-sdk/review/",
+   "snippet": "The official Python SDK for the Model Context Protocol, published on PyPI as mcp. ... Version 2 is a major rework released in 2026, so the stable API is ..."
+  },
+  {
+   "title": "mcp-python-client",
+   "url": "https://pypi.org/project/mcp-python-client/",
+   "snippet": "mcp-python-client 0.1.9. Python client for interacting with MCP servers and LLMs. pip install mcp-python-client. Copy PIP instructions."
+  },
+  {
+   "title": "pypi-query-mcp-server",
+   "url": "https://pypi.org/project/pypi-query-mcp-server/",
+   "snippet": "PyPI Query MCP Server. PyPI version. A Model Context Protocol (MCP) server for querying PyPI package information, dependencies, and compatibility checking."
+  },
+  {
+   "title": "mcp-context-server",
+   "url": "https://pypi.org/project/mcp-context-server/",
+   "snippet": "# MCP Context Server\n## Requires\n**Python** <3.13, >=3.12\n\n**Python** <3.13, >=3.12\n\n## [Release files](https://pypi.org/project/mcp-context-server/#files)  / mcp_context_server-2.2.2-py3-none-any.whl\n| Uploaded via | `twine/6.1.0 CPython/3.13.7` |"
+  },
+  {
+   "title": "python-sdk/docs/whats-new.md at main",
+   "url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md",
+   "snippet": "The official Python SDK for Model Context Protocol servers and clients - python-sdk/docs/whats-new.md at main ..."
+  },
+  {
+   "title": "Language APIs & SDKs",
+   "url": "https://opentelemetry.io/docs/languages/",
+   "snippet": "# Language APIs & SDKs\n## Status and Releases [Heading self-link](https://opentelemetry.io/docs/languages/#status-and-releases)\n| Language | Traces | Metrics | Logs | Profiles |\n|-|-|-|-|-|\n| [Python](https://opentelemetry.io/docs/languages/python/) | [Stable](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#stable) | [Stable](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#stable) | [Development](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#development) | - |"
+  }
+ ],
+ "text": "mcp-directory\nMCP Directory and Marketplace plugin is the index service for fetching MCP configuration. This release May 8, 2025 1. Developed and maintained ...\ntumf/mcp-python-sdk: The official Python SDK for Model Context Protocol servers and clients\nPython implementation of the Model Context Protocol (MCP), providing both client and server capabilities for integrating with LLM surfaces.\nsop-mcp\nAn MCP server for guiding users through Standard Operating Procedures. brings process automation to AI agents through Standard Operating Procedures. ...\nmcp.science\nAn MCP-enabled client application. Requires Python >=3.10 Release files for mcp.science 0.1.7. Developed and maintained by the Python Software Foundation and ...\nMCP Python SDK Review: Score, Pros and Cons\nThe official Python SDK for the Model Context Protocol, published on PyPI as mcp. ... Version 2 is a major rework released in 2026, so the stable API is ...\nmcp-python-client\nmcp-python-client 0.1.9. Python client for interacting with MCP servers and LLMs. pip install mcp-python-client. Copy PIP instructions.\npypi-query-mcp-server\nPyPI Query MCP Server. PyPI version. A Model Context Protocol (MCP) server for querying PyPI package information, dependencies, and compatibility checking.\nmcp-context-server\n# MCP Context Server\n## Requires\n**Python** <3.13, >=3.12\n\n**Python** <3.13, >=3.12\n\n## [Release files](https://pypi.org/project/mcp-context-server/#files)  / mcp_context_server-2.2.2-py3-none-any.whl\n| Uploaded via | `twine/6.1.0 CPython/3.13.7` |\npython-sdk/docs/whats-new.md at main\nThe official Python SDK for Model Context Protocol servers and clients - python-sdk/docs/whats-new.md at main ...\nLanguage APIs & SDKs\n# Language APIs & SDKs\n## Status and Releases [Heading self-link](https://opentelemetry.io/docs/languages/#status-and-releases)\n| Language | Traces | Metrics | Logs | Profiles |\n|-|-|-|-|-|\n| [Python](https://opentelemetry.io/docs/languages/python/) | [Stable](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#stable) | [Stable](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#stable) | [Development](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/0232-maturity-of-otel.md#development) | - |",
+ "seconds": 5.62,
+ "error": null,
+ "query": "python mcp sdk latest version pypi"
+}

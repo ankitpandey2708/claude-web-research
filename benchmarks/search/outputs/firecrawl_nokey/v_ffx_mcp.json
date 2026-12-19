@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "@mozilla/firefox-devtools-mcp-moz",
+   "url": "https://www.npmjs.com/package/%40mozilla%2Ffirefox-devtools-mcp-moz",
+   "snippet": "Model Context Protocol (MCP) server that lets AI agents browse the web and debug web pages with Firefox (moz build with privileged context ..."
+  },
+  {
+   "title": "Firefox MCP for AI Agent Testing",
+   "url": "https://firefox-source-docs.mozilla.org/ai-agent-tools/firefox-mcp.html",
+   "snippet": "The MCP server provides programmatic access to a Firefox build, including DevTools capabilities such as page navigation, DOM inspection, network monitoring, ..."
+  },
+  {
+   "title": "CONTRIBUTING.md - mozilla/firefox-devtools-mcp",
+   "url": "https://github.com/mozilla/firefox-devtools-mcp/blob/main/CONTRIBUTING.md",
+   "snippet": "Model Context Protocol server for Firefox DevTools - enables AI assistants to inspect and control Firefox browser ・ npm install npm run ・ npm publish are ..."
+  },
+  {
+   "title": "freema",
+   "url": "https://www.npmjs.com/~freema?activeTab=packages",
+   "snippet": "firefox-devtools-mcp. Model Context Protocol (MCP) server for Firefox DevTools automation. freema. published 0.9.2 • 5 months agopublished version 0.9.2, 5 ..."
+  },
+  {
+   "title": "mozilla/firefox-devtools-mcp-moz CDN by jsDelivr",
+   "url": "https://cdn.jsdelivr.net/npm/@mozilla/firefox-devtools-mcp-moz@0.9.5/plugins/claude/firefox-devtools/commands/",
+   "snippet": "A free, fast, and reliable Open Source CDN for npm and GitHub. https://www.jsdelivr.com/package/npm/@mozilla/firefox-devtools-mcp-moz"
+  },
+  {
+   "title": "firefox-devtools-mcp - AI Agents on GitHub",
+   "url": "https://skillsllm.com/skill/firefox-devtools-mcp",
+   "snippet": "firefox-devtools-mcp is an open-source ai agents skill for AI coding assistants such as Claude Code, Codex CLI, and ChatGPT, built by mozilla."
+  },
+  {
+   "title": "Build System & Packaging | mozilla/firefox-devtools-mcp",
+   "url": "https://deepwiki.com/mozilla/firefox-devtools-mcp/8.1-build-system-and-packaging",
+   "snippet": "This page details the build system and packaging architecture of `firefox-devtools-mcp`. It covers the dual and triple bundle strategy. Runs npm run build:moz ..."
+  },
+  {
+   "title": "Firefox MCP v0.11.0 released - Mozilla Discourse",
+   "url": "https://discourse.mozilla.org/t/firefox-mcp-v0-11-0-released/150327",
+   "snippet": "Firefox DevTools MCP is now called Firefox MCP. The npm package is now @mozilla/firefox-mcp , and the repository is now GitHub - mozilla/firefox ..."
+  },
+  {
+   "title": "next-devtools-mcp",
+   "url": "https://www.npmjs.com/package/next-devtools-mcp",
+   "snippet": "next-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like Claude and Cursor to your running Next.js dev ..."
+  },
+  {
+   "title": "Fusion of a kinase gene, ALK, to a nucleolar protein gene, NPM, in non-Hodgkin's lymphoma - PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8122112/",
+   "snippet": "by SW Morris · 1994 · Cited by 2973 — In the predicted hybrid protein, the amino terminus of nucleophosmin (NPM) is linked to the catalytic domain of anaplastic lymphoma kinase (ALK)."
+  }
+ ],
+ "text": "@mozilla/firefox-devtools-mcp-moz\nModel Context Protocol (MCP) server that lets AI agents browse the web and debug web pages with Firefox (moz build with privileged context ...\nFirefox MCP for AI Agent Testing\nThe MCP server provides programmatic access to a Firefox build, including DevTools capabilities such as page navigation, DOM inspection, network monitoring, ...\nCONTRIBUTING.md - mozilla/firefox-devtools-mcp\nModel Context Protocol server for Firefox DevTools - enables AI assistants to inspect and control Firefox browser ・ npm install npm run ・ npm publish are ...\nfreema\nfirefox-devtools-mcp. Model Context Protocol (MCP) server for Firefox DevTools automation. freema. published 0.9.2 • 5 months agopublished version 0.9.2, 5 ...\nmozilla/firefox-devtools-mcp-moz CDN by jsDelivr\nA free, fast, and reliable Open Source CDN for npm and GitHub. https://www.jsdelivr.com/package/npm/@mozilla/firefox-devtools-mcp-moz\nfirefox-devtools-mcp - AI Agents on GitHub\nfirefox-devtools-mcp is an open-source ai agents skill for AI coding assistants such as Claude Code, Codex CLI, and ChatGPT, built by mozilla.\nBuild System & Packaging | mozilla/firefox-devtools-mcp\nThis page details the build system and packaging architecture of `firefox-devtools-mcp`. It covers the dual and triple bundle strategy. Runs npm run build:moz ...\nFirefox MCP v0.11.0 released - Mozilla Discourse\nFirefox DevTools MCP is now called Firefox MCP. The npm package is now @mozilla/firefox-mcp , and the repository is now GitHub - mozilla/firefox ...\nnext-devtools-mcp\nnext-devtools-mcp is a Model Context Protocol (MCP) server that connects coding agents like Claude and Cursor to your running Next.js dev ...\nFusion of a kinase gene, ALK, to a nucleolar protein gene, NPM, in non-Hodgkin's lymphoma - PubMed\nby SW Morris · 1994 · Cited by 2973 — In the predicted hybrid protein, the amino terminus of nucleophosmin (NPM) is linked to the catalytic domain of anaplastic lymphoma kinase (ALK).",
+ "seconds": 5.76,
+ "error": null,
+ "query": "firefox-devtools-mcp-moz npm"
+}

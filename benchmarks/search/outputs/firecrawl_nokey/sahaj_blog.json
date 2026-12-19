@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Coding Assistants",
+   "url": "https://sahaj.ai/collection_slug/coding-assistants/",
+   "snippet": "Most people use AI coding agents backwards. They hand the agent a problem and ask it to solve the whole thing. The agent reads, reasons, generates, and hopes ..."
+  },
+  {
+   "title": "Save this one. | Shayan A",
+   "url": "https://www.linkedin.com/posts/shayan-ahmed-abbasi_aiengineering-codingagents-softwareengineering-activity-7526268063780921344-fnkV",
+   "snippet": "None of them is a big codebase. 26 AI Agent skills for real engineers. AI coding agents from over-engineering AI agent deployment guardrails"
+  },
+  {
+   "title": "Rashid Shaikh - Coding agents tripled our pull requests.",
+   "url": "https://www.linkedin.com/posts/rashidalishaikh_aiagents-engineering-softwaredevelopment-activity-7498707149720711171-kbbj",
+   "snippet": "Coding agents tripled our pull requests. Total development time went up anyway. I've lived this in my own codebase."
+  },
+  {
+   "title": "AI Agents Can Pass Tests. They Still Can't Maintain Systems. - Hotspots",
+   "url": "https://hotspots.dev/blog/ai-agents-cant-maintain-systems/",
+   "snippet": "AI Agents Can Pass Tests. They Still Can't Maintain Systems. A new benchmark from Alibaba runs AI agents through real repository history."
+  },
+  {
+   "title": "Gain trust in your Coded Agent before moving to production with UiPath",
+   "url": "https://www.youtube.com/watch?v=uDWntIB41DA",
+   "snippet": "Platform™ enables AI agents, Gain trust in your Coded Agent before moving to production with UiPath. Becoming an AI Engineer: RAG, AI Agents, & ..."
+  },
+  {
+   "title": "The Prerequisite for AI Agents: Making Your Codebase Agent-Ready",
+   "url": "https://viralsangani.me/articles/ai-agent-ready-codebase/",
+   "snippet": "An AI Agent acts like a junior developer with infinite stamina but zero context. If you give it a codebase with 90% coverage, it operates like ..."
+  },
+  {
+   "title": "An old TODO comment in your codebase might be costing your AI agent more than you think. | Muhammad Saud Saeed",
+   "url": "https://www.linkedin.com/posts/muhammadsaudsaeed_ai-aiagents-softwareengineering-activity-7526135342647873536-Rz_-",
+   "snippet": "An old TODO comment in your codebase might be costing your AI agent more than you think. Google recently studied how coding agents behave ..."
+  },
+  {
+   "title": "Your Coding Agent Finally Has a Senior Engineer Looking Over Its Shoulder: How Superpowers Replaces Chaos with a Seven-Phase Development Methodology | by Dr. Fadi Shaar",
+   "url": "https://medium.com/open-intelligence/your-coding-agent-finally-has-a-senior-engineer-looking-over-its-shoulder-how-superpowers-replaces-88a04e795844",
+   "snippet": "Superpowers is an open-source plugin and skills library built to run on top of AI coding agents. It is available for Claude Code, Codex CLI, ..."
+  },
+  {
+   "title": "Engineers using AI wrong: AI needs company context | Sajjaad Khader posted on the topic",
+   "url": "https://www.linkedin.com/posts/sajjaad-khader_most-engineers-are-using-ai-completely-wrong-activity-7483158501125668864-qQZi",
+   "snippet": "Most engineers are using AI completely wrong. They keep tweaking prompts and chasing new models. But that was never the hard part."
+  },
+  {
+   "title": "Large Hadron Collider",
+   "url": "https://home.cern/science/accelerators/large-hadron-collider/",
+   "snippet": "The Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator. It consists of a 27-kilometre ring of superconducting magnets ..."
+  }
+ ],
+ "text": "Coding Assistants\nMost people use AI coding agents backwards. They hand the agent a problem and ask it to solve the whole thing. The agent reads, reasons, generates, and hopes ...\nSave this one. | Shayan A\nNone of them is a big codebase. 26 AI Agent skills for real engineers. AI coding agents from over-engineering AI agent deployment guardrails\nRashid Shaikh - Coding agents tripled our pull requests.\nCoding agents tripled our pull requests. Total development time went up anyway. I've lived this in my own codebase.\nAI Agents Can Pass Tests. They Still Can't Maintain Systems. - Hotspots\nAI Agents Can Pass Tests. They Still Can't Maintain Systems. A new benchmark from Alibaba runs AI agents through real repository history.\nGain trust in your Coded Agent before moving to production with UiPath\nPlatform™ enables AI agents, Gain trust in your Coded Agent before moving to production with UiPath. Becoming an AI Engineer: RAG, AI Agents, & ...\nThe Prerequisite for AI Agents: Making Your Codebase Agent-Ready\nAn AI Agent acts like a junior developer with infinite stamina but zero context. If you give it a codebase with 90% coverage, it operates like ...\nAn old TODO comment in your codebase might be costing your AI agent more than you think. | Muhammad Saud Saeed\nAn old TODO comment in your codebase might be costing your AI agent more than you think. Google recently studied how coding agents behave ...\nYour Coding Agent Finally Has a Senior Engineer Looking Over Its Shoulder: How Superpowers Replaces Chaos with a Seven-Phase Development Methodology | by Dr. Fadi Shaar\nSuperpowers is an open-source plugin and skills library built to run on top of AI coding agents. It is available for Claude Code, Codex CLI, ...\nEngineers using AI wrong: AI needs company context | Sajjaad Khader posted on the topic\nMost engineers are using AI completely wrong. They keep tweaking prompts and chasing new models. But that was never the hard part.\nLarge Hadron Collider\nThe Large Hadron Collider (LHC) is the world's largest and most powerful particle accelerator. It consists of a 27-kilometre ring of superconducting magnets ...",
+ "seconds": 4.35,
+ "error": null,
+ "query": "sahaj reverse engineer large codebase agents"
+}

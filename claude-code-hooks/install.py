@@ -48,7 +48,8 @@ def build(py, target):
     def h(**extra):
         return {"type": "command", "command": py, "args": [target], "timeout": 10, **extra}
     shells = ["Bash"] + (["PowerShell"] if sys.platform == "win32" else [])
-    exa = {sh: f'{sh}({py} "{target}" exa *)' for sh in shells}
+    # Claude running the script's read steps (exa, firecrawl): `{py} "{target}" <step> <url>`
+    exa = {sh: f'{sh}({py} "{target}" *)' for sh in shells}
     post = [{"matcher": POST_MATCHER, "hooks": [h()]}] + \
            [{"matcher": sh, "hooks": [h(**{"if": exa[sh]})]} for sh in shells]
     hooks = {
@@ -121,9 +122,9 @@ def main():
         return
     if not a.uninstall:
         try:
-            import requests  # noqa: F401  (the Exa step needs it)
+            import requests  # noqa: F401  (the Exa and Firecrawl steps need it)
         except ImportError:
-            print(f"warning: the Exa step needs `requests`: {sys.executable} -m pip install requests")
+            print(f"warning: the Exa and Firecrawl steps need `requests`: {sys.executable} -m pip install requests")
         (cdir / "hooks").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(HERE / SCRIPT, target)
         print(f"copied {SCRIPT} -> {target}")

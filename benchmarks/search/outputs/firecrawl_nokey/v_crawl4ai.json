@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Crawl4AI v0.9.2: Maintenance Bug Fixes",
+   "url": "https://docs.crawl4ai.com/blog/releases/v0.9.2/",
+   "snippet": "I'm releasing Crawl4AI v0.9.2, a small maintenance patch that cleans up a dispatcher resource leak and fixes a handful of Docker and GPU build issues. No new ..."
+  },
+  {
+   "title": "pyproject.toml - unclecode/crawl4ai",
+   "url": "https://github.com/unclecode/crawl4ai/blob/main/pyproject.toml",
+   "snippet": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1000 credits a month, no card."
+  },
+  {
+   "title": "CHANGELOG.md · re-mind/Crawl4AI at main",
+   "url": "https://huggingface.co/spaces/re-mind/Crawl4AI/blob/main/CHANGELOG.md",
+   "snippet": "Version Update: Updated version number from 0.3.7 to 0.3.71. Crawler Enhancements: Added sleep_on_close option to AsyncPlaywrightCrawlerStrategy ..."
+  },
+  {
+   "title": "crawl4ai · 20.7M downloads on PyPI",
+   "url": "https://pepy.tech/projects/crawl4ai",
+   "snippet": "crawl4ai has been downloaded 20,735,378 times in total on PyPI, including 1,343,936 in the last 30 days. The latest version is 0.9.4, released Sep 23, 2026."
+  },
+  {
+   "title": "Build - Crawl4AI Documentation (v0.9.x)",
+   "url": "https://docs.crawl4ai.com/apps/llmtxt/build/",
+   "snippet": "Crawl4AI turns any website into LLM-ready Markdown. Call the hosted API with one key, no browsers or proxies to run, or self-host the open-source crawler."
+  },
+  {
+   "title": "Download Release v0.9.4 source code.zip (Crawl4AI)",
+   "url": "https://sourceforge.net/projects/crawl4ai.mirror/files/v0.9.4/Release%20v0.9.4%20source%20code.zip/download",
+   "snippet": "Open-source LLM Friendly Web Crawler & Scraper. Crawl4AI is a high-performance, AI‑ready web crawler tailored for LLM data ingestion and RAG ..."
+  },
+  {
+   "title": "Reference | unclecode/crawl4ai",
+   "url": "https://deepwiki.com/unclecode/crawl4ai/13-reference",
+   "snippet": "Crawl4AI follows Semantic Versioning 2.0.0 with specific conventions for different distribution channels. Version Number Format. MAJOR.MINOR.PATCH[-PRERELEASE][+ ..."
+  },
+  {
+   "title": "What is Crawl4AI? The open-source AI crawler",
+   "url": "https://www.centinelanalytica.com/blog/what-is-crawl4ai",
+   "snippet": "Crawl4AI does not always need a browser. Version 0.5.0 added an HTTP-only crawler strategy for pages that do not need JavaScript rendering ..."
+  },
+  {
+   "title": "Crawl4AI",
+   "url": "https://marketplace.microsoft.com/en-ca/product/athinfosystems1641442221349.crawl4ai",
+   "snippet": "Version 0.9.2 + Free Support on Ubuntu 26.04. Crawl4AI is an open-source, self-hosted web crawling and scraping framework designed to extract clean ..."
+  },
+  {
+   "title": "unclecode/crawl4ai - Docker Image",
+   "url": "https://hub.docker.com/r/unclecode/crawl4ai/tags",
+   "snippet": "# Tags for unclecode/crawl4ai\n[latest](https://hub.docker.com/layers/unclecode/crawl4ai/latest/images/sha256-14bcdc57464635d7e1467753eb540e438b3f7b21b0423c8b69fa6dbf4f40658f)\n\n[0.9.4](https://hub.docker.com/layers/unclecode/crawl4ai/0.9.4/images/sha256-048848e548fad60c670bd656cbb3eb204fd999709a30365d3697c411ce50796d)\n\n`docker pull unclecode/crawl4ai:0.9.4`\n\n[0.8.7](https://hub.docker.com/layers/unclecode/crawl4ai/0.8.7/images/sha256-9ad7c6985567ef263bd13a4c14f0ffdb0005f5f2202aac3a33fb759accec9c47)\n\n[0.8.5](https://hub.docker.com/layers/unclecode/crawl4ai/0.8.5/images/sha256-6dfd75f76162455c0debffddfc1e31c70318e3bce0f03fef02deb7c6caf2e01a)\n\n`docker pull unclecode/crawl4ai:0.8.5`\n\n[0.7.6](https://hub.docker.com/layers/unclecode/crawl4ai/0.7.6/images/sha256-9cdc55232c855eec4626954a56fe5f065ec84c75db3a5096c51bdf66960ce58f)\n\n`docker pull unclecode/crawl4ai:0.7.6`\n\n[0.7.5](https://hub.docker.com/layers/unclecode/crawl4ai/0.7.5/images/sha256-a0a5d2c41788f5b91753d376fefe88f25c2a2098c1732594f489cda9acf95181)\n\n`docker pull unclecode/crawl4ai:0.7.5`"
+  }
+ ],
+ "text": "Crawl4AI v0.9.2: Maintenance Bug Fixes\nI'm releasing Crawl4AI v0.9.2, a small maintenance patch that cleans up a dispatcher resource leak and fixes a handful of Docker and GPU build issues. No new ...\npyproject.toml - unclecode/crawl4ai\nOfficial Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1000 credits a month, no card.\nCHANGELOG.md · re-mind/Crawl4AI at main\nVersion Update: Updated version number from 0.3.7 to 0.3.71. Crawler Enhancements: Added sleep_on_close option to AsyncPlaywrightCrawlerStrategy ...\ncrawl4ai · 20.7M downloads on PyPI\ncrawl4ai has been downloaded 20,735,378 times in total on PyPI, including 1,343,936 in the last 30 days. The latest version is 0.9.4, released Sep 23, 2026.\nBuild - Crawl4AI Documentation (v0.9.x)\nCrawl4AI turns any website into LLM-ready Markdown. Call the hosted API with one key, no browsers or proxies to run, or self-host the open-source crawler.\nDownload Release v0.9.4 source code.zip (Crawl4AI)\nOpen-source LLM Friendly Web Crawler & Scraper. Crawl4AI is a high-performance, AI‑ready web crawler tailored for LLM data ingestion and RAG ...\nReference | unclecode/crawl4ai\nCrawl4AI follows Semantic Versioning 2.0.0 with specific conventions for different distribution channels. Version Number Format. MAJOR.MINOR.PATCH[-PRERELEASE][+ ...\nWhat is Crawl4AI? The open-source AI crawler\nCrawl4AI does not always need a browser. Version 0.5.0 added an HTTP-only crawler strategy for pages that do not need JavaScript rendering ...\nCrawl4AI\nVersion 0.9.2 + Free Support on Ubuntu 26.04. Crawl4AI is an open-source, self-hosted web crawling and scraping framework designed to extract clean ...\nunclecode/crawl4ai - Docker Image\n# Tags for unclecode/crawl4ai\n[latest](https://hub.docker.com/layers/unclecode/crawl4ai/latest/images/sha256-14bcdc57464635d7e1467753eb540e438b3f7b21b0423c8b69fa6dbf4f40658f)\n\n[0.9.4](https://hub.docker.com/layers/unclecode/crawl4ai/0.9.4/images/sha256-048848e548fad60c670bd656cbb3eb204fd999709a30365d3697c411ce50796d)\n\n`docker pull unclecode/crawl4ai:0.9.4`\n\n[0.8.7](https://hub.docker.com/layers/unclecode/crawl4ai/0.8.7/images/sha256-9ad7c6985567ef263bd13a4c14f0ffdb0005f5f2202aac3a33fb759accec9c47)\n\n[0.8.5](https://hub.docker.com/layers/unclecode/crawl4ai/0.8.5/images/sha256-6dfd75f76162455c0debffddfc1e31c70318e3bce0f03fef02deb7c6caf2e01a)\n\n`docker pull unclecode/crawl4ai:0.8.5`\n\n[0.7.6](https://hub.docker.com/layers/unclecode/crawl4ai/0.7.6/images/sha256-9cdc55232c855eec4626954a56fe5f065ec84c75db3a5096c51bdf66960ce58f)\n\n`docker pull unclecode/crawl4ai:0.7.6`\n\n[0.7.5](https://hub.docker.com/layers/unclecode/crawl4ai/0.7.5/images/sha256-a0a5d2c41788f5b91753d376fefe88f25c2a2098c1732594f489cda9acf95181)\n\n`docker pull unclecode/crawl4ai:0.7.5`",
+ "seconds": 2.96,
+ "error": null,
+ "query": "crawl4ai latest version"
+}

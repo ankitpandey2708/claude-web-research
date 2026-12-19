@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "Claude Code | Brutal AI API docs",
+   "url": "https://brutal.ai/en/models/docs/claude-code",
+   "snippet": "If Claude Code sends no level for a model, the model's default applies. Use /compact when a session drifts and /clear between unrelated tasks."
+  },
+  {
+   "title": "Claude Code Version Tracker: Environment Variables, Feature Gates & Models - TurboAI",
+   "url": "https://www.turboai.dev/blog/claude-code-versions",
+   "snippet": "Every Claude Code release analyzed. Track undocumented environment variables, feature gates, model IDs, and changelog across all versions."
+  },
+  {
+   "title": "Claude Code | LynShen Docs",
+   "url": "https://docs.lynshen.org/en/docs/agents/claude-code",
+   "snippet": "Change the default in /config . New Claude models accept only the default sampling parameters. Claude Code uses a local estimate."
+  },
+  {
+   "title": "Claude Code — BeansAI Docs",
+   "url": "https://beansai.dev/en/docs/claude-code",
+   "snippet": "Use CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000 to unlock the full Sonnet and Opus output window. Keep separate settings files per project with --settings ./claude. ..."
+  },
+  {
+   "title": "Claude Code Setup Guide",
+   "url": "https://docs.toapis.com/docs/en/integrations/claude-code",
+   "snippet": "Claude Code supports multiple ways to configure a custom API endpoint. You can point it to ToAPIs as a drop-in replacement for the Anthropic API."
+  },
+  {
+   "title": "Claude Code setup: base URL and model slots - OpenLLM Docs",
+   "url": "https://docs.openllm.sh/clients/claude-code",
+   "snippet": "Run Claude Code through OpenLLM with openllm claude, map the Opus, Sonnet and Haiku slots to your models, or set ANTHROPIC_BASE_URL ..."
+  },
+  {
+   "title": "Claude Code + apimodels: run claude-opus-5-5 with three env vars",
+   "url": "https://apimodels.app/docs/claude-code",
+   "snippet": "Claude Code is an agentic coding tool that runs on your own machine. files in your home dir (~/.claude/) are safe by default. If a key is leaked, reset it ..."
+  },
+  {
+   "title": "Visual Studio Code for the Web",
+   "url": "https://vscode.dev/github/nandstech01/zenn-content/blob/main/articles/claude-code-ai.md",
+   "snippet": ""
+  },
+  {
+   "title": "Claude Code Setup | model-go Docs",
+   "url": "https://docs.model-go.com/en/guide/claude-code",
+   "snippet": "​ Claude Code is Anthropic's official coding assistant CLI. Make sure the token belongs to a group that includes Claude models."
+  },
+  {
+   "title": "r/claude",
+   "url": "https://www.reddit.com/r/claude/",
+   "snippet": "Memory safety is the default, and you can go further and prove full functional correctness. Functions carry requires and ensures contracts written in AnTT, ..."
+  }
+ ],
+ "text": "Claude Code | Brutal AI API docs\nIf Claude Code sends no level for a model, the model's default applies. Use /compact when a session drifts and /clear between unrelated tasks.\nClaude Code Version Tracker: Environment Variables, Feature Gates & Models - TurboAI\nEvery Claude Code release analyzed. Track undocumented environment variables, feature gates, model IDs, and changelog across all versions.\nClaude Code | LynShen Docs\nChange the default in /config . New Claude models accept only the default sampling parameters. Claude Code uses a local estimate.\nClaude Code — BeansAI Docs\nUse CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000 to unlock the full Sonnet and Opus output window. Keep separate settings files per project with --settings ./claude. ...\nClaude Code Setup Guide\nClaude Code supports multiple ways to configure a custom API endpoint. You can point it to ToAPIs as a drop-in replacement for the Anthropic API.\nClaude Code setup: base URL and model slots - OpenLLM Docs\nRun Claude Code through OpenLLM with openllm claude, map the Opus, Sonnet and Haiku slots to your models, or set ANTHROPIC_BASE_URL ...\nClaude Code + apimodels: run claude-opus-5-5 with three env vars\nClaude Code is an agentic coding tool that runs on your own machine. files in your home dir (~/.claude/) are safe by default. If a key is leaked, reset it ...\nVisual Studio Code for the Web\n\nClaude Code Setup | model-go Docs\n​ Claude Code is Anthropic's official coding assistant CLI. Make sure the token belongs to a group that includes Claude models.\nr/claude\nMemory safety is the default, and you can go further and prove full functional correctness. Functions carry requires and ensures contracts written in AnTT, ...",
+ "seconds": 2.89,
+ "error": null,
+ "query": "claude code MAX_MCP_OUTPUT_TOKENS default"
+}

@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "quotes-scraper - Tahanima",
+   "url": "https://github.com/Tahanima/quotes-scraper",
+   "snippet": "This project aims to extract the quotes and the names of their authors from the Quotes to Scrape site. http://quotes.toscrape.com/"
+  },
+  {
+   "title": "Scraping Issue: Only retrieving quotes from one page despite attempts to scrape multiple pages",
+   "url": "https://stackoverflow.com/questions/76635996/scraping-issue-only-retrieving-quotes-from-one-page-despite-attempts-to-scrape",
+   "snippet": "I was tasked with implementing a program that automatically scrapes all quotes (from all next pages) from the http://quotes.toscrape.com/js- ..."
+  },
+  {
+   "title": "Web scraping quotes from famous people available from the internet using Python",
+   "url": "https://medium.com/@artjovianprojects/web-scraping-quotes-from-famous-people-available-from-the-internet-using-python-695dda3df7dd",
+   "snippet": "For this project, we scrape https://quotestoscrape.com to gather things said in the past by well known people of the time. To do this we'll run ..."
+  },
+  {
+   "title": "Trying to grab a quote (Example) | Treehouse Community",
+   "url": "https://teamtreehouse.com/community/trying-to-grab-a-quote",
+   "snippet": "I'm a novice coder...I'm trying to create a random number which would be used to grab both a quote and author from variable and have it written. Would love ..."
+  },
+  {
+   "title": "JS & HTML quotes: an example - JavaScript",
+   "url": "https://www.sitepoint.com/community/t/js-html-quotes-an-example/99574",
+   "snippet": "Strings in javascript can be created with single quotes or double quotes. a = \"yep\"; b = 'yep';. You can safely use the other type of quote in ..."
+  },
+  {
+   "title": "Top Ten tags",
+   "url": "http://quotes.toscrape.com/page/0/",
+   "snippet": "Top Ten tags love inspirational life humor books reading friendship friends truth simile Quotes by: GoodReads.com Made with ❤ by Zyte"
+  },
+  {
+   "title": "Top Ten tags",
+   "url": "http://quotes.toscrape.com/tableful/tag/world/page/1/",
+   "snippet": "# [Quotes to Scrape](http://quotes.toscrape.com/)\n| Viewing tag: [world](http://quotes.toscrape.com/tableful/tag/world/page/1/) | ### Top Ten tags<br> [love](http://quotes.toscrape.com/tableful/tag/love/page/1/) (14) <br>[inspirational](http://quotes.toscrape.com/tableful/tag/inspirational/page/1/) (13) <br>[life](http://quotes.toscrape.com/tableful/tag/life/page/1/) (13) <br>[humor](http://quotes.toscrape.com/tableful/tag/humor/page/1/) (12) <br>[books](http://quotes.toscrape.com/tableful/tag/books/page/1/) (11) <br>[reading](http://quotes.toscrape.com/tableful/tag/reading/page/1/) (7) <br>[friendship](http://quotes.toscrape.com/tableful/tag/friendship/page/1/) (5) <br>[friends](http://quotes.toscrape.com/tableful/tag/friends/page/1/) (4) <br>[truth](http://quotes.toscrape.com/tableful/tag/truth/page/1/) (4) <br>[simile](http://quotes.toscrape.com/tableful/tag/simile/page/1/) (3) |\n|-|-|\n| “The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.” Author: Albert Einstein |\n| Tags:<br> <br> [change](http://quotes.toscrape.com/tableful/tag/change/page/1/) [deep-thoughts](http://quotes.toscrape.com/tableful/tag/deep-thoughts/page/1/) [thinking](http://quotes.toscrape.com/tableful/tag/thinking/page/1/) [world](http://quotes.toscrape.com/tableful/tag/world/page/1/) |\n|  |"
+  },
+  {
+   "title": "Where can I go to get a quote for a web scraping project? : r/webscraping",
+   "url": "https://www.reddit.com/r/webscraping/comments/ykmavd/where_can_i_go_to_get_a_quote_for_a_web_scraping/",
+   "snippet": "I go to get a quote for a web scraping project? prob 10-20 bucks is reasonable. It's pretty straightforward to scrape,"
+  },
+  {
+   "title": "r/javascript",
+   "url": "https://www.reddit.com/r/javascript/",
+   "snippet": "r/javascript: Chat about javascript and javascript related projects. Yes, typescript counts. Please keep self promotion to a ..."
+  },
+  {
+   "title": "JavaScript: The World's Most Misunderstood Programming Language - Douglas Crockford",
+   "url": "https://www.crockford.com/javascript/javascript.html",
+   "snippet": "JavaScript, aka Mocha, aka LiveScript, aka JScript, aka ECMAScript, is one of the world's most popular programming languages. Virtually every personal computer ..."
+  }
+ ],
+ "text": "quotes-scraper - Tahanima\nThis project aims to extract the quotes and the names of their authors from the Quotes to Scrape site. http://quotes.toscrape.com/\nScraping Issue: Only retrieving quotes from one page despite attempts to scrape multiple pages\nI was tasked with implementing a program that automatically scrapes all quotes (from all next pages) from the http://quotes.toscrape.com/js- ...\nWeb scraping quotes from famous people available from the internet using Python\nFor this project, we scrape https://quotestoscrape.com to gather things said in the past by well known people of the time. To do this we'll run ...\nTrying to grab a quote (Example) | Treehouse Community\nI'm a novice coder...I'm trying to create a random number which would be used to grab both a quote and author from variable and have it written. Would love ...\nJS & HTML quotes: an example - JavaScript\nStrings in javascript can be created with single quotes or double quotes. a = \"yep\"; b = 'yep';. You can safely use the other type of quote in ...\nTop Ten tags\nTop Ten tags love inspirational life humor books reading friendship friends truth simile Quotes by: GoodReads.com Made with ❤ by Zyte\nTop Ten tags\n# [Quotes to Scrape](http://quotes.toscrape.com/)\n| Viewing tag: [world](http://quotes.toscrape.com/tableful/tag/world/page/1/) | ### Top Ten tags<br> [love](http://quotes.toscrape.com/tableful/tag/love/page/1/) (14) <br>[inspirational](http://quotes.toscrape.com/tableful/tag/inspirational/page/1/) (13) <br>[life](http://quotes.toscrape.com/tableful/tag/life/page/1/) (13) <br>[humor](http://quotes.toscrape.com/tableful/tag/humor/page/1/) (12) <br>[books](http://quotes.toscrape.com/tableful/tag/books/page/1/) (11) <br>[reading](http://quotes.toscrape.com/tableful/tag/reading/page/1/) (7) <br>[friendship](http://quotes.toscrape.com/tableful/tag/friendship/page/1/) (5) <br>[friends](http://quotes.toscrape.com/tableful/tag/friends/page/1/) (4) <br>[truth](http://quotes.toscrape.com/tableful/tag/truth/page/1/) (4) <br>[simile](http://quotes.toscrape.com/tableful/tag/simile/page/1/) (3) |\n|-|-|\n| “The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking.” Author: Albert Einstein |\n| Tags:<br> <br> [change](http://quotes.toscrape.com/tableful/tag/change/page/1/) [deep-thoughts](http://quotes.toscrape.com/tableful/tag/deep-thoughts/page/1/) [thinking](http://quotes.toscrape.com/tableful/tag/thinking/page/1/) [world](http://quotes.toscrape.com/tableful/tag/world/page/1/) |\n|  |\nWhere can I go to get a quote for a web scraping project? : r/webscraping\nI go to get a quote for a web scraping project? prob 10-20 bucks is reasonable. It's pretty straightforward to scrape,\nr/javascript\nr/javascript: Chat about javascript and javascript related projects. Yes, typescript counts. Please keep self promotion to a ...\nJavaScript: The World's Most Misunderstood Programming Language - Douglas Crockford\nJavaScript, aka Mocha, aka LiveScript, aka JScript, aka ECMAScript, is one of the world's most popular programming languages. Virtually every personal computer ...",
+ "seconds": 3.0,
+ "error": null,
+ "query": "quotes to scrape javascript"
+}

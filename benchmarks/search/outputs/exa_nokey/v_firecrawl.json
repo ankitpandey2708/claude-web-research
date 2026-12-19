@@ -1,0 +1,48 @@
+{
+ "results": [
+  {
+   "title": "firecrawl-py v4.63.0",
+   "url": "https://pypi.org/project/firecrawl-py/"
+  },
+  {
+   "title": "Versions - firecrawl-py - PyPI | ReversingLabs Spectra Assure Community",
+   "url": "https://secure.software/pypi/packages/firecrawl-py/versions"
+  },
+  {
+   "title": "PyPI Download Stats",
+   "url": "https://pypistats.org/packages/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py maintenance and runtime support",
+   "url": "https://keelbench.com/pkg/pypi/firecrawl-py/"
+  },
+  {
+   "title": "firecrawl-py changelog and release notes | PyPI",
+   "url": "https://packagetrack.dev/pypi/firecrawl-py"
+  },
+  {
+   "title": "Package profile for firecrawl-py | PySpect",
+   "url": "https://pyspect.com/package-profile/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py (PyPI) — latest version 4.62.0",
+   "url": "https://vigia.coredls.cloud/pypi/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py — PyPI Stats",
+   "url": "https://pypistats.com/packages/firecrawl-py"
+  },
+  {
+   "title": "Python SDK | Firecrawl",
+   "url": "https://docs.firecrawl.dev/sdks/python"
+  },
+  {
+   "title": "apps/python-sdk/README.md",
+   "url": "https://github.com/firecrawl/firecrawl/blob/main/apps/python-sdk/README.md"
+  }
+ ],
+ "text": "Title: firecrawl-py v4.63.0\nURL: https://pypi.org/project/firecrawl-py/\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py v4.63.0\n\nPython SDK for Firecrawl, the knowledge infrastructure to make your agents smarter. Search, scrape and interact with the web, plus Firecrawl Alexandria, our library of everything else.\n\n- Author: Firecrawl\n- Author email: Firecrawl <nick@mendable.ai>\n- License: MIT License\n- Python: >=3.8\n- Homepage: https://github.com/firecrawl/firecrawl\n- Package URL: https://pypi.org/project/firecrawl-py/\n\n...\n\n## Version History\n\n| Version | Uploaded | Type | Yanked |\n| --- | --- | --- | --- |\n| 4.63.0 | 2026-12-17T16:29:29.560973Z | sdist | no |\n| 4.62.0 | 2026-12-13T20:25:16.607788Z | sdist | no |\n| 4.61.0 | 2026-12-11T19:38:20.974565Z | sdist | no |\n| 4.60.0 | 2026-12-02T15:22:48.393236Z | sdist | no |\n| 4.59.0 | 2026-11-27T20:51:38.353212Z | sdist | no |\n| 4.57.0 | 2026-11-12T15:19:02.840132Z | sdist | no |\n| 4.55.0 | 2026-11-04T16:10:12.354912Z | sdist | no |\n| 4.54.0 | 2026-10-22T13:44:18.836866Z | sdist | no |\n| 4.53.3 | 2026-10-22T00:23:28.009437Z | sdist | no |\n| 4.53.2 | 2026-10-19T18:07:15.353750Z | sdist | no |\n| 4.53.1 | 2026-10-19T17:08:31.627491Z | sdist | no |\n| 4.53.0 | 2026-10-19T05:31:43.712889Z | sdist | no |\n| 4.52.1 | 2026-10-19T01:17:00.516967Z | sdist | no |\n| 4.52.0 | 2026-10-19T00:35:04.712001Z | sdist | no |\n| 4.51.0 | 2026-10-18T23:06:52.152198Z | sdist | no |\n| 4.50.0 | 2026-10-08T20:35:33.632190Z | sdist | no |\n| 4.49.3 | 2026-10-07T21:22:35.886991Z | sdist | no |\n| 4.49.2 | 2026-10-07T07:20:48.983996Z | sdist | no |\n| 4.49.1 | 2026-10-06T22:43:22.333858Z | sdist | no |\n| 4.49.0 | 2026-10-06T19:18:30.287705Z | sdist | no |\n\n---\n\n---\n\nTitle: Versions - firecrawl-py - PyPI | ReversingLabs Spectra Assure Community\nURL: https://secure.software/pypi/packages/firecrawl-py/versions\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py\n\n4.63.0\n\nArtifact:\n\n...\n\n## Versions overview\n\n75.34M\n\n...\n\nv4.63.0\n\nArtifact: firecrawl_py-4.63.0-py3-none-any.whl\n\n New!\n\nPublished: about 7 hours ago\n\n...\n\nv4.62.0\n\nArtifact: firecrawl_py-4.62.0-py3-none-any.whl\n\nPublished: 4 days ago\n\n---\n\nTitle: PyPI Download Stats\nURL: https://pypistats.org/packages/firecrawl-py\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py\n\n PyPI page Home page Author: Firecrawl License: MIT License Summary: Python SDK for Firecrawl, the knowledge infrastructure to make your agents smarter. Search, scrape and interact with the web, plus Firecrawl Alexandria, our library of\n\n---\n\nTitle: firecrawl-py maintenance and runtime support\nURL: https://keelbench.com/pkg/pypi/firecrawl-py/\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py\n\nPyPI\n\nactive\n\nThe latest release is less than 12 months old.\n\nfirecrawl-py last released 4.62.0 on 2026-12-13. Its latest version requires Python >=3.8.\n\n## Facts\n\nLatest release\n\n4.62.0, 2026-12-13 (2 days ago)\n\n...\n\nSource\n\npypi.org (checked 2026-12-14)\n\n## Major versions\n\n5 major versions have been published.\n\n| Major | First version | First released | Latest version | Latest released |\n| --- | --- | --- | --- | --- |\n| 4 | 4.0.0 | 2025-08-29 | 4.62.0 | 2026-12-13 |\n\n---\n\nTitle: firecrawl-py changelog and release notes | PyPI\nURL: https://packagetrack.dev/pypi/firecrawl-py\nPublished: N/A\nAuthor: N/A\nHighlights:\nLatest stable\n\n0 1 2 3 4 5 6 7 8 9. 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9. 0 1 2 3 4 5 6 7 8 9 4.62.0\n\n- Last release 4 days ago\n\n13 Dec 2026\n\n...\n\npypi/\n\n...\n\nThis project publishes no release notes; versions are listed without them.\n\n4.62.0 13 Dec 2026\n\n---\n\nTitle: Package profile for firecrawl-py | PySpect\nURL: https://pyspect.com/package-profile/firecrawl-py\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py\n\n...\n\n- Documentation:\n\n...\n\n- Source: https://github.com/firecrawl/firecrawl\n- Number of releases: 224\n- First release: 0.0.1 on 2024-04-12\n- Latest release: 4.62.0 on 2026-12-13\n- Latest release size: 179.0 KB (pure Python wheel)\n\n---\n\nTitle: firecrawl-py (PyPI) — latest version 4.62.0\nURL: https://vigia.coredls.cloud/pypi/firecrawl-py\nPublished: N/A\nAuthor: N/A\nHighlights:\nfirecrawl-py (PyPI) — latest version 4.62.0\n\n# firecrawl-py active\n\nPython SDK for Firecrawl, the knowledge infrastructure to make your agents smarter. Search, scrape and interact with the web, plus Firecrawl Alexandria, our library of everything else.\n\nThe latest stable version of firecrawl-py is 4.62.0, published on 2026-12-13. Verified by Vigia on 2026-12-13.\n\n| Latest stable version | 4.62.0 |\n| --- | --- |\n| Published | 2026-12-13 20:25:16 UTC |\n| Install | `pip install --upgrade firecrawl-py` |\n| Requires | `python >=3.8` |\n| License | MIT License |\n| Advisories on latest version | none known |\n| Last verified | 2026-12-13 20:38:30 UTC |\n| Sources | pypi.org |\n\n## Maintenance\n\n| Activity | active |\n| --- | --- |\n| Last stable release | 2026-12-13 20:25:16 UTC · 0 days ago |\n| Stable releases in the last 12 months | 97 |\n| Published versions | 224 |\n\n...\n\n| Version | Published |\n| --- | --- |\n| `4.62.0` | 2026-12-13 20:25:16 UTC |\n\n...\n\n## Version compatibility\n\nNewest stable version that declares support for each runtime version (from the requirements published with each version).\n\n| Runtime | Newest compatible version |\n| --- | --- |\n| `python 3.8` | `4.62.0` |\n| `python 3.9` | `4.62.0` |\n| `python 3.10` | `4.62.0` |\n| `python 3.11` | `4.62.0` |\n| `python 3.12` | `4.62.0` |\n| `python 3.13` | `4.62.0` |\n\n---\n\nTitle: firecrawl-py — PyPI Stats\nURL: https://pypistats.com/packages/firecrawl-py\nPublished: N/A\nAuthor: N/A\nHighlights:\n# firecrawl-py\n\n...\n\nv4.62.0 by Firecrawl MIT License\n\n$ pip install firecrawl-py\n\n...\n\nBased on latest version 4.62.0. If you're running an older version, check OSV for your specific version.\n\n...\n\n### Package Info\n\nLatest Version\n: 4.62.0\n\nAuthor\n: Firecrawl\n\n---\n\nTitle: Python SDK | Firecrawl\nURL: https://docs.firecrawl.dev/sdks/python\nPublished: N/A\nAuthor: N/A\nHighlights:\n# Python\n\nFirecrawl Python SDK is a wrapper around the Firecrawl API to search, scrape, and crawl the web and get clean Markdown or structured data.\n\n## Installation\n\nTo install the Firecrawl Python SDK, you can use pip:\n\n...\n\n# pip install firecrawl\n\nfrom\n\n---\n\nTitle: apps/python-sdk/README.md\nURL: https://github.com/firecrawl/firecrawl/blob/main/apps/python-sdk/README.md\nPublished: N/A\nAuthor: N/A\nHighlights:\n# apps/python-sdk/README.md\n\n- Branch: main\n- Repository: firecrawl/firecrawl\n\n---\n\n# Firecrawl Python SDK\n\n...\n\nThis is the Python SDK. Use\n\n...\n\n## Installation\n\nTo install the Firecrawl Python SDK, you can use pip:\n\n```bash \npip install firecrawl\n```",
+ "seconds": 0.63,
+ "error": null,
+ "query": "firecrawl-py latest version"
+}

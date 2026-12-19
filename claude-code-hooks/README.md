@@ -2,9 +2,9 @@
 
 - Search: Keenable. `WebSearch` blocked unless Keenable fails.
 - Read, two orders (setting `WEB_READ_FIRST`):
-  - `browser` (default): browser → Exa → Keenable → `WebFetch`. Claude reads the page itself.
+  - `browser` (default): browser → Exa → Firecrawl → Keenable → `WebFetch`. Claude reads the page itself.
   - `webfetch`: `WebFetch` first; if it fails (403, empty, content missing) or long passages are needed
-    verbatim, browser → Exa → Keenable. Sites where `WebFetch` failed are remembered (30 days) and read with the
+    verbatim, browser → Exa → Firecrawl → Keenable. Sites where `WebFetch` failed are remembered (30 days) and read with the
     tool that worked there.
   - Browser = Firefox if connected, else Chrome, else skipped.
 - End check: 2+ searches → read one different page per search (max 3), or sent back once.
@@ -40,6 +40,7 @@ Reading ([benchmark](../benchmarks/pages/README.md#reading-does-the-tool-return-
 |---|---|---|---|
 | Firefox | 48 | 4.0* | G2 (empty) |
 | Exa | 48 | 0.7 (no key 1.8) | infinite scroll |
+| Firecrawl | 48 (no key: same) | 4.0 (no key 2.6) | infinite scroll, 1 phrase; the only one that read G2 whole |
 | Keenable | 47 | 2.0 (no key 2.9) | infinite scroll, 1 phrase |
 | Chrome | 44 | 4.3* | G2, Medium (Cloudflare) |
 | `WebFetch` | 0 | 14.2 | returns a model's answer, not the page |
@@ -50,9 +51,11 @@ Search ([benchmark](../benchmarks/search/README.md), 21 queries, one run):
 
 | tool | right page found | at #1 | median s |
 |---|---|---|---|
-| Keenable | 18 | 12 | 1.4 |
+| Exa (keyless: 20, 17, 0.9) | 20 | 18 | 1.0 |
+| Keenable (used by these hooks) | 18 | 12 | 1.4 |
 | WebSearch extended | 16 | 8 | 4.5 |
 | WebSearch standard | 13 | 8 | 4.5 |
+| Firecrawl (keyless) | 7 | 5 | 3.6 |
 
 ## Install
 
@@ -74,8 +77,9 @@ incomplete (Exa/Keenable 1/5 phrases, browsers 5/5).
 |---|---|---|
 | Keenable: `--header "X-API-Key: <key>"` in step 1 | 10 req/s per IP; over it, WebSearch allowed for 10 min | own limit; free key 100,000 req/month |
 | Exa: `EXA_API_KEY=...` in `~/.claude/hooks/.env` | hosted MCP server, all ~40k-char chunks joined | `/contents`, one call |
+| Firecrawl: `FIRECRAWL_API_KEY=...` in `~/.claude/hooks/.env` | free, capped per IP per day (`429` when used up) | your plan's limits |
 
-## Why Keenable is MCP and Exa a script
+## Why Keenable is MCP, and Exa and Firecrawl scripts
 
 | server | no key | whole page, one call |
 |---|---|---|
@@ -83,7 +87,8 @@ incomplete (Exa/Keenable 1/5 phrases, browsers 5/5).
 | Exa hosted MCP | works | no: ~40k chars/call max |
 | Exa npm `exa-mcp-server` 3.7.0 | fails | yes, with a key (`maxCharacters` raised; default 3,000) |
 
-Exa via MCP: no key or whole pages, not both. The script does both. Keenable search via a Bash script instead of MCP
+Exa via MCP: no key or whole pages, not both. The script does both. Firecrawl is used only for reading, so a
+script avoids one more MCP server (its tool descriptions and instructions in every session). Keenable search via a Bash script instead of MCP
 (3 questions): same answers, time and cost; one query held for approval (parsed as two commands). Tested 2026-12-19.
 
 ## Hooks
@@ -92,10 +97,10 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 |---|---|---|
 | SessionStart | inject the policy | same, its own policy text |
 | `WebSearch` | blocked unless a Keenable search failed in the last 10 min or Keenable isn't connected | same |
-| `WebFetch`, web-fetch agent | blocked until browser (if connected), Exa and Keenable tried the URL | allowed, except on a learned site: there blocked until the learned tool and the steps after it tried the URL |
-| Firefox/Chrome `new_page`, `navigate_page`; Exa command | allowed | blocked until `WebFetch` tried the URL, unless the site is learned; local and private addresses never blocked |
+| `WebFetch`, web-fetch agent | blocked until browser (if connected), Exa, Firecrawl and Keenable tried the URL | allowed, except on a learned site: there blocked until the learned tool and the steps after it tried the URL |
+| Firefox/Chrome `new_page`, `navigate_page`; Exa and Firecrawl commands | allowed | blocked until `WebFetch` tried the URL, unless the site is learned; local and private addresses never blocked |
 | Firefox `get_page_text` | `maxLength` 20,000 → 5,000,000 | same |
-| Keenable `fetch_page_content` | blocked until browser (if connected) and Exa tried the URL; then cap and `prompt` removed | same |
+| Keenable `fetch_page_content` | blocked until browser (if connected), Exa and Firecrawl tried the URL; then cap and `prompt` removed | same |
 | after a read | – | `WebFetch` tried the URL, then Claude used another tool on it → site learned with that tool |
 | Stop | 2+ searches, fewer than min(searches, 3) different pages read → sent back once | same |
 
@@ -103,11 +108,11 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
   URL replaces the entry; entries expire after `SITE_DAYS`. Delete the file to forget them all.
 - Tried = the tool was called on the URL, success or failure. Browser tried = `new_page`/`navigate_page`.
 - Chrome reads via `evaluate_script` returning `document.body.innerText` (185k-char page returned whole).
-- Exa: `python web_read_guard.py exa <url>` via Bash; pages over 20,000 chars saved to a temp file.
+- Exa / Firecrawl: `python web_read_guard.py exa|firecrawl <url>` via Bash; pages over 20,000 chars saved to a temp file.
 - Not counted as pages: failed reads, reads under `MIN_PAGE_CHARS` (blank, blocked, login wall, script returning a value).
 - Connected servers: from the transcript's `deferred_tools_delta`. Unreadable → WebSearch allowed, browser skipped.
 - State: `~/.claude/hooks/state/<session>.json`, kept 7 days. Stop uses the larger of state and transcript counts.
-- ~150 ms per hook call (~120 ms Python startup). No shell; Bash/PowerShell trigger the hook only for the Exa command.
+- ~150 ms per hook call (~120 ms Python startup). No shell; Bash/PowerShell trigger the hook only for the Exa and Firecrawl commands.
 
 ## Settings (top of `web_read_guard.py`)
 
@@ -135,12 +140,12 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 - Blank/blocked browser pages aren't blocked; Claude must move to Exa. They don't count.
 - A real page under 500 chars doesn't count (one unneeded send-back).
 - Both browsers connected: policy says Firefox, hook accepts either.
-- Counted reads: Firefox `get_page_text`/`evaluate_script`, Chrome `evaluate_script`/`take_snapshot`, Exa, Keenable
+- Counted reads: Firefox `get_page_text`/`evaluate_script`, Chrome `evaluate_script`/`take_snapshot`, Exa, Firecrawl, Keenable
   fetch, WebFetch, web-fetch agent, curl/wget/Invoke-WebRequest.
 
 ## Files
 
 | file | purpose |
 |---|---|
-| `web_read_guard.py` | all hooks (no args); Exa reader (`exa <url>...`) |
+| `web_read_guard.py` | all hooks (no args); Exa and Firecrawl readers (`exa <url>...`, `firecrawl <url>...`) |
 | `install.py` | installs, updates or removes the hooks and permissions |

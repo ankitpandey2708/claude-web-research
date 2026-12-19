@@ -2,7 +2,7 @@
 
 Usage:  python reading.py [--tools a,b] [--pages x,y]   run the tools, then score
         python reading.py --score-only                  score the saved outputs
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, exa_nokey, keenable_nokey, claude_webfetch, chrome
+Tools:  jina, firecrawl, firecrawl_nokey, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, exa_nokey, keenable_nokey, claude_webfetch, chrome
 Writes: outputs/<tool>/<page>.md, results/<tool>.json, results/scores.json (score: check phrases in canaries.json)
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
@@ -64,6 +64,14 @@ async def crawl4ai(url):
     md = res.markdown
     return getattr(md, "raw_markdown", None) or str(md)
 
+
+def firecrawl_nokey(url):
+    """Firecrawl /v2/scrape without a key (free, daily per-IP cap); same request as firecrawl."""
+    r = requests.post("https://api.firecrawl.dev/v2/scrape", json={"url": url, "formats": ["markdown"]}, timeout=TIMEOUT)
+    d = r.json()
+    if r.status_code != 200 or not d.get("success"):
+        raise RuntimeError(f"HTTP {r.status_code}: {str(d.get('error') or d)[:300]}")
+    return d["data"].get("markdown") or ""
 
 def _exa(url, live):
     body = {"urls": [url], "text": True}
@@ -232,9 +240,9 @@ def _unwrap_eval(out):
 
 
 # ---------------------------------------------------------------- runner
-SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "exa_nokey": exa_nokey, "claude_webfetch": claude_webfetch}
+SYNC = {"jina": jina, "firecrawl": firecrawl, "firecrawl_nokey": firecrawl_nokey, "exa": exa, "exa_live": exa_live, "exa_nokey": exa_nokey, "claude_webfetch": claude_webfetch}
 ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full, "keenable_nokey": keenable_nokey}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
+ALL = ["jina", "firecrawl", "firecrawl_nokey", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
 
 
 async def run_tool(tool, pages):
@@ -271,7 +279,7 @@ async def run_tool(tool, pages):
 
 
 CANARIES = json.loads((ROOT / "canaries.json").read_text(encoding="utf-8"))
-TOOLS = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
+TOOLS = ["jina", "firecrawl", "firecrawl_nokey", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
 
 
 def norm(s):

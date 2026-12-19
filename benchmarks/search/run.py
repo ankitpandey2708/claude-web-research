@@ -1,9 +1,9 @@
-"""Search benchmark: Claude Code WebSearch vs Keenable search_web_pages.
+"""Search benchmark: Claude Code WebSearch vs Keenable, Exa and Firecrawl search.
 
 Usage:  python run.py [--tools a,b] [--queries x,y] [--workers N]
-Tools:  websearch (mode standard), websearch_extended, keenable
+Tools:  websearch (mode standard), websearch_extended, keenable, exa, exa_nokey, firecrawl_nokey
 Writes: outputs/<tool>/<query>.json (raw), results/<tool>.json, then prints the score table (score.py).
-Keys:   KEENABLE_API_KEY from ../../.env (repo root) or ./.env
+Keys:   KEENABLE_API_KEY, EXA_API_KEY from ../../.env (repo root) or ./.env; the *_nokey tools use none
 """
 import argparse, asyncio, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -75,10 +75,62 @@ async def _keenable(q):
     return {"results": results, "text": text, "seconds": round(secs, 2), "raw_keys": list(data.keys())}
 
 
+def exa(q):
+    import requests
+    t0 = time.time()
+    r = requests.post("https://api.exa.ai/search", timeout=TIMEOUT, headers={"x-api-key": os.environ["EXA_API_KEY"]},
+                      json={"query": q, "numResults": 10, "contents": {"highlights": True}})
+    secs = time.time() - t0
+    r.raise_for_status()
+    results = [{"title": i.get("title"), "url": i.get("url"), "snippet": "\n".join(i.get("highlights") or [])}
+               for i in r.json().get("results", [])]
+    return {"results": results, "text": "\n".join(f"{x['title']}\n{x['snippet']}" for x in results),
+            "seconds": round(secs, 2)}
+
+
+def exa_nokey(q):
+    """Exa's hosted MCP server (no key), tool web_search_exa, default options."""
+    import re, requests
+    t0 = time.time()
+    r = requests.post("https://mcp.exa.ai/mcp", timeout=TIMEOUT,
+                      headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+                      json={"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                            "params": {"name": "web_search_exa", "arguments": {"query": q}}})
+    secs = time.time() - t0
+    r.raise_for_status()
+    r.encoding = "utf-8"
+    data = [l[6:] for l in r.text.splitlines() if l.startswith("data: ")]
+    res = json.loads(data[-1] if data else r.text).get("result") or {}
+    text = "".join(c.get("text", "") for c in res.get("content", []))
+    if res.get("isError"):
+        raise RuntimeError(text[:500])
+    results = [{"title": m.group(1).strip(), "url": m.group(2).strip()}
+               for m in re.finditer(r"^Title: (.*)\nURL: (\S+)", text, re.M)]
+    return {"results": results, "text": text, "seconds": round(secs, 2)}
+
+
+def firecrawl_nokey(q):
+    """Firecrawl /v2/search without a key (free, daily per-IP cap), default options."""
+    import requests
+    t0 = time.time()
+    r = requests.post("https://api.firecrawl.dev/v2/search", timeout=TIMEOUT, json={"query": q, "limit": 10})
+    secs = time.time() - t0
+    d = r.json()
+    if r.status_code != 200 or not d.get("success"):
+        raise RuntimeError(f"HTTP {r.status_code}: {str(d.get('error') or d)[:300]}")
+    results = [{"title": i.get("title"), "url": i.get("url"), "snippet": i.get("description")}
+               for i in (d.get("data") or {}).get("web", [])]
+    return {"results": results, "text": "\n".join(f"{x['title']}\n{x['snippet'] or ''}" for x in results),
+            "seconds": round(secs, 2)}
+
+
 TOOLS = {
     "websearch": lambda q: websearch(q, "standard"),
     "websearch_extended": lambda q: websearch(q, "extended"),
     "keenable": lambda q: asyncio.run(_keenable(q)),
+    "exa": exa,
+    "exa_nokey": exa_nokey,
+    "firecrawl_nokey": firecrawl_nokey,
 }
 
 

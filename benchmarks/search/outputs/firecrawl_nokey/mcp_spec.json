@@ -1,0 +1,58 @@
+{
+ "results": [
+  {
+   "title": "What is the model context protocol (MCP)? The definitive guide to AI's new integration standard",
+   "url": "https://www.sdxcentral.com/sdx-explainers/what-is-the-model-context-protocol-mcp-the-definitive-guide-to-ais-new-integration-standard/",
+   "snippet": "# What is the model context protocol (MCP)? The definitive guide to AI’s new integration standard\n## Understanding the MCP architecture\nThe user requests that are in the MCP format get converted into the [JSON-RPC](https://www.jsonrpc.org/specification) format, which carries several data structures and processing guidelines."
+  },
+  {
+   "title": "Model Context Protocol (MCP) | AI Glossary by Straiker",
+   "url": "https://www.straiker.ai/glossary/model-context-protocol-mcp",
+   "snippet": "Model Context Protocol (MCP) is a standardized, modular interface designed to orchestrate the interactions between LLM, AI agents, tools, ..."
+  },
+  {
+   "title": "Model Context Protocol (MCP): An Open Standard for Connecting LLMs to Business Context",
+   "url": "https://dev.to/imaginex/model-context-protocol-mcp-an-open-standard-for-connecting-llms-to-business-context-419m",
+   "snippet": "# Model Context Protocol (MCP): An Open Standard for Connecting LLMs to Business Context\n## [Frontier performance on 32% fewer tokens.](https://strandsagents.com/?trk=3ef27a88-4691-4bdc-bf60-72f7c986d148&sc_channel=display+ads&bb=265048)\nOpen source, any model, any cloud."
+  },
+  {
+   "title": "MCP core concepts: tools, resources, prompts, and transports - Speakeasy",
+   "url": "https://www.speakeasy.com/mcp/core-concepts",
+   "snippet": "Understand the building blocks of the Model Context Protocol - tools, resources, prompts, transports, sampling, and roots - and how they fit together."
+  },
+  {
+   "title": "Model Context Protocol (MCP) – Simplified",
+   "url": "https://blogs.perficient.com/model-context-protocol-mcp-simplified/",
+   "snippet": "Model Context Protocol (MCP) is an open-source standard for integrating AI applications to external systems. MCP reduces development time and ..."
+  },
+  {
+   "title": "Model Context Protocol. A quick guide on its architecture | by Amit Singh Rathore",
+   "url": "https://blog.devgenius.io/model-context-protocol-f0fd318d19ee",
+   "snippet": "The Model Context Protocol (MCP) is a standardized, open protocol developed by Anthropic that enables AI models to seamlessly interact with ..."
+  },
+  {
+   "title": "AI Explainer: What Is Model Context Protocol?",
+   "url": "https://www.akamai.com/blog/trends/ai-explainer-what-is-model-context-protocol",
+   "snippet": "Model Context Protocol (MCP), introduced in 2024, is a standardized, open source way for large language models (LLMs) to access external tools,"
+  },
+  {
+   "title": "Environmental Protocol",
+   "url": "https://www.ats.aq/e/protocol.html",
+   "snippet": "The Protocol on Environmental Protection to the Antarctic Treaty was signed in Madrid on October 4, 1991 and entered into force in 1998."
+  },
+  {
+   "title": "Protocol - Elements For Good Living",
+   "url": "https://www.protocolgifts.com/",
+   "snippet": "At Protocol, we hand pick brands made of the finest materials that exemplify superb craftsmanship and attention to detail. Shop what's in store."
+  },
+  {
+   "title": "Protocols",
+   "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/protocols/",
+   "snippet": "A protocol defines a blueprint of methods, properties, and other requirements that suit a particular task or piece of functionality. The protocol can then ..."
+  }
+ ],
+ "text": "What is the model context protocol (MCP)? The definitive guide to AI's new integration standard\n# What is the model context protocol (MCP)? The definitive guide to AI’s new integration standard\n## Understanding the MCP architecture\nThe user requests that are in the MCP format get converted into the [JSON-RPC](https://www.jsonrpc.org/specification) format, which carries several data structures and processing guidelines.\nModel Context Protocol (MCP) | AI Glossary by Straiker\nModel Context Protocol (MCP) is a standardized, modular interface designed to orchestrate the interactions between LLM, AI agents, tools, ...\nModel Context Protocol (MCP): An Open Standard for Connecting LLMs to Business Context\n# Model Context Protocol (MCP): An Open Standard for Connecting LLMs to Business Context\n## [Frontier performance on 32% fewer tokens.](https://strandsagents.com/?trk=3ef27a88-4691-4bdc-bf60-72f7c986d148&sc_channel=display+ads&bb=265048)\nOpen source, any model, any cloud.\nMCP core concepts: tools, resources, prompts, and transports - Speakeasy\nUnderstand the building blocks of the Model Context Protocol - tools, resources, prompts, transports, sampling, and roots - and how they fit together.\nModel Context Protocol (MCP) – Simplified\nModel Context Protocol (MCP) is an open-source standard for integrating AI applications to external systems. MCP reduces development time and ...\nModel Context Protocol. A quick guide on its architecture | by Amit Singh Rathore\nThe Model Context Protocol (MCP) is a standardized, open protocol developed by Anthropic that enables AI models to seamlessly interact with ...\nAI Explainer: What Is Model Context Protocol?\nModel Context Protocol (MCP), introduced in 2024, is a standardized, open source way for large language models (LLMs) to access external tools,\nEnvironmental Protocol\nThe Protocol on Environmental Protection to the Antarctic Treaty was signed in Madrid on October 4, 1991 and entered into force in 1998.\nProtocol - Elements For Good Living\nAt Protocol, we hand pick brands made of the finest materials that exemplify superb craftsmanship and attention to detail. Shop what's in store.\nProtocols\nA protocol defines a blueprint of methods, properties, and other requirements that suit a particular task or piece of functionality. The protocol can then ...",
+ "seconds": 3.39,
+ "error": null,
+ "query": "model context protocol specification"
+}
