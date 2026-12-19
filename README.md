@@ -1,6 +1,6 @@
 # Crawl benchmark — full-page content extraction (run 2026-12-19)
 
-Tools: Jina Reader (r.jina.ai), Firecrawl (cloud API, defaults), Crawl4AI 0.9.6 (installed Google Chrome,
+Tools: Exa `/contents` (cached, and `livecrawl=always`), Jina Reader (r.jina.ai), Firecrawl (cloud API, defaults), Crawl4AI 0.9.6 (installed Google Chrome,
 `scan_full_page=True`), Keenable MCP (default and `max_chars=2,000,000`), firefox-devtools MCP 0.10.7
 (navigate, scroll until the page stops growing, then `get_page_text`).
 
@@ -8,6 +8,8 @@ Score = hand-picked canary phrases (top / mid / bottom / tail) found in each out
 
 | tool           | wiki | py docs | gh readme | js quotes | react docs | inf scroll | HN | G2 | Medium | TOTAL | avg s |
 |----------------|------|---------|-----------|-----------|------------|------------|----|----|--------|-------|-------|
+| exa            | 7/7  | 7/7     | 5/5       | 3/3       | 5/5        | 1/5        | 4/4| 4/5 | 4/4   | 40/45 | **0.5** |
+| exa_live       | 7/7  | 7/7     | 5/5       | 3/3       | 5/5        | 1/5        | 4/4| 4/5 | 4/4   | 40/45 | 1.6 |
 | firefox        | 7/7  | 7/7     | 5/5       | 3/3       | 5/5        | **5/5**    | 4/4| 0/5 blocked | 4/4 | 40/45 | 3.6 |
 | firecrawl      | 7/7  | 6/7     | 5/5       | 3/3       | 5/5        | 1/5        | 4/4| **5/5** | 4/4 | 40/45 | 3.9 |
 | keenable_full  | 6/7  | 7/7     | 5/5       | 3/3       | 5/5        | 1/5        | 4/4| 4/5 | 4/4   | 39/45 | 2.0 |
@@ -18,12 +20,14 @@ Score = hand-picked canary phrases (top / mid / bottom / tail) found in each out
 ## Reproduce
 ```
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pip install crawl4ai firecrawl-py python-dotenv requests mcp
-echo FIRECRAWL_API_KEY=fc-... > .env
+printf 'FIRECRAWL_API_KEY=fc-...
+EXA_API_KEY=...
+KEENABLE_API_KEY=...
+' > .env
 python run.py                 # all tools, all pages (or --tools x,y --pages a,b)
 python score.py               # score against canaries.json
 ```
-Needs Google Chrome (Crawl4AI), Firefox + Node (firefox-devtools MCP via npx), and a Keenable MCP
-entry in `~/.claude.json`. Timings: `results/<tool>.json`; scores: `results/scores.json`.
+Needs Google Chrome (Crawl4AI) and Firefox + Node (firefox-devtools MCP via npx). Timings: `results/<tool>.json`; scores: `results/scores.json`.
 Raw page copies (`outputs/`) are not committed: they are third-party content; `run.py` regenerates them.
 
 ## Caveats

@@ -1,9 +1,9 @@
 """Crawl benchmark harness.
 
 Usage:  .venv/Scripts/python run.py [--tools a,b] [--pages x,y]
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live
 Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
-Secrets: FIRECRAWL_API_KEY from .env; keenable key read from ~/.claude.json at runtime (never printed).
+Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
 import argparse, asyncio, json, os, time, traceback
 from pathlib import Path
@@ -62,9 +62,26 @@ async def crawl4ai(url):
     return getattr(md, "raw_markdown", None) or str(md)
 
 
+def _exa(url, live):
+    body = {"urls": [url], "text": True}
+    if live:
+        body["livecrawl"] = "always"
+    r = requests.post("https://api.exa.ai/contents", json=body, timeout=TIMEOUT,
+                      headers={"x-api-key": os.environ["EXA_API_KEY"]})
+    r.raise_for_status()
+    d = r.json()
+    res = d.get("results") or []
+    if not res:
+        raise RuntimeError(f"no result: {json.dumps(d.get('statuses', d))[:300]}")
+    return res[0].get("text") or ""
+
+
+def exa(url):      return _exa(url, False)
+def exa_live(url): return _exa(url, True)
+
+
 def _keenable_key():
-    cfg = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))
-    return cfg["mcpServers"]["keenable"]["headers"]["X-API-Key"]
+    return os.environ["KEENABLE_API_KEY"]
 
 
 async def _keenable(url, full):
@@ -126,9 +143,9 @@ class Firefox:
 
 
 # ---------------------------------------------------------------- runner
-SYNC = {"jina": jina, "firecrawl": firecrawl}
+SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live}
 ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox"]
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live"]
 
 
 async def run_tool(tool, pages):

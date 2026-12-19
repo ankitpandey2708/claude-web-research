@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 PAGES = json.loads((ROOT / "pages.json").read_text(encoding="utf-8"))
 CANARIES = json.loads((ROOT / "canaries.json").read_text(encoding="utf-8"))
-TOOLS = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox"]
+TOOLS = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live"]
 
 
 def norm(s):
