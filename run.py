@@ -1,7 +1,7 @@
 """Crawl benchmark harness.
 
 Usage:  python run.py [--tools a,b] [--pages x,y]
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live, claude_webfetch
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live, claude_webfetch, chrome, chrome_headed, firefox_headless
 Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
@@ -134,13 +134,17 @@ async def keenable_full(url): return await _keenable(url, True)
 
 
 class Firefox:
-    """Drives the real firefox-devtools MCP server over stdio."""
+    """Drives the real firefox-devtools MCP server over stdio (visible window unless headless)."""
+    def __init__(self, headless=False):
+        self.headless = headless
+
     async def __aenter__(self):
         from contextlib import AsyncExitStack
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
         self.stack = AsyncExitStack()
-        p = StdioServerParameters(command="npx.cmd", args=["@mozilla/firefox-devtools-mcp-moz"], cwd=str(ROOT))
+        p = StdioServerParameters(command="npx.cmd", cwd=str(ROOT),
+                                  args=["@mozilla/firefox-devtools-mcp-moz"] + (["--headless"] if self.headless else []))
         r, w = await self.stack.enter_async_context(stdio_client(p))
         self.s = await self.stack.enter_async_context(ClientSession(r, w))
         await self.s.initialize()
@@ -167,17 +171,63 @@ class Firefox:
         return dest.read_text(encoding="utf-8")
 
 
+class Chrome(Firefox):
+    """Drives Google's chrome-devtools-mcp over stdio (installed Chrome, fresh profile)."""
+    def __init__(self, headless=True):
+        self.headless = headless
+
+    async def __aenter__(self):
+        from contextlib import AsyncExitStack
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        self.stack = AsyncExitStack()
+        p = StdioServerParameters(command="npx.cmd", cwd=str(ROOT), args=[
+            "-y", "chrome-devtools-mcp@1.17.0", "--isolated",
+            "--no-usage-statistics", "--no-performance-crux"] + (["--headless"] if self.headless else []))
+        r, w = await self.stack.enter_async_context(stdio_client(p))
+        self.s = await self.stack.enter_async_context(ClientSession(r, w))
+        await self.s.initialize()
+        import re
+        pages = await self.call("list_pages", {})          # e.g. "## Pages\n1: about:blank [selected]"
+        self.page = int(re.search(r"^(\d+):.*\[selected\]", pages, re.M).group(1))
+        return self
+
+    async def __aexit__(self, *a):
+        await self.stack.aclose()
+
+    async def fetch(self, url, dest):
+        pid = {"pageId": self.page}
+        await self.call("navigate_page", {**pid, "type": "url", "url": url})
+        await self.call("evaluate_script", {**pid, "function": SCROLL_JS})
+        out = await self.call("evaluate_script", {**pid, "function": "() => document.body.innerText"})
+        return _unwrap_eval(out)
+
+
+def _unwrap_eval(out):
+    """chrome-devtools-mcp wraps results as text around a ```json block; extract the string."""
+    import re
+    m = re.search(r"```json\s*(.*?)\s*```", out, re.S)
+    raw = m.group(1) if m else out
+    try:
+        v = json.loads(raw)
+        return v if isinstance(v, str) else json.dumps(v)
+    except json.JSONDecodeError:
+        return raw
+
+
 # ---------------------------------------------------------------- runner
 SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "claude_webfetch": claude_webfetch}
 ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live", "claude_webfetch"]
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live", "claude_webfetch", "chrome", "chrome_headed", "firefox_headless"]
 
 
 async def run_tool(tool, pages):
     outdir = ROOT / "outputs" / tool
     outdir.mkdir(parents=True, exist_ok=True)
     rows = []
-    ff = await Firefox().__aenter__() if tool == "firefox" else None
+    browsers = {"firefox": lambda: Firefox(headless=False), "firefox_headless": lambda: Firefox(headless=True),
+                "chrome": lambda: Chrome(headless=True), "chrome_headed": lambda: Chrome(headless=False)}
+    ff = await browsers[tool]().__aenter__() if tool in browsers else None
     try:
         for p in pages:
             dest = outdir / f"{p['id']}.md"

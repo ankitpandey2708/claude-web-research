@@ -1114,5 +1114,377 @@
       "seconds": 19.66,
       "error": null
     }
+  },
+  "chrome": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 186071,
+      "seconds": 3.21,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 198715,
+      "seconds": 2.66,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 37551,
+      "seconds": 3.79,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1499,
+      "seconds": 4.25,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 39339,
+      "seconds": 2.91,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 16816,
+      "seconds": 9.23,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 29027,
+      "seconds": 4.21,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 0,
+      "seconds": 2.79,
+      "error": null
+    },
+    "medium": {
+      "found": 0,
+      "total": 4,
+      "by_pos": {
+        "top": "0/2",
+        "mid": "0/1",
+        "bottom": "0/1"
+      },
+      "chars": 687,
+      "seconds": 2.41,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 12363,
+      "seconds": 7.36,
+      "error": null
+    }
+  },
+  "chrome_headed": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 185070,
+      "seconds": 3.09,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 198715,
+      "seconds": 2.61,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 37524,
+      "seconds": 3.6,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1499,
+      "seconds": 4.12,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 38565,
+      "seconds": 2.82,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 16816,
+      "seconds": 9.21,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 29027,
+      "seconds": 3.88,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 0,
+      "seconds": 2.5,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 14476,
+      "seconds": 3.87,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 12363,
+      "seconds": 6.16,
+      "error": null
+    }
+  },
+  "firefox_headless": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 186071,
+      "seconds": 4.21,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 197845,
+      "seconds": 2.13,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 37551,
+      "seconds": 2.34,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1499,
+      "seconds": 3.38,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 38588,
+      "seconds": 2.11,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 16816,
+      "seconds": 8.63,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 29027,
+      "seconds": 3.61,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 0,
+      "seconds": 2.34,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 14560,
+      "seconds": 4.45,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 12363,
+      "seconds": 6.75,
+      "error": null
+    }
   }
 }
