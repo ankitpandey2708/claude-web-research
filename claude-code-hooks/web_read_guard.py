@@ -28,7 +28,8 @@ import json, os, re, sys, time
 SELF = os.path.abspath(__file__).replace("\\", "/")
 HOOKS = os.path.dirname(SELF)
 STATE = os.path.join(HOOKS, "state")
-EXA = 'python "%s" exa' % SELF
+PY = "python" if sys.platform == "win32" else "python3"  # must match the `if` filters in settings.json
+EXA = '%s "%s" exa' % (PY, SELF)
 INLINE_MAX = 20000
 FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")

@@ -5,9 +5,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -19,9 +19,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -34,9 +34,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -47,9 +47,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -62,9 +62,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -75,12 +75,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10,
-            "if": "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+            "if": "Bash(<python> \"<home>/.claude/hooks/web_read_guard.py\" exa *)"
           }
         ]
       },
@@ -89,12 +89,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10,
-            "if": "PowerShell(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+            "if": "PowerShell(<python> \"<home>/.claude/hooks/web_read_guard.py\" exa *)"
           }
         ]
       }
@@ -105,9 +105,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10
           }
@@ -118,12 +118,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10,
-            "if": "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+            "if": "Bash(<python> \"<home>/.claude/hooks/web_read_guard.py\" exa *)"
           }
         ]
       },
@@ -132,12 +132,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python",
+            "command": "<python>",
             "args": [
-              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+              "<home>/.claude/hooks/web_read_guard.py"
             ],
             "timeout": 10,
-            "if": "PowerShell(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+            "if": "PowerShell(<python> \"<home>/.claude/hooks/web_read_guard.py\" exa *)"
           }
         ]
       }
@@ -145,7 +145,7 @@
   },
   "permissions": {
     "allow": [
-      "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)",
+      "Bash(<python> \"<home>/.claude/hooks/web_read_guard.py\" exa *)",
       "mcp__firefox-devtools__new_page",
       "mcp__firefox-devtools__navigate_page",
       "mcp__firefox-devtools__get_page_text",

@@ -41,8 +41,9 @@ incomplete (Exa/Keenable 1/5, browsers 5/5).
    ```
    Lines 2–3 optional (Firefox preferred). Keep the server names: the hooks match on them.
 2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
-3. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`; replace
-   `C:/Users/<you>`. macOS/Linux: `python` may need to be `python3` (untested).
+3. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, replacing
+   `<python>` with `python` (Windows) or `python3` (macOS/Linux; untested) and `<home>` with your home folder
+   (`C:/Users/you`, `/Users/you`, `/home/you`). The script tells Claude to run Exa with the same name.
 4. New session. `/hooks` lists them.
 
 | optional key | without | with |
