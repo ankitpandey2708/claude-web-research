@@ -37,7 +37,8 @@ Benchmarks are one run each, on pages and queries chosen by Claude.
 
 Needs Python 3 with `requests`. A browser (Firefox or Chrome) and Node.js are optional.
 
-1. Add Keenable, and at most one browser:
+1. Add Keenable and, optionally, a browser (Firefox preferred). Exa needs no MCP server: `web_read_guard.py`
+   calls it.
    ```
    claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp
    claude mcp add --scope user firefox-devtools -- npx @mozilla/firefox-devtools-mcp-moz@0.10.7 --headless
@@ -58,6 +59,22 @@ Optional keys:
 
 Without a browser, reads start at Exa. Cost: infinite-scroll pages come back incomplete (Exa and Keenable scored
 1/5 on one; both browsers 5/5).
+
+### Why Keenable is an MCP server and Exa a script
+
+| MCP server | without a key | whole page in one call |
+|---|---|---|
+| Keenable (`api.keenable.ai/mcp`) | works (search and fetch) | yes: the hook raises `max_chars` (benchmark without a key: 47/53) |
+| Exa, hosted (`mcp.exa.ai`) | works (search and fetch) | no: ~40,000 chars per call even with `maxCharacters: 1000000`; `offset` paging |
+| Exa, npm `exa-mcp-server` 3.7.0 | fails: "API key must be provided" | with a key: yes (185,176 chars, one call, `maxCharacters` raised; default 3,000) |
+
+Exa as an MCP server gives either no key or whole pages, not both. The script gives both: without a key it fetches
+every chunk from the hosted server and joins them; with a key it calls `/contents` once. Keenable's MCP server gives
+both on its own. Tested 2026-12-19.
+
+Keenable search through a Bash script instead of MCP was also tried (3 questions, `claude -p`): same answers, time
+and cost within noise, and one search was held for approval because Claude Code parsed the query text as a second
+command.
 
 ## Hooks
 
