@@ -17,8 +17,9 @@ One script for every event (configured in ~/.claude/settings.json):
   PostToolUse/Failure keenable search       -> record a failed search (error / rate limit)
   PreToolUse WebSearch                      -> deny unless a Keenable search failed in the last 10 min,
                                                or Keenable is not connected in this session (fail open)
-  Stop                                      -> if this turn made MIN_SEARCHES+ searches but read fewer than
-                                               MIN_PAGES different pages, send Claude back once to read more
+  PostToolUse/Failure searches and reads    -> count this turn's searches and distinct pages (state, per prompt_id)
+  Stop                                      -> if this turn made MIN_SEARCHES+ searches but read fewer than one
+                                               different page per search (up to MAX_PAGES), send Claude back once
 State: ~/.claude/hooks/state/<session_id>.json
 """
 import json, os, re, sys, time
@@ -34,7 +35,7 @@ KEENABLE = "mcp__keenable__fetch_page_content"
 KSEARCH = "mcp__keenable__search_web_pages"
 SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable search fails
 MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
-MIN_PAGES = 2                # ...and requires at least this many different pages read
+MAX_PAGES = 3                # ...and requires one different page read per search, up to this many
 ORDER = ["firefox", "exa", "keenable"]
 
 POLICY = f"""Web search and page reading policy (set by the user via hooks):
@@ -52,8 +53,8 @@ A hook enforces this: Keenable page fetches are blocked until Firefox and Exa tr
 and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
 Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
 (every chunk, using offset/limit), do not grep or sample it.
-If you search {MIN_SEARCHES} or more times in a turn, read at least {MIN_PAGES} different source pages before answering:
-a hook sends you back once if you answer from search snippets alone."""
+If you search {MIN_SEARCHES} or more times in a turn, read at least one different source page per search (up to {MAX_PAGES})
+before answering: a hook sends you back once if you answer mostly from search snippets."""
 
 HOW = {
     "firefox": "Firefox first: mcp__firefox-devtools__navigate_page then get_page_text",
@@ -181,10 +182,10 @@ def keenable_connected(transcript_path, s):
 _CMD_START = r"(?:^|[;&|]|\bdo\b|\bthen\b)\s*"
 READ_CMD_RE = re.compile(_CMD_START + r"(?:python\S*\s+\"?[^\"\n]*web_read_guard\.py\"?\s+exa\s"
                          r"|(?:curl|wget|Invoke-WebRequest|iwr)\s)", re.I | re.M)
-STOP_REASON = ("You searched the web {n} times this turn but read {r} page(s) in full; at least {m} different "
-               "pages are required, so the answer rests too much on search snippets. Before answering, read more "
-               "of the main sources (Firefox first, per the reading policy). If snippets really are enough for "
-               "this question (e.g. a one-line fact), say so in your answer and finish.")
+STOP_REASON = ("You searched the web {n} times this turn but read {r} different page(s) in full; {m} are required "
+               "(one per search, up to {cap}), so the answer rests too much on search snippets. Before answering, "
+               "read more of the main sources (Firefox first, per the reading policy). If snippets really are enough "
+               "for this question (e.g. a one-line fact), say so in your answer and finish.")
 
 
 def turn_tool_uses(transcript_path):
@@ -251,6 +252,33 @@ def keenable_urls(ti):
     return list(ti.get("urls") or []) + ([ti["url"]] if ti.get("url") else [])
 
 
+def turn_state(s, pid):
+    """This turn's searches and pages, reset when the prompt_id changes."""
+    t = s.get("turn")
+    if not t or t.get("id") != pid:
+        t = s["turn"] = {"id": pid, "searches": 0, "pages": []}
+    return t
+
+
+def note_turn(sid, d, tool, ti):
+    """PostToolUse/Failure: count searches and pages read this turn (works even if the transcript lags)."""
+    pid = d.get("prompt_id")
+    if not pid:
+        return
+    s = load(sid)
+    t = turn_state(s, pid)
+    if tool in (KSEARCH, "WebSearch"):
+        t["searches"] += 1
+    elif tool in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and ti.get("url"):
+        s["ff_page"] = norm(ti["url"])
+    else:
+        new = pages_read([{"name": tool, "input": ti}])
+        new = {s.get("ff_page") or "firefox-page" if p == "firefox-page" else p for p in new}
+        new = {f"{p}@{d.get('tool_use_id')}" if p.startswith(("cmd-", "agent-")) else p for p in new}
+        t["pages"] = sorted(set(t["pages"]) | new)
+    save(sid, s)
+
+
 def main():
     d = json.load(sys.stdin)
     ev = d.get("hook_event_name", "")
@@ -261,12 +289,20 @@ def main():
     if ev == "Stop":
         if d.get("stop_hook_active") or not d.get("transcript_path"):
             return  # already sent back once this turn
-        uses = turn_tool_uses(d["transcript_path"])
-        n = sum(1 for u in uses if is_search(u))
+        # count from the state the PostToolUse hooks kept for this prompt, and from the transcript (which may
+        # lag, but also sees curl/wget downloads the state doesn't track); take the larger of each
+        t = turn_state(load(sid), d.get("prompt_id")) if d.get("prompt_id") else {"searches": 0, "pages": []}
+        try:
+            uses = turn_tool_uses(d["transcript_path"])
+        except OSError:
+            uses = []
+        n = max(t["searches"], sum(1 for u in uses if is_search(u)))
         if n >= MIN_SEARCHES:
-            r = len(pages_read(uses))
-            if r < MIN_PAGES:
-                print(json.dumps({"decision": "block", "reason": STOP_REASON.format(n=n, r=r, m=MIN_PAGES)}))
+            r = max(len(t["pages"]), len(pages_read(uses)))
+            m = min(n, MAX_PAGES)
+            if r < m:
+                print(json.dumps({"decision": "block",
+                                  "reason": STOP_REASON.format(n=n, r=r, m=m, cap=MAX_PAGES)}))
         return
 
     if ev == "SessionStart":
@@ -275,6 +311,7 @@ def main():
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": POLICY}}))
 
     elif ev in ("PostToolUse", "PostToolUseFailure"):
+        note_turn(sid, d, tool, ti)
         if tool.startswith("mcp__firefox-devtools__") and ti.get("url"):
             record(sid, "firefox", [ti["url"]])
         elif tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
