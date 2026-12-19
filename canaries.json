@@ -1,49 +1,139 @@
 {
   "wiki_long": {
-    "top":    ["575 federally recognized", "Washington was elected the nation's first president"],
-    "mid":    ["The Treaty of Guadalupe Hidalgo ended the war in 1848", "Watergate scandal, involving Nixon's cover-up"],
-    "bottom": ["Artemis II lunar flyby mission", "started a trade war with Canada and Mexico"],
-    "tail":   ["The Rise and Fall of the Neoliberal Order"]
+    "top": [
+      "575 federally recognized",
+      "Washington was elected the nation's first president"
+    ],
+    "mid": [
+      "The Treaty of Guadalupe Hidalgo ended the war in 1848",
+      "Watergate scandal, involving Nixon's cover-up"
+    ],
+    "bottom": [
+      "Artemis II lunar flyby mission",
+      "started a trade war with Canada and Mexico"
+    ],
+    "tail": [
+      "The Rise and Fall of the Neoliberal Order"
+    ]
   },
   "docs_long": {
-    "top":    ["Some collection classes are mutable"],
-    "mid":    ["it is actually the comma which makes a tuple, not the parentheses", "Return True if all characters in the string are alphanumeric"],
-    "bottom": ["Dictionaries preserve insertion order", "The Python runtime does not enforce type annotations", "default_max_str_digits is expected to be reasonable for most applications"],
-    "tail":   ["Cased characters are those with general category property"]
+    "top": [
+      "Some collection classes are mutable"
+    ],
+    "mid": [
+      "it is actually the comma which makes a tuple, not the parentheses",
+      "Return True if all characters in the string are alphanumeric"
+    ],
+    "bottom": [
+      "Dictionaries preserve insertion order",
+      "The Python runtime does not enforce type annotations",
+      "default_max_str_digits is expected to be reasonable for most applications"
+    ],
+    "tail": [
+      "Cased characters are those with general category property"
+    ]
   },
   "gh_readme": {
-    "top":    ["Async non-blocking event-driven JavaScript runtime built on Chrome's V8"],
-    "mid":    ["Platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data"],
-    "bottom": ["Mitigating and avoiding the potential negative effects of technology on society", "Discover random pages from the Awesome dataset using a browser extension", "A simple command-line tool to dive into Awesome lists"]
+    "top": [
+      "Async non-blocking event-driven JavaScript runtime built on Chrome's V8"
+    ],
+    "mid": [
+      "Platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data"
+    ],
+    "bottom": [
+      "Mitigating and avoiding the potential negative effects of technology on society",
+      "Discover random pages from the Awesome dataset using a browser extension",
+      "A simple command-line tool to dive into Awesome lists"
+    ]
   },
   "js_render": {
-    "top":    ["The world as we have created it is a process of our thinking"],
-    "mid":    ["Imperfection is beauty, madness is genius"],
-    "bottom": ["A day without sunshine is like, you know, night"]
+    "top": [
+      "The world as we have created it is a process of our thinking"
+    ],
+    "mid": [
+      "Imperfection is beauty, madness is genius"
+    ],
+    "bottom": [
+      "A day without sunshine is like, you know, night"
+    ]
   },
   "spa_docs": {
-    "top":    ["useEffect is a Hook, so you can only call it at the top level of your component"],
-    "mid":    ["Avoid using an object created during rendering as a dependency"],
-    "bottom": ["The cleanup function runs not only during unmount", "should stop or undo whatever setup did", "replace useEffect with useLayoutEffect"]
+    "top": [
+      "useEffect is a Hook, so you can only call it at the top level of your component"
+    ],
+    "mid": [
+      "Avoid using an object created during rendering as a dependency"
+    ],
+    "bottom": [
+      "The cleanup function runs not only during unmount",
+      "should stop or undo whatever setup did",
+      "replace useEffect with useLayoutEffect"
+    ]
   },
   "inf_scroll": {
-    "top":    ["The world as we have created it is a process of our thinking"],
-    "mid":    ["This life is what you make it. No matter what, you're going to mess up sometimes", "Love does not begin and end the way we seem to think it does"],
-    "bottom": ["I believe in Christianity as I believe that the sun has risen", "a mind needs books as a sword needs a whetstone"]
+    "top": [
+      "The world as we have created it is a process of our thinking"
+    ],
+    "mid": [
+      "This life is what you make it. No matter what, you're going to mess up sometimes",
+      "Love does not begin and end the way we seem to think it does"
+    ],
+    "bottom": [
+      "I believe in Christianity as I believe that the sun has risen",
+      "a mind needs books as a sword needs a whetstone"
+    ]
   },
   "hn_thread": {
-    "top":    ["you can already build such a system yourself quite trivially by getting an FTP account"],
-    "mid":    ["pacing in my living room at 5:30am excited"],
-    "bottom": ["for the initial phase where you don't expect to make money", "How are conflicts handled? If you take your laptop offline"]
+    "top": [
+      "you can already build such a system yourself quite trivially by getting an FTP account"
+    ],
+    "mid": [
+      "pacing in my living room at 5:30am excited"
+    ],
+    "bottom": [
+      "for the initial phase where you don't expect to make money",
+      "How are conflicts handled? If you take your laptop offline"
+    ]
   },
   "g2_reviews": {
-    "top":    ["Slack goes beyond chat and video"],
-    "mid":    ["Great for Dev Speed, Noisy for Urgent Shifts", "Slack Makes Team Communication Easy and Simple"],
-    "bottom": ["Slack Keeps Distributed Teams in Sync", "Good for some team chat, but not that good with client communications"]
+    "top": [
+      "Slack goes beyond chat and video"
+    ],
+    "mid": [
+      "Great for Dev Speed, Noisy for Urgent Shifts",
+      "Slack Makes Team Communication Easy and Simple"
+    ],
+    "bottom": [
+      "Slack Keeps Distributed Teams in Sync",
+      "Good for some team chat, but not that good with client communications"
+    ]
   },
   "medium": {
-    "top":    ["another tool in your machine learning toolbox", "The classical stack of Software 1.0 is what we're all familiar with"],
-    "mid":    ["Why should we prefer to port complex programs into Software 2.0"],
-    "bottom": ["Software 2.0 will become increasingly prevalent in any domain where repeated evaluation is possible and cheap"]
+    "top": [
+      "another tool in your machine learning toolbox",
+      "The classical stack of Software 1.0 is what we're all familiar with"
+    ],
+    "mid": [
+      "Why should we prefer to port complex programs into Software 2.0"
+    ],
+    "bottom": [
+      "Software 2.0 will become increasingly prevalent in any domain where repeated evaluation is possible and cheap"
+    ]
+  },
+  "sahaj_blog": {
+    "top": [
+      "Point a coding agent at a few hundred files and ask it to explain the system",
+      "We hit this on a legacy enterprise monolith"
+    ],
+    "mid": [
+      "Every file in an enterprise codebase carries a copyright header",
+      "Choreographer traces business transactions and workflows",
+      "Each LSP call took 50 to 100 milliseconds"
+    ],
+    "bottom": [
+      "Pin models per task",
+      "so claude -p can run it on a schedule",
+      "If you're facing a codebase too large for one agent, start where we did"
+    ]
   }
 }

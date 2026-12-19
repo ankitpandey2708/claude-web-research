@@ -109,6 +109,18 @@
       "chars": 248,
       "seconds": 0.74,
       "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 26863,
+      "seconds": 5.38,
+      "error": null
     }
   },
   "firecrawl": {
@@ -220,6 +232,18 @@
       },
       "chars": 15887,
       "seconds": 5.76,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 13563,
+      "seconds": 5.23,
       "error": null
     }
   },
@@ -333,6 +357,18 @@
       "chars": 24865,
       "seconds": 8.26,
       "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 26411,
+      "seconds": 11.66,
+      "error": null
     }
   },
   "keenable": {
@@ -444,6 +480,18 @@
       },
       "chars": 14564,
       "seconds": 1.65,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 11386,
+      "seconds": 2.51,
       "error": null
     }
   },
@@ -557,6 +605,18 @@
       "chars": 14568,
       "seconds": 1.95,
       "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 11384,
+      "seconds": 1.78,
+      "error": null
     }
   },
   "firefox": {
@@ -668,6 +728,18 @@
       },
       "chars": 14560,
       "seconds": 3.48,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 12363,
+      "seconds": 7.73,
       "error": null
     }
   },
@@ -781,6 +853,18 @@
       "chars": 13530,
       "seconds": 0.39,
       "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 10775,
+      "seconds": 2.21,
+      "error": null
     }
   },
   "exa_live": {
@@ -892,6 +976,18 @@
       },
       "chars": 13530,
       "seconds": 1.41,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 8,
+      "total": 8,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "3/3",
+        "bottom": "3/3"
+      },
+      "chars": 10775,
+      "seconds": 0.41,
       "error": null
     }
   }
