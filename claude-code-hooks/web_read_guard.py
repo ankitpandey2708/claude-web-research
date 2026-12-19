@@ -2,7 +2,8 @@
 
 Two modes:
   python web_read_guard.py              hook mode (JSON event on stdin, from ~/.claude/settings.json)
-  python web_read_guard.py exa <url>... fetch full page text via Exa /contents (EXA_API_KEY in ./.env);
+  python web_read_guard.py exa <url>... fetch full page text via Exa /contents (EXA_API_KEY in ./.env),
+                                        or without a key via Exa's hosted MCP server (web_fetch_exa, all chunks);
                                         pages over 20,000 chars are saved to a temp file whose path is printed
 
 One script for every event (configured in ~/.claude/settings.json):
@@ -407,19 +408,80 @@ def exa_key():
     if os.environ.get("EXA_API_KEY"):
         return os.environ["EXA_API_KEY"]
     env = os.path.join(HOOKS, ".env")
+    if not os.path.exists(env):
+        return None
     with open(env, encoding="utf-8") as f:
         for line in f:
             if line.startswith("EXA_API_KEY="):
                 return line.split("=", 1)[1].strip().strip('"')
-    sys.exit("EXA_API_KEY not found in environment or %s" % env)
+    return None  # no key: exa() uses Exa's hosted MCP server, which needs none
+
+
+def exa_print(title, url, text):
+    import hashlib, tempfile
+    from pathlib import Path
+    head = f"## {title or ''}\nURL: {url}\nchars: {len(text)}\n"
+    if len(text) <= INLINE_MAX:
+        print(head + "\n" + text + "\n")
+        return
+    out_dir = Path(tempfile.gettempdir()) / "exa_pages"
+    out_dir.mkdir(exist_ok=True)
+    f = out_dir / (hashlib.sha1((url or "").encode()).hexdigest()[:12] + ".md")
+    f.write_text(f"# {title or ''}\nURL: {url}\n\n{text}", encoding="utf-8")
+    print(head + f"Saved full text to {f.as_posix()} - Read the whole file (all chunks), do not grep.\n")
+
+
+EXA_MCP = "https://mcp.exa.ai/mcp"
+EXA_MORE_RE = re.compile(r"\s*\[Showing characters \d+ to (\d+)\. (?:Call web_fetch_exa with this URL and offset=\d+ to read more|(This is the end of the page))\.\]\s*$")
+
+
+def exa_mcp_page(url):
+    """Whole page via Exa's hosted MCP web_fetch_exa (no key), following its offset chunks."""
+    import requests
+    title, parts, offset = "", [], 0
+    for _ in range(100):  # 100 chunks of ~40k chars = 4M chars
+        r = requests.post(EXA_MCP, timeout=90,
+                          headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+                          json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                              "name": "web_fetch_exa",
+                              "arguments": {"urls": [url], "maxCharacters": 40000, "offset": offset}}})
+        if r.status_code != 200:
+            return None, f"HTTP {r.status_code}: {r.text[:300]}"
+        r.encoding = "utf-8"  # SSE reply names no charset; requests would decode it as Latin-1
+        data = [l[6:] for l in r.text.splitlines() if l.startswith("data: ")]
+        res = json.loads(data[-1] if data else r.text)
+        res = res.get("result") or res
+        text = "".join(c.get("text", "") for c in res.get("content", []))
+        if res.get("isError") or "error" in res:
+            return None, text or json.dumps(res)[:300]
+        head, _, body = text.partition("\n\n")
+        if head.startswith("# "):
+            title = head.split("\n", 1)[0][2:]
+        else:
+            body = text
+        if body.startswith("[Offset ") and "past the end" in body:
+            break
+        m = EXA_MORE_RE.search(body)
+        parts.append(body[:m.start()] if m else body)
+        if not m or m.group(2) or int(m.group(1)) <= offset:
+            break
+        offset = int(m.group(1))
+    return (title, "".join(parts)), None
 
 
 def exa(urls):
-    import hashlib, tempfile
-    from pathlib import Path
+    key = exa_key()
+    if not key:
+        for u in urls:
+            page, err = exa_mcp_page(u)
+            if err:
+                print(f"## {u}\nEXA FAILED: {err}\n")
+            else:
+                exa_print(page[0], u, page[1])
+        return
     import requests
     r = requests.post("https://api.exa.ai/contents", timeout=90,
-                      headers={"x-api-key": exa_key(), "Content-Type": "application/json"},
+                      headers={"x-api-key": key, "Content-Type": "application/json"},
                       json={"urls": urls, "text": True, "livecrawl": "preferred"})
     if r.status_code != 200:
         sys.exit(f"Exa HTTP {r.status_code}: {r.text[:500]}")
@@ -427,17 +489,8 @@ def exa(urls):
     for st in data.get("statuses", []):
         if st.get("status") != "success":
             print(f"## {st.get('id')}\nEXA FAILED: {json.dumps(st.get('error') or st)}\n")
-    out_dir = Path(tempfile.gettempdir()) / "exa_pages"
     for x in data.get("results", []):
-        text = x.get("text") or ""
-        head = f"## {x.get('title') or ''}\nURL: {x.get('url')}\nchars: {len(text)}\n"
-        if len(text) <= INLINE_MAX:
-            print(head + "\n" + text + "\n")
-        else:
-            out_dir.mkdir(exist_ok=True)
-            f = out_dir / (hashlib.sha1((x.get("url") or "").encode()).hexdigest()[:12] + ".md")
-            f.write_text(f"# {x.get('title') or ''}\nURL: {x.get('url')}\n\n{text}", encoding="utf-8")
-            print(head + f"Saved full text to {f.as_posix()} - Read the whole file (all chunks), do not grep.\n")
+        exa_print(x.get("title"), x.get("url"), x.get("text") or "")
     if not data.get("results") and not data.get("statuses"):
         print("EXA returned no results")
 

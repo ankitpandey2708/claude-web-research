@@ -51,7 +51,7 @@ Each hook call takes about 150 ms on Windows 11, most of it Python startup.
 
 ## Install
 
-You need Python 3 with `requests`, Node.js, Firefox, and an [Exa](https://exa.ai) API key. A Keenable key is optional.
+You need Python 3 with `requests`, Node.js and Firefox. No API keys are required: Exa and Keenable keys are optional.
 
 1. Add the two MCP servers:
    ```
@@ -65,7 +65,11 @@ You need Python 3 with `requests`, Node.js, Firefox, and an [Exa](https://exa.ai
    one, add `--header "X-API-Key: <your key>"` to the Keenable command.
    For Firefox you can instead merge `mcp.snippet.json` into `mcpServers` in `~/.claude.json`.
 2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
-3. Create `~/.claude/hooks/.env` containing `EXA_API_KEY=...`.
+3. Optional: create `~/.claude/hooks/.env` containing `EXA_API_KEY=...`. Without a key, the Exa step uses Exa's
+   hosted MCP server (`mcp.exa.ai`, tool `web_fetch_exa`), which needs none. It gives at most about 40,000
+   characters per call, so the script keeps asking for the next part until the page ends, and Claude still gets the
+   whole page. Tested 2026-12-19 without a key: a 185,058-character Wikipedia page came back whole in 5 calls (5.7 s),
+   G2 in 1.8 s. With a key, the script uses Exa's `/contents` API in one call.
 4. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, and replace
    `C:/Users/<you>` with your home folder.
 5. Start a new Claude Code session. `/hooks` shows the hooks and can turn them off.
@@ -133,6 +137,6 @@ Constants at the top of `web_read_guard.py`:
 
 | file | what it is |
 |---|---|
-| `web_read_guard.py` | every hook in one script. With no arguments it is the hook (all events). `exa <url>...` fetches pages via Exa `/contents`; pages over 20,000 chars are saved to a temp file |
+| `web_read_guard.py` | every hook in one script. With no arguments it is the hook (all events). `exa <url>...` fetches whole pages via Exa `/contents` (with `EXA_API_KEY`) or Exa's hosted MCP server (without); pages over 20,000 chars are saved to a temp file |
 | `settings.snippet.json` | the `hooks` and `permissions.allow` to merge into `~/.claude/settings.json` |
 | `mcp.snippet.json` | headless Firefox MCP server (pinned 0.10.7), to merge into `mcpServers` in `~/.claude.json` |
