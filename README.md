@@ -36,8 +36,14 @@ Raw page copies (`outputs/`) are not committed: they are third-party content; `r
   replied with summaries ("I can't reproduce the full page verbatim"), did not render JS, and got 403 on G2/Medium.
   WebFetch also truncates long pages before the model sees them ("[Content truncated due to length...]").
   Same result on 2.1.337 (1/53, `results/claude_webfetch_2.1.337.json`) and 2.1.353 (0/53).
+  Per the Claude Code docs (code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), WebFetch's page
+  reading runs on the model behind the `haiku` alias (or the background-task model), configurable with
+  `ANTHROPIC_DEFAULT_HAIKU_MODEL`; with no override, `claude -p --output-format json` on 2.1.353 reported
+  claude-haiku-5-5. The main model only sees that model's answer, never the page. The docs also say the
+  web-fetch subagent reads pages up to ~48,000 characters in full and WebFetch reads the first 100,000.
 - One run per tool/page; timings are single samples from one network.
-- Canaries were picked from the Firefox text (plus Firecrawl/Keenable for G2, where Firefox was blocked).
+- Canaries were hand-picked by Claude (the AI assistant that built this benchmark), mostly from the Firefox text
+  (plus Firecrawl/Keenable for G2, where Firefox was blocked). This may favour Firefox; they were not independently reviewed.
 - G2 hides review bodies from all anonymous clients; G2 canaries are review titles.
 - Firecrawl ran with defaults (`onlyMainContent=True`, no scroll actions); Crawl4AI and Firecrawl both
   have scroll/actions options that could improve the infinite-scroll result.
