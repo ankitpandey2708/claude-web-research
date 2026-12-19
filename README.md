@@ -1,49 +1,79 @@
-# Crawl benchmark — full-page content extraction (run 2026-12-19)
+# Crawl benchmark: does the tool return the whole page?
 
-Tools: Claude Code's built-in WebFetch (headless via `claude -p`, WebFetch as the only tool), Exa `/contents` (cached, and `livecrawl=always`), Jina Reader (r.jina.ai), Firecrawl (cloud API, defaults), Crawl4AI 0.9.6 (installed Google Chrome,
-`scan_full_page=True`), Keenable MCP (default and `max_chars=2,000,000`), firefox-devtools MCP 0.10.7
-(navigate, scroll until the page stops growing, then `get_page_text`).
+One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 9 tool configurations.
 
-Score = hand-picked canary phrases (top / mid / bottom / tail) found in each output.
+## Results
 
-| tool | wiki | py docs | gh readme | js quotes | react docs | inf scroll | HN | G2 | Medium | sahaj blog | TOTAL | avg s |
+Score = canary phrases found in the output (see Method).
+
+| tool | wiki | py docs | gh readme | js quotes | react docs | inf scroll | HN | G2 | Medium | sahaj blog | total | avg s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | exa | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 0.7 |
 | exa_live | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 1.5 |
-| firefox | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 blocked | 4/4 | 8/8 | 48/53 | 4.0 |
+| firefox | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.0 |
 | firecrawl | 7/7 | 6/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 5/5 | 4/4 | 8/8 | 48/53 | 4.0 |
 | keenable_full | 6/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 47/53 | 2.0 |
-| crawl4ai | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 3/5 | 4/4 | blocked (DataDome) | 4/4 | 8/8 | 46/53 | 7.7 |
-| jina | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 0/5 captcha | 0/4 403 | 8/8 | 40/53 | 3.4 |
-| keenable (default 20k cap) | 2/7 | 1/7 | 1/5 | 3/3 | 2/5 | 1/5 | 2/4 | 4/5 | 4/4 | 8/8 | 28/53 | 2.4 |
-| claude -p + WebFetch (Claude Code 2.1.353) | 0/7 | 0/7 | 0/5 | 0/3 | 0/5 | 0/5 | 0/4 | 0/5 403 | 0/4 403 | 0/8 | 0/53 | 14.2 |
+| crawl4ai | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 3/5 | 4/4 | error (DataDome) | 4/4 | 8/8 | 46/53 | 7.7 |
+| jina | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 0/5 (captcha) | 0/4 (403) | 8/8 | 40/53 | 3.4 |
+| keenable | 2/7 | 1/7 | 1/5 | 3/3 | 2/5 | 1/5 | 2/4 | 4/5 | 4/4 | 8/8 | 28/53 | 2.4 |
+| claude_webfetch | 0/7 | 0/7 | 0/5 | 0/3 | 0/5 | 0/5 | 0/4 | 0/5 (403) | 0/4 (403) | 0/8 | 0/53 | 14.2 |
 
-## Reproduce
+## Tool configurations
+
+| name | what ran |
+|---|---|
+| exa | Exa `/contents`, `text: true` |
+| exa_live | same, plus `livecrawl: "always"` |
+| firefox | firefox-devtools MCP 0.10.7: navigate, scroll until page height stops changing (max 40 × 0.8 s), `get_page_text` |
+| firecrawl | Firecrawl `scrape`, `formats: ["markdown"]`, other options default |
+| keenable | Keenable MCP `fetch_page_content`, default options (20,000-char cap) |
+| keenable_full | same, `max_chars: 2000000` |
+| crawl4ai | Crawl4AI 0.9.6, installed Google Chrome, headless, `scan_full_page=True` |
+| jina | `GET https://r.jina.ai/<url>`, no API key |
+| claude_webfetch | `claude -p` (Claude Code 2.1.353), WebFetch as the only tool, prompted to return the page verbatim |
+
+## Method
+
+- For each page, 3–8 phrases from the top, middle and end of the content (plus the reference list on two pages).
+- A phrase counts if it appears in the output after lowercasing and replacing punctuation and markdown with spaces.
+- Phrases are in `canaries.json`. Claude (the AI assistant that built this) picked them, mostly from the Firefox
+  output, so they may favour Firefox. Nobody else has reviewed them.
+- avg s includes failed runs.
+
+## Observations
+
+- keenable at default settings cuts output at 20,000 characters, so the middle and end of long pages are missing.
+- Infinite-scroll page (100 quotes): firefox 100, crawl4ai 50, claude_webfetch 0, all others 10.
+- firefox returned an empty page on G2 with no error. crawl4ai reported a DataDome captcha. No tool returned
+  G2 review text, so the G2 phrases are review titles.
+- claude_webfetch returned summaries, not page text ("I can't reproduce the full page verbatim"), on every page
+  that loaded. On 2.1.337 it scored 1/53 (`results/claude_webfetch_2.1.337.json`).
+- WebFetch model: the Claude Code docs say WebFetch reads pages with the model behind the `haiku` alias
+  (settable via `ANTHROPIC_DEFAULT_HAIKU_MODEL`), reads pages up to about 48,000 characters in full,
+  and reads at most the first 100,000. With no override, the 2.1.353 run reported `claude-haiku-5-5`.
+  Source: https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior
+
+## Limits
+
+- One run per tool per page. Live pages change, so a rerun can score differently.
+- `outputs/<tool>/<page>.md` holds the raw output each score was computed from. Rerunning `run.py` overwrites it.
+
+## Run
+
 ```
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pip install crawl4ai firecrawl-py python-dotenv requests mcp
-printf 'FIRECRAWL_API_KEY=fc-...
+```
+
+`.env`:
+```
+FIRECRAWL_API_KEY=...
 EXA_API_KEY=...
 KEENABLE_API_KEY=...
-' > .env
-python run.py                 # all tools, all pages (or --tools x,y --pages a,b)
-python score.py               # score against canaries.json
 ```
-Needs Google Chrome (Crawl4AI) and Firefox + Node (firefox-devtools MCP via npx). Timings: `results/<tool>.json`; scores: `results/scores.json`.
-Raw page copies (`outputs/`) are not committed: they are third-party content; `run.py` regenerates them.
 
-## Caveats
-- Claude Code WebFetch is built to answer questions about a page, not return it: asked for the page verbatim, it
-  replied with summaries ("I can't reproduce the full page verbatim"), did not render JS, and got 403 on G2/Medium.
-  WebFetch also truncates long pages before the model sees them ("[Content truncated due to length...]").
-  Same result on 2.1.337 (1/53, `results/claude_webfetch_2.1.337.json`) and 2.1.353 (0/53).
-  Per the Claude Code docs (code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), WebFetch's page
-  reading runs on the model behind the `haiku` alias (or the background-task model), configurable with
-  `ANTHROPIC_DEFAULT_HAIKU_MODEL`; with no override, `claude -p --output-format json` on 2.1.353 reported
-  claude-haiku-5-5. The main model only sees that model's answer, never the page. The docs also say the
-  web-fetch subagent reads pages up to ~48,000 characters in full and WebFetch reads the first 100,000.
-- One run per tool/page; timings are single samples from one network.
-- Canaries were hand-picked by Claude (the AI assistant that built this benchmark), mostly from the Firefox text
-  (plus Firecrawl/Keenable for G2, where Firefox was blocked). This may favour Firefox; they were not independently reviewed.
-- G2 hides review bodies from all anonymous clients; G2 canaries are review titles.
-- Firecrawl ran with defaults (`onlyMainContent=True`, no scroll actions); Crawl4AI and Firecrawl both
-  have scroll/actions options that could improve the infinite-scroll result.
+Requires Google Chrome (crawl4ai), Firefox and Node.js (firefox-devtools via npx), and Claude Code (claude_webfetch).
+
+```
+python run.py [--tools a,b] [--pages x,y]   # writes outputs/<tool>/<page>.md, results/<tool>.json
+python score.py                             # writes results/scores.json
+```

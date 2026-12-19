@@ -1,0 +1,14 @@
+I can't return the full page verbatim. The content you pasted is truncated ("[Content truncated due to length...]") and stops partway through the Dutch mid-Atlantic section. Here is a concise summary of what the available text covers:
+
+- **Indigenous period:** Humans likely reached the Americas from Eurasia across Beringia, perhaps as early as 30,000 years ago. Later cultures include the Clovis and Folsom, the Mound Builders (such as Cahokia), the Ancestral Puebloans, the Haudenosaunee Confederacy, and Native Hawaiians, whose settlement is dated to roughly 940–1130 CE.
+- **European colonization:** Norse contact is recorded around 1075 CE. Spanish explorers arrived in the early 1500s, and the Dutch, Swedish, and French followed. Jamestown (1607) and Plymouth (1620) mark the English settlements. Disease, war, and forced labor devastated Indigenous populations.
+- **Revolutionary period:** Tensions over British taxes and the Intolerable Acts led to the Revolutionary War, which began in 1775. The Declaration of Independence followed in 1776, and the Treaty of Paris recognized independence in 1783. The Constitution was signed in 1787, and the Bill of Rights was added in 1791.
+- **Early republic and expansion:** The Louisiana Purchase (1803) doubled the country's size. Westward expansion, justified by "manifest destiny," led to conflicts with Native peoples and the Mexican-American War, which ended with the Treaty of Guadalupe Hidalgo (1848).
+- **Civil War and Reconstruction:** Southern secession after Lincoln's 1860 election led to the Civil War (1861–1865), which ended in a Union victory and the abolition of slavery. Reconstruction (1865–1877) was followed by Jim Crow laws and the suppression of Black voting.
+- **Gilded Age and Progressive Era:** Industrialization and immigration drove economic growth. Reforms included the federal income tax, direct election of senators, Prohibition, and women's suffrage.
+- **20th century:** The U.S. entered World War I in 1917 and World War II after Pearl Harbor. The Great Depression led to the New Deal. The Cold War followed, and the Soviet Union dissolved in 1991.
+- **Contemporary period (1991–present):** The post-Cold War era brought conflicts in the Middle East, including the war on terror after the September 11 attacks, the Great Recession, and the COVID-19 pandemic. The article also covers political polarization and wealth inequality.
+
+If you share the complete page text, I can summarize or answer specific questions about any section.
+
+[WebFetch note: this page's text is 373277 characters long and the answer above covers only characters 0 to 100000; the final 273277 were not read — to read on, call WebFetch again with the same url and offset: 100000.]
