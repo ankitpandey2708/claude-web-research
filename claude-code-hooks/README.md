@@ -1,147 +1,99 @@
-# The best web-research setup for Claude Code
+# Claude Code hooks: Keenable search, full-page reads
 
-Claude Code's built-in web tools return less than the page. `WebFetch` gives Claude a model-written summary,
-not the page itself, and `WebSearch` missed more of the expected pages than Keenable search in our test.
-Claude then answers from snippets and summaries, and you can't tell what it actually read.
+- Search: Keenable. `WebSearch` is blocked unless Keenable fails.
+- Read: headless Firefox → Exa → Keenable → `WebFetch`, each step allowed only after the previous one tried the URL.
+- End check: after 2+ searches, Claude must read one different page per search (max 3) or is sent back once.
 
-This setup fixes that with a few hooks and two MCP servers. Install it once, and every Claude Code session:
+No API keys required. Tested on Windows 11, Claude Code 2.1.353, Python 3.14, Firefox 162.
 
-- **searches with Keenable**, which found the expected page more often than WebSearch, and faster
-- **reads whole pages** with headless Firefox, falling back to Exa, then Keenable, then WebFetch
-- **can't answer from snippets alone**: if Claude searched but didn't read the sources, it is sent back once to
-  read them, or to say why snippets are enough
+## Evidence
 
-Each choice comes from a benchmark in this repo. Nothing here needs you to change how you prompt.
+Page reading ([benchmark](../README.md), 10 pages, 53 phrases):
 
-## Why these tools
-
-**Reading pages** ([benchmark](../README.md), 10 pages, score = known phrases found in the output, out of 53):
-
-| tool | score | what went wrong |
-|---|---|---|
-| headless Firefox | 48 | G2 returned an empty page |
-| Exa | 48 | an infinite-scroll page (1 of 5 phrases) |
-| Keenable (full) | 47 | an infinite-scroll page, one Wikipedia phrase |
-| Claude Code `WebFetch` | 0 | returns a summary, so none of the exact phrases came through |
-
-Without API keys, Exa and Keenable scored the same (48 and 47), only slower (1.8 s and 2.9 s per page).
-
-Firefox and Exa fail on different pages, so Firefox first and Exa second covers both. Exa is also the fastest
-(0.7 s per page against Firefox's 4.0 s), but Firefox is the one that handles scrolling pages.
-
-**Searching** ([benchmark](../search/README.md), 21 queries with a known right page):
-
-| tool | right page in results | at #1 | median time |
+| tool | score | s/page | missed |
 |---|---|---|---|
-| Keenable | 18/21 | 12/21 | 1.4 s |
-| WebSearch (extended) | 16/21 | 8/21 | 4.5 s |
-| WebSearch (standard) | 13/21 | 8/21 | 4.5 s |
+| Firefox (headless) | 48 | 4.0 | G2 (empty page) |
+| Exa | 48 | 0.7 (no key: 1.8) | infinite scroll |
+| Keenable, full | 47 | 2.0 (no key: 2.9) | infinite scroll, 1 Wikipedia phrase |
+| Chrome (headless) | 44 | 4.3 | G2, Medium (Cloudflare) |
+| `WebFetch` | 0 | 14.2 | everything (returns a summary) |
 
-## What it looks like in use
+Search ([benchmark](../search/README.md), 21 queries):
 
-Seen in real Claude Code sessions with these hooks:
+| tool | right page found | at #1 | median s |
+|---|---|---|---|
+| Keenable | 18 | 12 | 1.4 |
+| WebSearch extended | 16 | 8 | 4.5 |
+| WebSearch standard | 13 | 8 | 4.5 |
 
-- Claude asked Firefox for 2,500–6,000 characters of a page; the hook raised the limit and Claude got the whole
-  page (5,188–20,762 characters).
-- Firefox returned an empty G2 page; Claude moved to Exa and got 27,408 characters.
-- A Reddit login wall (491 characters) was not counted as a page read.
-- Claude ran 3 searches and answered from snippets; the end check sent it back. The user had asked for
-  snippets only, so Claude said so and finished. The end check sends Claude back at most once per reply.
-- In 5 research questions without that instruction, Claude read one page per search on its own every time.
-
-Each hook call takes about 150 ms on Windows 11, most of it Python startup.
+Benchmarks are one run each, on pages and queries chosen by Claude.
 
 ## Install
 
-You need Python 3 with `requests`, Node.js and Firefox. No API keys are required: Exa and Keenable keys are optional.
-Without Firefox, its reads fail and Claude moves on to Exa, so the setup still works; it loses the infinite-scroll
-pages that only a browser reads in full. Headless Chrome scored 44/53 against Firefox's 48 (Cloudflare blocked it on
-Medium), and the hooks are written for Firefox's tools only.
+Needs Python 3 with `requests`, Node.js, Firefox.
 
-1. Add the two MCP servers:
-   ```
+1. ```
    claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp
    claude mcp add --scope user firefox-devtools -- npx @mozilla/firefox-devtools-mcp-moz@0.10.7 --headless
    ```
-   Keenable works without a key (tested 2026-12-19): search and page fetch both answered in under 1 s.
-   Keyless calls share a limit of 10 per second per IP address; past it Keenable answers "Too many requests",
-   which the hook treats as a failed search, so WebSearch takes over for 10 minutes. A free key from
-   [app.keenable.ai](https://app.keenable.ai/signup) includes 100,000 requests a month with your own limit; to use
-   one, add `--header "X-API-Key: <your key>"` to the Keenable command.
-   For Firefox you can instead merge `mcp.snippet.json` into `mcpServers` in `~/.claude.json`.
 2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
-3. Optional: create `~/.claude/hooks/.env` containing `EXA_API_KEY=...`. Without a key, the Exa step uses Exa's
-   hosted MCP server (`mcp.exa.ai`, tool `web_fetch_exa`), which needs none. It gives at most about 40,000
-   characters per call, so the script keeps asking for the next part until the page ends, and Claude still gets the
-   whole page. Tested 2026-12-19 without a key: a 185,058-character Wikipedia page came back whole in 5 calls (5.7 s),
-   G2 in 1.8 s. With a key, the script uses Exa's `/contents` API in one call.
-4. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, and replace
-   `C:/Users/<you>` with your home folder.
-5. Start a new Claude Code session. `/hooks` shows the hooks and can turn them off.
+3. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`; replace
+   `C:/Users/<you>`. On macOS/Linux `python` may need to be `python3` (untested).
+4. Start a new session. `/hooks` lists them.
 
-Tested on Windows 11 with Claude Code 2.1.353, Python 3.14 and Firefox 162. It hasn't been tried on macOS or
-Linux: the paths in step 4 must match your system, and `python` in the snippet may need to be `python3`.
+Optional keys:
 
-## What each hook does
+| key | without | with |
+|---|---|---|
+| Keenable: add `--header "X-API-Key: <key>"` to step 1 | 10 req/s per IP; over it, WebSearch is allowed for 10 min | own limit; free key = 100,000 req/month |
+| Exa: `EXA_API_KEY=...` in `~/.claude/hooks/.env` | Exa's hosted MCP server, ~40,000 chars per call, all chunks fetched | `/contents`, one call |
 
-| when | rule |
+Without Firefox, reads start at Exa; infinite-scroll pages are then incomplete.
+
+## Hooks
+
+| event | rule |
 |---|---|
-| session start | Claude is told the policy below |
-| `WebSearch` | blocked unless a Keenable search failed in the last 10 min, or Keenable is not connected in this session |
-| Firefox `get_page_text` | its 20,000-char default cap is raised to 5,000,000 (Claude Code saves results over 25k tokens to a file by itself) |
-| Keenable `fetch_page_content` | blocked until Firefox and Exa tried every URL; then the 20,000-char cap is lifted and `prompt` (extract-only) is removed |
-| `WebFetch`, `web-fetch` agent | blocked until Firefox, Exa and Keenable tried every URL |
-| end of Claude's reply (Stop) | if the turn made 2+ searches but read fewer than one different page per search (up to 3), Claude is sent back once to read more (or say why snippets are enough) |
+| SessionStart | inject the policy |
+| `WebSearch` | blocked unless a Keenable search failed in the last 10 min or Keenable isn't connected |
+| Firefox `get_page_text` | `maxLength` raised from 20,000 to 5,000,000 |
+| Keenable `fetch_page_content` | blocked until Firefox and Exa tried the URL; then the 20,000-char cap and `prompt` are removed |
+| `WebFetch`, web-fetch agent | blocked until Firefox, Exa and Keenable tried the URL |
+| Stop | 2+ searches and fewer than min(searches, 3) different pages read → sent back once |
 
-Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via Bash) → Keenable → WebFetch.
+Exa runs via Bash: `python web_read_guard.py exa <url>`. Pages over 20,000 chars are saved to a temp file.
 
-"Keenable not connected" is read from the session transcript's `deferred_tools_delta` entries (tools added or
-removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed, so a broken setup never
-leaves Claude without search.
-
-State (which tool tried which URL, and this turn's searches and pages keyed by `prompt_id`) is kept per session in
-`~/.claude/hooks/state/`, deleted after 7 days. The end check takes the larger count from that state and from the
-transcript, because the docs say the transcript "may lag the in-memory conversation" when a hook fires.
+- Reads under `MIN_PAGE_CHARS` (blank, blocked, login wall) and failed reads don't count as pages.
+- "Keenable not connected" comes from the transcript's `deferred_tools_delta`; unreadable transcript → WebSearch allowed.
+- State: `~/.claude/hooks/state/<session>.json`, deleted after 7 days. The Stop hook takes the larger count from
+  state and transcript (the transcript can lag).
+- Cost: ~150 ms per hook call, ~120 ms of it Python startup. Hooks run `python` without a shell; Bash/PowerShell
+  calls trigger the hook only for the Exa command.
 
 ## Settings
 
-Constants at the top of `web_read_guard.py`:
+Top of `web_read_guard.py`:
 
 | name | default | meaning |
 |---|---|---|
-| `MIN_SEARCHES` | 2 | the end check applies to turns with at least this many searches |
-| `MAX_PAGES` | 3 | ...and requires one different page read per search, up to this many |
-| `MIN_PAGE_CHARS` | 500 | a read that returned less text than this (blank or blocked page) doesn't count; failed reads never count |
-| `SEARCH_FALLBACK_SECS` | 600 | WebSearch is allowed this long after a Keenable search fails |
-| `FULL` | 5,000,000 | character limit set on Firefox `get_page_text` and Keenable `fetch_page_content` |
-
-## Speed
-
-- Hooks run `python` directly (`args` exec form), not through a shell; on Windows that skips Git Bash startup.
-- Bash/PowerShell commands fire the hook only when they are the Exa command (`if` filter), so ordinary shell
-  commands pay nothing.
-- The transcript check for WebSearch caches its result and offset, and reads only what was appended since.
-- Measured on Windows 11: Python startup is about 120 ms of each hook call; the script adds about 25 ms.
+| `MIN_SEARCHES` | 2 | searches before the end check applies |
+| `MAX_PAGES` | 3 | cap on pages required |
+| `MIN_PAGE_CHARS` | 500 | shorter reads don't count |
+| `SEARCH_FALLBACK_SECS` | 600 | WebSearch window after a Keenable failure |
+| `FULL` | 5,000,000 | char limit set on Firefox and Keenable reads |
 
 ## Limits
 
-- The end check counts pages, not whether they cover the answer: one page per search (up to 3) can still miss a
-  source. Reading the same page twice counts once. A `type: "prompt"` Stop hook could judge coverage with a
-  model, at the cost of a model call on every reply; not used here. One-search answers are not checked. A clear
-  prompt still helps, e.g. "read each source page in full, don't answer from search snippets, cite the link for
-  every number".
-- Page reads counted by the end check: Firefox `get_page_text`/`evaluate_script`, the Exa command, Keenable fetch,
-  WebFetch, the web-fetch agent, and Bash/PowerShell commands that run curl/wget/Invoke-WebRequest.
-- A blank or blocked page in Firefox is not blocked: Claude has to notice it and move to Exa (it did, live, on G2).
-  It doesn't count as a page read for the end check (under `MIN_PAGE_CHARS`), so ignoring it doesn't help Claude pass.
-- A real page shorter than 500 characters doesn't count either; the cost is one unneeded send-back.
-- A failed Keenable search is detected by an error result or "too many requests" / "rate limit" in the text.
-- The benchmarks are one run each, on pages and queries chosen by Claude; see their Method sections.
+- The end check counts pages, not coverage. One-search answers aren't checked.
+- A blank Firefox page isn't blocked; Claude has to move to Exa itself. It doesn't count as a read.
+- A real page under 500 chars doesn't count; cost is one unneeded send-back.
+- Page reads counted: Firefox `get_page_text`/`evaluate_script`, Exa command, Keenable fetch, WebFetch, web-fetch
+  agent, curl/wget/Invoke-WebRequest.
 
 ## Files
 
-| file | what it is |
+| file | purpose |
 |---|---|
-| `web_read_guard.py` | every hook in one script. With no arguments it is the hook (all events). `exa <url>...` fetches whole pages via Exa `/contents` (with `EXA_API_KEY`) or Exa's hosted MCP server (without); pages over 20,000 chars are saved to a temp file |
-| `settings.snippet.json` | the `hooks` and `permissions.allow` to merge into `~/.claude/settings.json` |
-| `mcp.snippet.json` | headless Firefox MCP server (pinned 0.10.7), to merge into `mcpServers` in `~/.claude.json` |
+| `web_read_guard.py` | all hooks (no args) and the Exa reader (`exa <url>...`) |
+| `settings.snippet.json` | hooks + permissions for `~/.claude/settings.json` |
+| `mcp.snippet.json` | Firefox MCP server for `~/.claude.json` (alternative to `claude mcp add`) |
