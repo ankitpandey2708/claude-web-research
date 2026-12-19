@@ -1,7 +1,7 @@
 # Search benchmark: Claude Code WebSearch vs Keenable search
 
 One run, 2026-12-19, Windows 11, Python 3.14. 22 queries, 3 tool configurations.
-Part of [crawl_benchmark](../README.md): the page-reading benchmark is at the repo root; this one finds pages.
+Part of [claude-web-research](../README.md): the page-reading benchmark is at the repo root; this one finds pages.
 
 ## Results
 
