@@ -1,6 +1,6 @@
 # Crawl benchmark: does the tool return the whole page?
 
-One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 12 tool configurations.
+One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 10 tool configurations.
 
 ## Results
 
@@ -10,8 +10,6 @@ Score = canary phrases found in the output (see Method).
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | exa | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 0.7 |
 | exa_live | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 1.5 |
-| firefox | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.0 |
-| chrome_headed | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.2 |
 | firefox_headless | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.0 |
 | chrome | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 0/4 (Cloudflare block) | 8/8 | 44/53 | 4.3 |
 | firecrawl | 7/7 | 6/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 5/5 | 4/4 | 8/8 | 48/53 | 4.0 |
@@ -27,10 +25,8 @@ Score = canary phrases found in the output (see Method).
 |---|---|
 | exa | Exa `/contents`, `text: true` |
 | exa_live | same, plus `livecrawl: "always"` |
-| firefox | firefox-devtools MCP 0.10.7, visible window (not headless; the server's default): navigate, scroll until page height stops changing (max 40 × 0.8 s), `get_page_text` |
-| chrome | chrome-devtools-mcp 1.17.0: installed Chrome, `--headless --isolated`; same scroll as firefox, then `evaluate_script` returning `document.body.innerText` (it has no `get_page_text`) |
-| chrome_headed | same as chrome, without `--headless` (visible window) |
-| firefox_headless | same as firefox, with `--headless` |
+| firefox_headless | firefox-devtools MCP 0.10.7 with `--headless`: navigate, scroll until page height stops changing (max 40 × 0.8 s), `get_page_text` |
+| chrome | chrome-devtools-mcp 1.17.0: installed Chrome, `--headless --isolated`; same scroll as firefox_headless, then `evaluate_script` returning `document.body.innerText` (it has no `get_page_text`) |
 | firecrawl | Firecrawl `scrape`, `formats: ["markdown"]`, other options default |
 | keenable | Keenable MCP `fetch_page_content`, default options (20,000-char cap) |
 | keenable_full | same, `max_chars: 2000000` |
@@ -42,17 +38,17 @@ Score = canary phrases found in the output (see Method).
 
 - For each page, 3–8 phrases from the top, middle and end of the content (plus the reference list on two pages).
 - A phrase counts if it appears in the output after lowercasing and replacing punctuation and markdown with spaces.
-- Phrases are in `canaries.json`. Claude (the AI assistant that built this) picked them, mostly from the Firefox
-  output, so they may favour Firefox. Nobody else has reviewed them.
+- Phrases are in `canaries.json`. Claude (the AI assistant that built this) picked them, mostly from a Firefox run
+  with a visible window (not included here), so they may favour Firefox. Nobody else has reviewed them.
 - avg s includes failed runs.
 
 ## Observations
 
 - keenable at default settings cuts output at 20,000 characters, so the middle and end of long pages are missing.
-- Infinite-scroll page (100 quotes): firefox, firefox_headless, chrome and chrome_headed 100, crawl4ai 50, claude_webfetch 0, all others 10.
-- Headless vs visible window: on Medium, headless chrome got Cloudflare's "Sorry, you have been blocked" page;
-  chrome_headed, firefox and firefox_headless got the article. All four browser runs were otherwise identical in score.
-- All four browser runs returned an empty page on G2 with no error. crawl4ai reported a DataDome captcha. No tool returned
+- Infinite-scroll page (100 quotes): firefox_headless and chrome 100, crawl4ai 50, claude_webfetch 0, all others 10.
+- Medium: chrome got Cloudflare's "Sorry, you have been blocked" page; firefox_headless got the article.
+  Otherwise the two browsers scored the same.
+- Both browsers returned an empty page on G2 with no error. crawl4ai reported a DataDome captcha. No tool returned
   G2 review text, so the G2 phrases are review titles.
 - claude_webfetch returned summaries, not page text ("I can't reproduce the full page verbatim"), on every page
   that loaded. On 2.1.337 it scored 1/53 (`results/claude_webfetch_2.1.337.json`).

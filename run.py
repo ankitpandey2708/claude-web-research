@@ -1,7 +1,7 @@
 """Crawl benchmark harness.
 
 Usage:  python run.py [--tools a,b] [--pages x,y]
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live, claude_webfetch, chrome, chrome_headed, firefox_headless
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, claude_webfetch, chrome
 Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
@@ -218,15 +218,14 @@ def _unwrap_eval(out):
 # ---------------------------------------------------------------- runner
 SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "claude_webfetch": claude_webfetch}
 ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live", "claude_webfetch", "chrome", "chrome_headed", "firefox_headless"]
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "claude_webfetch", "chrome"]
 
 
 async def run_tool(tool, pages):
     outdir = ROOT / "outputs" / tool
     outdir.mkdir(parents=True, exist_ok=True)
     rows = []
-    browsers = {"firefox": lambda: Firefox(headless=False), "firefox_headless": lambda: Firefox(headless=True),
-                "chrome": lambda: Chrome(headless=True), "chrome_headed": lambda: Chrome(headless=False)}
+    browsers = {"firefox_headless": lambda: Firefox(headless=True), "chrome": lambda: Chrome(headless=True)}
     ff = await browsers[tool]().__aenter__() if tool in browsers else None
     try:
         for p in pages:
