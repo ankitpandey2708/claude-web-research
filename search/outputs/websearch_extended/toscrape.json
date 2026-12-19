@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Scrape JavaScript-rendered pages - Zenrows",
+   "url": "https://docs.zenrows.com/academy/fetch/javascript-pages"
+  },
+  {
+   "title": "Effortless Guide to Scraping JavaScript Rendered Web Pages with Python",
+   "url": "https://www.scrapingbee.com/blog/scraping-javascript-rendered-web-pages/"
+  },
+  {
+   "title": "Scrape custom fields from JavaScript-rendered SPAs — Microlink",
+   "url": "https://microlink.io/use-cases/scraping/javascript-rendered-pages"
+  },
+  {
+   "title": "Web Scraping With JavaScript: Step-by-Step Guide",
+   "url": "https://www.firecrawl.dev/blog/javascript-web-scraping"
+  },
+  {
+   "title": "Scraping JavaScript-rendered pages - Octoparse Docs",
+   "url": "https://www.octoparse.com/docs/en/academy/scrape-javascript-pages"
+  },
+  {
+   "title": "Scrape JavaScript Websites with Python: 6 Methods Tested",
+   "url": "https://scrape.do/blog/how-to-scrape-javascript-rendered-web-pages-with-python/"
+  },
+  {
+   "title": "Scrape JavaScript-Rendered Pages (Python, curl)",
+   "url": "https://scrapingbot.io/guides/scrape-javascript-rendered-page"
+  },
+  {
+   "title": "How to Scrape JavaScript-Rendered Websites (2026 Guide)",
+   "url": "https://www.proxyhorizon.com/blog/scrape-javascript-websites"
+  },
+  {
+   "title": "DEV Community",
+   "url": "https://dev.to/bdilip48/scraping-javascript-rendered-web-pages-with-python-1e95"
+  }
+ ],
+ "text": "The search didn't return quotes about scraping JavaScript. It did return practical guides, and one of them uses the quotes practice site, quotes.toscrape.com/js, as its example.\n\n- **Browser automation:** Selenium, Playwright, and Scrapy-Splash can run a headless browser, execute the page's scripts, and give you the fully rendered HTML (Selenium, Playwright, and Scrapy-Splash can launch real or headless browsers, execute JavaScript, and let you scrape the fully rendered page.).\n- **Quotes example:** A Firecrawl guide loads quotes.toscrape.com/js with Puppeteer, waits for the `.quote` selector, then reads each quote's text and author from the rendered page (use Puppeteer to run a real browser or Firecrawl's API which handles the browser execution for you).\n- **Hidden APIs:** Some pages pull their data from a backend API. You can open DevTools' Network panel, find the XHR or fetch call that returns the data, and call that endpoint directly without rendering the page (open the page in a real browser with DevTools' Network panel open, watch the requests as the content loads, and look for the XHR / fetch calls whose responses contain the data you want).\n- **Embedded JSON:** Some pages already contain the data in the raw HTML as embedded JSON, so you may not need a browser at all (Check the page source first: the data may already be there as embedded JSON.).\n- **Hosted rendering APIs:** Services such as ScrapingBee, ZenRows, and ScrapingBot can render the page for you and return the HTML.\n\nIf you meant something else, such as a specific quote site or a specific library, tell me and I can search again.",
+ "seconds": 4.4616031000000005,
+ "wall_seconds": 9.3,
+ "cost_usd": 0.0327331,
+ "sent_input": {
+  "query": "quotes to scrape javascript",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "quotes to scrape javascript"
+}

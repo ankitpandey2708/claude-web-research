@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/latest.md"
+  },
+  {
+   "title": "modelcontextprotocol.io",
+   "url": "https://modelcontextprotocol.io/specification/latest/index"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/draft/index.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2025-06-18.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2025-06-18/index.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2025-03-26.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28/index.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2025-11-25.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://modelcontextprotocol.io/specification/2024-11-05/index.md"
+  }
+ ],
+ "text": "The official MCP specification is published at modelcontextprotocol.io, and it's versioned by date. The results show several editions:\n\n- **Latest and 2026-07-28:** These are the newest editions. The 2026-07-28 page says it treats a TypeScript schema file on GitHub as the authoritative source. Beyond the core protocol, MCP defines optional extensions that add modular, specialized, or experimental functionality. The 2026 index lists Tasks, Skills over MCP, and MCP Apps as extensions.\n- **Draft:** A draft version also exists, and it describes per-request capability negotiation and stateless requests.\n- **Earlier versions:** Dated editions include 2025-11-25, 2025-06-18, 2025-03-26, and 2024-11-05.\n\nCore concepts across editions: Servers offer resources, prompts, and tools, and clients may offer features back to servers. The protocol uses JSON-RPC 2.0 messages between hosts, clients, and servers. Its design takes inspiration from the Language Server Protocol.\n\nThe security section stresses user consent, tool safety, and data privacy. The spec notes that MCP itself cannot enforce these principles at the protocol level, so implementors must build consent and authorization flows into their applications.\n\nThe search snippets were fragmentary, so for exact requirements, check the spec pages directly, starting with the latest version.",
+ "seconds": 4.1647685999999995,
+ "wall_seconds": 9.63,
+ "cost_usd": 0.0313713,
+ "sent_input": {
+  "query": "model context protocol specification",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "model context protocol specification"
+}

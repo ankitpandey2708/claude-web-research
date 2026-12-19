@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "GitHub - diegorafs/Chrome-DevTools-MCP: AI-powered Chrome automation server with natural language element detection. Control Chrome browser through MCP protocol for testing, debugging, and performance analysis. Features 91% accuracy in element location, works with free AI models, and supports Gemini, Claude, Cursor, and Copilot. · GitHub",
+   "url": "https://github.com/diegorafs/Chrome-DevTools-MCP"
+  },
+  {
+   "title": "GitHub - benjaminr/chrome-devtools-mcp: An MCP Server for Chrome DevTools, following the Chrome DevTools Protocol. Integrates with Claude Desktop and Claude Code. · GitHub",
+   "url": "https://github.com/benjaminr/chrome-devtools-mcp"
+  },
+  {
+   "title": "Releases · ChromeDevTools/chrome-devtools-mcp · GitHub",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases"
+  },
+  {
+   "title": "ChromeDevTools · GitHub",
+   "url": "https://github.com/chromedevtools"
+  },
+  {
+   "title": "GitHub - arikdpc/chrome-devtools-mcp · GitHub",
+   "url": "https://github.com/arikdpc/chrome-devtools-mcp"
+  },
+  {
+   "title": "Releases · benjaminr/chrome-devtools-mcp · GitHub",
+   "url": "https://github.com/benjaminr/chrome-devtools-mcp/releases"
+  },
+  {
+   "title": "GitHub - mturac/chrome-devtools-mcp: Chrome DevTools for coding agents · GitHub",
+   "url": "https://github.com/mturac/chrome-devtools-mcp"
+  },
+  {
+   "title": "GitHub - az9713/chrome-devtools-mcp: Fork of ChromeDevTools/chrome-devtools-mcp with plain-English tutorial and CNN.com health check demo — no prior DevTools/MCP experience needed · GitHub",
+   "url": "https://github.com/az9713/chrome-devtools-mcp"
+  },
+  {
+   "title": "Get started with Chrome DevTools for agents  |  Chrome for Developers",
+   "url": "https://developer.chrome.com/docs/devtools/agents/get-started"
+  },
+  {
+   "title": "GitHub - ChromeDevTools/chrome-devtools-mcp: Chrome DevTools for coding agents · GitHub",
+   "url": "http://github.arcticyouko.workers.dev/ChromeDevTools/chrome-devtools-mcp"
+  }
+ ],
+ "text": "The official repository is **ChromeDevTools/chrome-devtools-mcp** on GitHub. It's an MCP server that lets a coding agent inspect and control a live Chrome browser for automation, debugging, and performance analysis. It is available as a Model-Context-Protocol (MCP) server and as a CLI. The GitHub organization page lists it as TypeScript 63.9k stars, while another listing shows about 54.8k, so the star count varies by snapshot.\n\n- **Install:** The standard setup runs the npm package through npx. For example, Claude Code users can run claude mcp add chrome-devtools npx chrome-devtools-mcp@latest.\n- **Latest release:** The releases page shows chrome-devtools-mcp: v1.16.0 as the latest.\n- **Skills and plugins:** Claude Code users can install it as a plugin, and the repo also offers skills such as chrome-devtools | Debug and automate pages with the MCP tools.\n- **Unofficial forks and older projects:** Community projects also exist, such as diegorafs/Chrome-DevTools-MCP and benjaminr/chrome-devtools-mcp. The benjaminr project is older and is not the official Chrome team repository.",
+ "seconds": 5.2606367,
+ "wall_seconds": 10.42,
+ "cost_usd": 0.0365869,
+ "sent_input": {
+  "query": "chrome devtools mcp github",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "chrome devtools mcp github"
+}

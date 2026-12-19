@@ -1,0 +1,31 @@
+{
+ "results": [
+  {
+   "title": "g2.com",
+   "url": "https://g2.com/products/slack/reviews?page=10"
+  },
+  {
+   "title": "# Slack Reviews",
+   "url": "https://g2.com/products/slack/reviews?page=5"
+  },
+  {
+   "title": "Save to My Lists",
+   "url": "https://g2crowd.com/products/slack/reviews/slack-review-322482"
+  },
+  {
+   "title": "Save to My Lists",
+   "url": "https://g2crowd.com/products/slack/reviews/slack-review-160368"
+  }
+ ],
+ "text": "G2 rates Slack at about 4.5 out of 5, based on roughly 34,000 to 39,000 reviews. The exact count varies by page snapshot, so the figures I found don't agree.\n\n**Positives:** Reviewers most often praise Slack's ease of use and its intuitive design. Team collaboration, integrations with other tools, and organized communication also come up often. One reviewer says the setup makes working with everyone easier.\n\n**Complaints:** The most common criticism is notifications. Reviewers describe them as overwhelming and distracting, especially in busy channels and large teams. Other recurring complaints are channel management, limited message history, difficulty searching past messages, and a learning curve tied to setup complexity.\n\nSources: the [G2 Slack reviews page](https://g2.com/products/slack/reviews?page=10), [a second G2 reviews page](https://g2.com/products/slack/reviews?page=5), and individual G2 reviews on [g2crowd.com](https://g2crowd.com/products/slack/reviews/slack-review-322482). The review-theme percentages are not shown in these results, and I didn't open the pages for full context.",
+ "seconds": 3.4726613,
+ "wall_seconds": 8.93,
+ "cost_usd": 0.0287853,
+ "sent_input": {
+  "query": "slack reviews g2",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "slack reviews g2"
+}

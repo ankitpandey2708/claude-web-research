@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "@mozilla/firefox-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp"
+  },
+  {
+   "title": "@mozilla/firefox-devtools-mcp-moz - npm",
+   "url": "https://www.npmjs.com/package/@mozilla/firefox-devtools-mcp-moz"
+  },
+  {
+   "title": "GitHub - Majdoddin/firefox-devtools-mcp: Firefox DevTools MCP + the __ffllm kit: privileged primitives that let an agent discover, introspect and hot-patch the internals of a running Firefox — chrome and content processes alike. No rebuild, no restart. · GitHub",
+   "url": "https://github.com/Majdoddin/firefox-devtools-mcp"
+  },
+  {
+   "title": "Firefox DevTools MCP 0.10.2 released - Firefox Tooling Announcements - Mozilla Discourse",
+   "url": "https://discourse.mozilla.org/t/firefox-devtools-mcp-0-10-2-released/149369"
+  },
+  {
+   "title": "@mozilla/firefox-mcp - npm",
+   "url": "https://www.npmjs.com/package/@mozilla/firefox-mcp"
+  },
+  {
+   "title": "Firefox MCP for AI Agent Testing — Firefox Source Docs documentation",
+   "url": "https://firefox-source-docs.mozilla.org/ai-agent-tools/firefox-devtools-mcp.html"
+  },
+  {
+   "title": "GitHub - LTHPKBTE/firefox-devtools-mcp: Model Context Protocol server for Firefox DevTools - enables AI assistants to inspect and control Firefox browser through WebDriver BiDi · GitHub",
+   "url": "https://github.com/LTHPKBTE/firefox-devtools-mcp"
+  },
+  {
+   "title": "Firefox DevTools MCP Server",
+   "url": "https://deepwiki.com/mozilla-firefox/firefox/21.2-firefox-devtools-mcp-server"
+  },
+  {
+   "title": "firefox-devtools-mcp v0.10.3 — Model Context Protocol server for Firefox DevTools - enables AI assistants to inspect and control Firefox browser through WebDriver BiDi",
+   "url": "https://kitploit.com/posts/github-mozilla-firefox-devtools-mcp-v0103"
+  }
+ ],
+ "text": "The package exists on npm as **@mozilla/firefox-devtools-mcp-moz**, scoped under `@mozilla`, so the install command is `npm i @mozilla/firefox-devtools-mcp-moz`. The npm page says there are no other projects in the npm registry using it.\n\n- **Purpose:** It is the internal-build variant of Mozilla's Firefox DevTools MCP server. A Mozilla Discourse post says developers swap firefox-devtools-mcp with firefox-devtools-mcp-moz in order to benefit from additional tools, such as chrome-privileged script execution.\n- **Privileged access:** The privileged tools need MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1.\n- **Usage:** Mozilla's Firefox Source Docs show it launched through the build tool, with claude mcp add firefox npx @mozilla/firefox-mcp-moz. A DeepWiki page instead lists the command as [\"npx\", \"@mozilla/firefox-devtools-mcp-moz\", ...], so the naming in the docs is inconsistent.\n- **Caveat:** A third-party fork says the published npm packages do not carry the kit, and the public entry point deliberately strips the privileged tools the kit needs, which names this package explicitly. That refers to the fork's own kit, not necessarily the official build.\n- **Versions:** The public package is at 0.10.x; the Discourse announcement covers Firefox DevTools MCP (firefox-devtools-mcp) 0.10.2 is out on npm. A later 0.10.3 release is also listed.",
+ "seconds": 5.4211515,
+ "wall_seconds": 10.6,
+ "cost_usd": 0.034818600000000005,
+ "sent_input": {
+  "query": "firefox-devtools-mcp-moz npm",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "firefox-devtools-mcp-moz npm"
+}

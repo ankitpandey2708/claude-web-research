@@ -1,0 +1,75 @@
+{
+ "results": [
+  {
+   "title": "Hacker Newsnew | past | comments | ask | show | jobs | submitlogin",
+   "url": "https://news.ycombinator.com/item?id=8863"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=8955"
+  },
+  {
+   "title": "Hacker Newsnew | past | comments | ask | show | jobs | submitlogin",
+   "url": "https://news.ycombinator.com/item?id=8872"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=8870"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=10403"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=9125"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=9083"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=8934"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=9235"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=8894"
+  },
+  {
+   "title": "Shit HN says",
+   "url": "https://what.thedailywtf.com/post/432160"
+  },
+  {
+   "title": "Hacker Newsnew | past | comments | ask | show | jobs | submitlogin",
+   "url": "https://news.ycombinator.com/item?id=6138213"
+  },
+  {
+   "title": "Hacker Newsnew | past | comments | ask | show | jobs | submitlogin",
+   "url": "https://news.ycombinator.com/item?id=9747666"
+  },
+  {
+   "title": "Dropbox's original YC application",
+   "url": "https://www.ycombinator.com/apply/dropbox"
+  },
+  {
+   "title": "news.ycombinator.com",
+   "url": "https://news.ycombinator.com/threads?id=Cyphase"
+  }
+ ],
+ "text": "The search turned up the original Hacker News thread for Dropbox's YC application, posted under the title \"My YC app: Dropbox - Throw away your USB drive.\" The HN item page dates it to April 4, 2007, with 104 points and 71 comments.\n\nCommenters pushed back on the tagline. One suggested dropping it because it would \"muddy your vision,\" and use something else. Another pointed out the comparison breaks down offline, since a USB drive works without internet access. A third suggested adding offline sync, noting that people sometimes lack connectivity.\n\nLater threads show the tagline stuck around. A 2013 HN comment says the product replaced my USB drive 99% of its uses. Replies also noted that a USB drive is still king when you're offline, though Dropbox keeps your latest files available for that case.",
+ "seconds": 4.4107876,
+ "wall_seconds": 9.49,
+ "cost_usd": 0.0307459,
+ "sent_input": {
+  "query": "hacker news my YC app dropbox throw away your USB drive",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "hacker news my YC app dropbox throw away your USB drive"
+}

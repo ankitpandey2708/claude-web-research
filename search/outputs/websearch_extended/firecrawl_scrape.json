@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Python SDK",
+   "url": "https://docs.firecrawl.dev/sdks/python"
+  },
+  {
+   "title": "firecrawl · PyPI",
+   "url": "https://pypi.org/project/firecrawl/4.45.0/"
+  },
+  {
+   "title": "firecrawl · PyPI",
+   "url": "https://pypi.org/project/firecrawl/4.52.0/"
+  },
+  {
+   "title": "firecrawl · PyPI",
+   "url": "https://pypi.org/project/firecrawl/4.53.2/"
+  },
+  {
+   "title": "Turn Any Website into LLM-Ready Markdown with Firecrawl and Python - DEV Community",
+   "url": "https://dev.to/alphasec/turn-any-website-into-llm-ready-markdown-with-firecrawl-and-python-4i9j"
+  },
+  {
+   "title": "Scrape",
+   "url": "https://docs.firecrawl.dev/features/scrape"
+  },
+  {
+   "title": "Python Quickstart",
+   "url": "https://docs.firecrawl.dev/quickstarts/python"
+  },
+  {
+   "title": "GitHub - firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. · GitHub",
+   "url": "https://github.com/firecrawl/firecrawl"
+  },
+  {
+   "title": "Firecrawl API with Python: Complete Tutorial (2026)",
+   "url": "https://www.proxyhorizon.com/blog/firecrawl-python-tutorial"
+  }
+ ],
+ "text": "The search returned solid docs and recent package listings for the Firecrawl Python SDK:\n\n- **Basic scrape:** The SDK exposes a `Firecrawl` class. The documented pattern is to pass a URL with `formats=[\"markdown\"]` and read the `.markdown` attribute from the result. The Python quickstart shows this with app.scrape(\"https://example.com\") followed by printing `result.markdown`.\n- **Installation:** The quickstart's install command is `pip install firecrawl-py`, while the PyPI listings are published under the `firecrawl` name, so the package name can differ between docs and PyPI. The quickstart also lists Python 3.8+ as a prerequisite.\n- **Related methods:** Batch scraping takes a list of URLs with a markdown format, per the GitHub README (index 8-2). Crawling and search can also take scrape options so each result comes back as markdown (index 4-1 and 5-6).\n- **Self-hosted option:** The GitHub README shows the client can be pointed at a local deployment with an `api_url` argument (index 8-5).\n- **Version caveat:** The latest PyPI listing (4.53.2) labels its examples as the v2 interface. It still shows a legacy `firecrawl.v1.scrape_url(...)` call for older code (index 4-2), so check which SDK version a codebase uses before copying examples.",
+ "seconds": 5.4491361,
+ "wall_seconds": 10.23,
+ "cost_usd": 0.0312549,
+ "sent_input": {
+  "query": "firecrawl python sdk scrape markdown",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "firecrawl python sdk scrape markdown"
+}

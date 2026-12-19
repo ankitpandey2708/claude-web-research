@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "mcp · PyPI",
+   "url": "https://pypi.org/project/mcp/2.0.0/"
+  },
+  {
+   "title": "mcp · PyPI",
+   "url": "https://pypi.org/project/mcp/2.0.0a1/"
+  },
+  {
+   "title": "mcp · PyPI",
+   "url": "https://pypi.org/project/mcp/1.1.3/"
+  },
+  {
+   "title": "mcp",
+   "url": "https://deps.dev/pypi/mcp"
+  },
+  {
+   "title": "mcp · PyPI",
+   "url": "https://pypi.org/project/mcp/2.1.1/"
+  },
+  {
+   "title": "mcp - PyPI Package Security Analysis - Socket",
+   "url": "https://socket.dev/pypi/package/mcp"
+  },
+  {
+   "title": "mcp · PyPI",
+   "url": "https://pypi.org/project/mcp/1.30.0/"
+  },
+  {
+   "title": "MCP Python SDK",
+   "url": "https://pypi.org/project/mcp/"
+  },
+  {
+   "title": "MCP Python SDK 2.1.1: FastMCP imports hit migration guide",
+   "url": "https://ccleaks.com/news/mcp-python-sdk-2-1-1-fastmcp-aug-2026"
+  }
+ ],
+ "text": "The latest release of the Python MCP SDK on PyPI appears to be **mcp 2.3.0**, uploaded October 2, 2026. The official PyPI project page lists it with mcp-2.3.0-py3-none-any.whl, and deps.dev lists 2.3.0 as the default version.\n\nOlder sources conflict with this. A third-party article reports 2.1.1 as the latest, but it was written before 2.3.0 came out, so I'd treat it as stale. Whether the PyPI page is current is worth confirming directly at pypi.org/project/mcp.\n\nThe 2.x line is the current stable series. The PyPI page for 1.30.0 says v2 is the current stable release: pip install mcp now installs 2.x. The v1 line is in maintenance, and the 2.0.0a1 page advises that dependents add a <2 upper bound to your version constraint, for example to avoid breaking changes.",
+ "seconds": 4.3945518,
+ "wall_seconds": 8.49,
+ "cost_usd": 0.0291151,
+ "sent_input": {
+  "query": "python mcp sdk latest version pypi",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "python mcp sdk latest version pypi"
+}

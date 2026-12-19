@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Specification - Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+  },
+  {
+   "title": "Model Context Protocol specification",
+   "url": "https://spec.modelcontextprotocol.io/specification/2024-11-05/"
+  },
+  {
+   "title": "Architecture overview - Model Context Protocol",
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
+  },
+  {
+   "title": "The 2026-07-28 Specification",
+   "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+  },
+  {
+   "title": "An Automated Survey of Generative Artificial Intelligence: Large Language Models, Architectures, Protocols, and Applications",
+   "url": "https://arxiv.org/pdf/2306.02781"
+  },
+  {
+   "title": "Model Context Protocol · GitHub",
+   "url": "https://github.com/modelcontextprotocol"
+  },
+  {
+   "title": "Exposed by Design: A Dynamic Security Assessment of Internet-Facing MCP Servers at Scale",
+   "url": "https://arxiv.org/pdf/2608.00150"
+  },
+  {
+   "title": "GitHub - modelcontextprotocol/modelcontextprotocol: Specification and documentation for the Model Context Protocol · GitHub",
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+  },
+  {
+   "title": "Model Context Protocol",
+   "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+  }
+ ],
+ "text": "The official specification is at modelcontextprotocol.io, and the newest revision is dated 2026-07-28.\n\n- **Latest revision:** The 2026-07-28 release makes the core protocol stateless. It also adds multi round-trip requests, header-based routing, cacheable list results, stronger authorization, and a formal extensions framework and updated Tier 1 SDKs. The Wikipedia entry describes the stateless change as removing session tracking at the protocol layer making MCP stateless at the protocol layer.\n- **Spec basis:** The site says the authoritative protocol requirements come from a TypeScript schema, and the GitHub repo made available as JSON Schema as well.\n- **Earlier revision:** The 2024-11-05 version described stateful connections and server and client capability negotiation. It defined resources, prompts, and tools for servers, plus sampling for clients.\n- **Transport:** MCP uses JSON-RPC 2.0 as its underlying RPC protocol.\n- **Origin:** Anthropic introduced MCP on November 25, 2024.\n\nThe search results don't include the full text of the 2026 spec, so the details above come from summaries and the project's own pages.",
+ "seconds": 5.585549000000001,
+ "wall_seconds": 9.56,
+ "cost_usd": 0.0304083,
+ "sent_input": {
+  "query": "model context protocol specification",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "model context protocol specification"
+}

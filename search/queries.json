@@ -1,0 +1,26 @@
+[
+  {"id": "py_removeprefix", "cat": "docs", "q": "python str removeprefix", "url": ["docs.python.org/3"], "text": ["removeprefix"]},
+  {"id": "react_useeffect", "cat": "docs", "q": "react useEffect reference", "url": ["react.dev/reference/react/useeffect"]},
+  {"id": "cc_mcp_tokens", "cat": "docs", "q": "claude code MAX_MCP_OUTPUT_TOKENS default", "url": ["code.claude.com/docs"], "text": ["25,000", "25000"]},
+  {"id": "chrome_mcp_repo", "cat": "docs", "q": "chrome devtools mcp github", "url": ["github.com/chromedevtools/chrome-devtools-mcp"]},
+  {"id": "firecrawl_scrape", "cat": "docs", "q": "firecrawl python sdk scrape markdown", "url": ["docs.firecrawl.dev"]},
+  {"id": "exa_contents", "cat": "docs", "q": "exa api contents endpoint livecrawl", "url": ["docs.exa.ai", "exa.ai/docs"]},
+  {"id": "pw_skip_dl", "cat": "docs", "q": "playwright skip browser download environment variable", "url": ["playwright.dev"], "text": ["playwright_skip_browser_download"]},
+  {"id": "mcp_spec", "cat": "docs", "q": "model context protocol specification", "url": ["modelcontextprotocol.io"]},
+
+  {"id": "karpathy_sw2", "cat": "known_page", "q": "karpathy software 2.0", "url": ["karpathy.medium.com/software-2-0", "medium.com/@karpathy/software-2-0"]},
+  {"id": "awesome", "cat": "known_page", "q": "sindresorhus awesome list", "url": ["github.com/sindresorhus/awesome"]},
+  {"id": "hn_dropbox", "cat": "known_page", "q": "hacker news my YC app dropbox throw away your USB drive", "url": ["news.ycombinator.com/item?id=8863"]},
+  {"id": "wiki_ushist", "cat": "known_page", "q": "history of the united states wikipedia", "url": ["en.wikipedia.org/wiki/history_of_the_united_states"]},
+  {"id": "sahaj_blog", "cat": "known_page", "q": "sahaj reverse engineer large codebase agents", "url": ["sahaj.ai/reverse-engineer-large-codebase-agents"]},
+  {"id": "toscrape", "cat": "known_page", "q": "quotes to scrape javascript", "url": ["quotes.toscrape.com"]},
+  {"id": "g2_slack", "cat": "known_page", "q": "slack reviews g2", "url": ["g2.com/products/slack/reviews"]},
+
+  {"id": "v_crawl4ai", "cat": "fresh", "q": "crawl4ai latest version", "url": ["pypi.org/project/crawl4ai"], "text": ["0.9.6"]},
+  {"id": "v_chrome_mcp", "cat": "fresh", "q": "chrome-devtools-mcp latest version npm", "url": ["npmjs.com/package/chrome-devtools-mcp"], "text": ["1.17.0"]},
+  {"id": "v_firecrawl", "cat": "fresh", "q": "firecrawl-py latest version", "url": ["pypi.org/project/firecrawl-py"], "text": ["4.63.0"]},
+  {"id": "v_claude_code", "cat": "fresh", "q": "claude code latest version", "url": ["npmjs.com/package/@anthropic-ai/claude-code", "github.com/anthropics/claude-code", "code.claude.com/docs/en/changelog"], "text": ["2.1.353"]},
+  {"id": "v_mcp_py", "cat": "fresh", "q": "python mcp sdk latest version pypi", "url": ["pypi.org/project/mcp"], "text": ["2.4.0"]},
+  {"id": "v_ffx_mcp", "cat": "fresh", "q": "firefox-devtools-mcp-moz npm", "url": ["npmjs.com/package/@mozilla/firefox-devtools-mcp-moz"], "text": ["0.10.7"]},
+  {"id": "india_2026", "cat": "fresh", "q": "india 2026 year ender biggest news", "url": [], "text": ["west bengal"]}
+]

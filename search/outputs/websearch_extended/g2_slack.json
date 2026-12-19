@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Slack Review (2026): Pricing, Pros & Cons, Verdict",
+   "url": "https://www.siit.io/tools/trending/slack-software-review"
+  },
+  {
+   "title": "G2",
+   "url": "https://www.g2.com/products/slack/reviews_and_filters?order=most_recent"
+  },
+  {
+   "title": "Slack Reviews 2026: Details, Pricing, & Features",
+   "url": "https://www.g2.com/products/slack/reviews?page=3"
+  },
+  {
+   "title": "Page 9",
+   "url": "https://www.g2.com/products/slack/reviews?page=9"
+  },
+  {
+   "title": "Slack Pricing: What 38K+ Users Say About Free Vs. Paid",
+   "url": "https://learn.g2.com/slack-pricing"
+  },
+  {
+   "title": "Slack Reviews December 2026: Details, Pricing, & Features",
+   "url": "https://www.g2.com/products/slack/reviews"
+  },
+  {
+   "title": "Slack Pros and Cons",
+   "url": "https://www.g2.com/products/slack/reviews?qs=pros-and-cons"
+  },
+  {
+   "title": "slack review 400898",
+   "url": "https://www.g2.com/survey_responses/slack-review-400898"
+  },
+  {
+   "title": "www.g2.com",
+   "url": "https://www.g2.com/products/Slack/reviews"
+  }
+ ],
+ "text": "G2 rates Slack at about 4.5/5, based on roughly 38,000 to 41,000 reviews. The exact count differs across the pages I found, likely because they were captured at different times.\n\n- **Overall rating:** A third-party review site reports G2: 4.5/5 (38,199 reviews). G2's own learning site describes a consistently high rating, reflecting strong overall satisfaction across usability, integrations, and day-to-day collaboration.\n- **What reviewers praise:** G2's AI-generated summary says users most often mention an intuitive, easy-to-use interface and fast, easy real-time team messaging. Integrations and organized channels also come up often (broad app integrations that connect workplace tools).\n- **Common complaints:** The main drawback is notifications. One G2 summary says notification overload can distract users and bury important messages. On the free plan, reviewers point to limited message history.\n\nSources: G2 review pages (g2.com/products/slack/reviews), G2's pricing article (learn.g2.com/slack-pricing), and a third-party review at siit.io.",
+ "seconds": 4.3455335,
+ "wall_seconds": 8.61,
+ "cost_usd": 0.0304038,
+ "sent_input": {
+  "query": "slack reviews g2",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "slack reviews g2"
+}

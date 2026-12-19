@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Playwright: docs/src/browsers.md",
+   "url": "https://fossies.org/linux/playwright/docs/src/browsers.md"
+  },
+  {
+   "title": "Library",
+   "url": "https://playwright.dev/docs/library"
+  },
+  {
+   "title": "Stop Downloading Duplicate Browsers: Use System Chrome with Puppeteer and Playwright - DEV Community",
+   "url": "https://dev.to/romanpinchuk/stop-downloading-duplicate-browsers-use-system-chrome-with-puppeteer-and-playwright-3flo"
+  },
+  {
+   "title": "Environment Variables",
+   "url": "https://playwright.bootcss.com/docs/1.2.0/api/environment-variables"
+  },
+  {
+   "title": "PLAYWRIGHT_BROWSERS_PATH: The Complete Reference Guide",
+   "url": "https://qaskills.sh/blog/playwright-browsers-path-environment-variable-guide"
+  },
+  {
+   "title": "PLAYWRIGHT_BROWSERS_PATH: Complete Environment Variable Reference",
+   "url": "https://qaskills.sh/blog/playwright-browsers-path-environment-variable-reference"
+  },
+  {
+   "title": "PLAYWRIGHT_BROWSERS_PATH: The Complete 2026 Reference",
+   "url": "https://qaskills.sh/blog/playwright-browsers-path-reference"
+  },
+  {
+   "title": "- Managing browser binaries",
+   "url": "https://github.com/p0x6/playwright/blob/master/docs/installation.md"
+  },
+  {
+   "title": "github.com",
+   "url": "https://github.com/electron/electron/pull/41081/files"
+  }
+ ],
+ "text": "The main answer is the `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` variable. Results were mostly Playwright documentation and third-party guides, with some differences in detail.\n\n- **Purpose and timing:** The official library docs say teams often want to skip browser downloads because they manage binaries separately, and this is done by setting the variable before installing packages (Skip browser download. In certain cases, it is desired to avoid browser downloads altogether because browser binaries are managed separately. This can be done by setting PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD variable before installing packages.).\n- **Value:** An older Playwright 1.2.0 reference describes it as needing a non-empty value to skip downloads (set to non-empty value to skip browser downloads altogether.). A third-party guide uses `=1` in examples.\n- **Related variables:** To opt-out from the unused browser removal, you can set the PLAYWRIGHT_SKIP_BROWSER_GC=1 environment variable. Other variables include `PLAYWRIGHT_DOWNLOAD_HOST` for a custom mirror and `PLAYWRIGHT_BROWSERS_PATH` for the browser location.\n- **Caveat:** One guide notes that this environment variable prevents Playwright from downloading browser binaries, but it does not choose which browser launches, so an explicit channel or executable configuration may still be needed.\n- **Electron note:** A GitHub pull request for Electron testing says We don't install the browsers automatically anymore, so the environment variable is not required. This is likely dated, so check current Playwright behavior for your version.",
+ "seconds": 5.451946700000001,
+ "wall_seconds": 9.67,
+ "cost_usd": 0.0325235,
+ "sent_input": {
+  "query": "playwright skip browser download environment variable",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "playwright skip browser download environment variable"
+}

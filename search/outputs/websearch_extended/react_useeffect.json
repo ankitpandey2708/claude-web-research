@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "useEffect",
+   "url": "https://react.dev/reference/react/useEffect"
+  },
+  {
+   "title": "useEffect",
+   "url": "https://18.react.dev/reference/react/useEffect"
+  },
+  {
+   "title": "react.dev/src/content/reference/react/useEffect.md at main · reactjs/react.dev · GitHub",
+   "url": "https://github.com/reactjs/react.dev/blob/main/src/content/reference/react/useEffect.md"
+  },
+  {
+   "title": "Hooks API Reference",
+   "url": "https://legacy.reactjs.org/docs/hooks-reference.html"
+  },
+  {
+   "title": "React useEffect",
+   "url": "https://www.w3schools.com/react/react_useeffect.asp"
+  },
+  {
+   "title": "Using the Effect Hook",
+   "url": "https://legacy.reactjs.org/docs/hooks-effect.html"
+  },
+  {
+   "title": "React useEffect — Side Effects and Data Fetching (React 19+) - React Tutorial",
+   "url": "https://www.kindsonthegenius.com/react/05-react-useeffect/"
+  },
+  {
+   "title": "React Hooks Reference: useState, useEffect, useRef, useMemo",
+   "url": "https://mukulkadel.com/react-hooks-cheat-sheet/"
+  },
+  {
+   "title": "React's useEffect and useRef Explained for Mortals",
+   "url": "https://leewarrick.com/blog/react-use-effect-explained/"
+  },
+  {
+   "title": "useEffect - React",
+   "url": "https://mintlify.wiki/facebook/react/api/hooks/use-effect"
+  }
+ ],
+ "text": "The official React docs are the main reference. The current page at react.dev describes useEffect as a React Hook that lets you synchronize a component with an external system. Its signature is useEffect(setup, dependencies?).\n\nKey points from the results:\n\n- **Setup and cleanup:** The setup function holds the effect's logic and may return a cleanup function. On re-renders where dependencies changed, React runs the old cleanup first, then the new setup.\n- **Dependencies:** The optional dependencies list includes every reactive value the setup code references. React compares each dependency with its previous value using Object.is.\n- **Timing:** Effects run after the render is committed to the screen. A dependency array of [] runs the effect once after mount, per a tutorial summary.\n\nOther sources:\n\n- The legacy React docs (legacy.reactjs.org) are marked as out of date and point to the new useEffect page.\n- W3Schools and Mintlify's mirror of the React docs cover the same API with simpler examples.\n- Community guides like mukulkadel.com's cheat sheet show common patterns such as async fetching with a cancellation flag.\n\nFor authoritative details, start with react.dev/reference/react/useEffect.",
+ "seconds": 4.598600600000001,
+ "wall_seconds": 9.29,
+ "cost_usd": 0.0293935,
+ "sent_input": {
+  "query": "react useEffect reference",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "react useEffect reference"
+}

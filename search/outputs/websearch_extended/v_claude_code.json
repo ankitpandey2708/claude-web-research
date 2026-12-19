@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "@anthropic-ai/claude-code - npm",
+   "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+  },
+  {
+   "title": "Changelog - Claude.ai Documentation",
+   "url": "https://claude.com/docs/cowork/changelog"
+  },
+  {
+   "title": "Releases · anthropics/claude-code",
+   "url": "https://github.com/anthropics/claude-code/releases"
+  },
+  {
+   "title": "Claude Code Version History and Timeline - Release Channels, Changed Defaults, and Where Each Version Date Comes From",
+   "url": "https://hidekazu-konishi.com/entry/claude_code_version_history_and_timeline.html"
+  },
+  {
+   "title": "Claude Code changelog - Claude Code Docs",
+   "url": "https://code.claude.com/docs/en/changelog"
+  },
+  {
+   "title": "Claude Code Updates by Anthropic - December 2026 - Releasebot",
+   "url": "https://releasebot.io/updates/anthropic/claude-code"
+  },
+  {
+   "title": "Claude Code Changelog (@ClaudeCodeLog) on X",
+   "url": "https://x.com/ClaudeCodeLog?lang=en"
+  },
+  {
+   "title": "Claude Code Changelog & Release Notes",
+   "url": "https://www.claudeupdates.dev/"
+  },
+  {
+   "title": "Release Notes",
+   "url": "https://docs.anthropic.com/en/release-notes/claude-code"
+  }
+ ],
+ "text": "The newest version I found is **Claude Code 2.1.353**, though sources disagree slightly.\n\n- **GitHub releases:** The anthropics/claude-code releases page marks v2.1.353 as the Latest release, dated 18 Dec.\n- **Changelog account:** An automated @ClaudeCodeLog post on X announces that Claude Code 2.1.353 is now available.\n- **npm:** The npm package page still lists 2.1.352 as the latest version, last published 9 hours ago, so it may lag behind GitHub.\n\nVersion 2.1.352 added a notable change: stacked branch reviews, richer diff tabs, granular MCP rules and sandbox controls, plus fast mode on supported cloud models. The official changelog is at code.claude.com/docs/en/changelog, and Anthropic's docs point to the CHANGELOG.md in the claude-code repository for the most current details.",
+ "seconds": 3.9148240000000003,
+ "wall_seconds": 8.19,
+ "cost_usd": 0.0302509,
+ "sent_input": {
+  "query": "claude code latest version",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "claude code latest version"
+}
