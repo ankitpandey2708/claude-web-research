@@ -44,7 +44,7 @@ POLICY = f"""Web search and page reading policy (set by the user via hooks):
 To search the web, use Keenable ({KSEARCH}). WebSearch is blocked by a hook unless a Keenable search
 just failed (error or rate limit), when it is allowed for 10 minutes, or Keenable is not connected.
 To read a web page (e.g. URLs found with WebSearch or Keenable search during research), use this order:
-1. Firefox (headless): mcp__firefox-devtools__new_page or navigate_page with the URL, then
+1. Firefox (headless; skip this step if the firefox-devtools tools are not available): mcp__firefox-devtools__new_page or navigate_page with the URL, then
    mcp__firefox-devtools__get_page_text. For infinite-scroll / "load more" pages, scroll first with
    evaluate_script (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
 2. Only if Firefox returned an error, an empty page, a block/captcha page or clearly incomplete text:
@@ -140,13 +140,22 @@ def missing_steps(sid, urls, needed):
             "and WebFetch only after all three failed.\n" + "\n".join(lines))
 
 
-def keenable_connected(transcript_path, s):
+FF_PREFIX = "mcp__firefox-devtools__"
+CONN = {  # state key -> (is this one of its tool names?, substring of its MCP server name)
+    "kconn": (lambda n: n == KSEARCH, "keenable"),
+    "fconn": (lambda n: n.startswith(FF_PREFIX), "firefox"),
+}
+
+
+def mcp_connected(transcript_path, s, key):
     """True/False from the session transcript's deferred_tools_delta entries (tool names added/removed,
     failed MCP servers); None if it can't tell. Scans only what was appended since the last call
-    (offset and result cached in the session state `s`)."""
+    (offset and result cached in the session state `s` under `key`: "kconn" Keenable, "fconn" Firefox)."""
     if not transcript_path:
         return None
-    cache = s.get("kconn") or {}
+    is_tool, server = CONN[key]
+    needle = KSEARCH if key == "kconn" else FF_PREFIX
+    cache = s.get(key) or {}
     status, offset = cache.get("status"), cache.get("offset", 0)
     try:
         if os.path.getsize(transcript_path) < offset:
@@ -155,28 +164,38 @@ def keenable_connected(transcript_path, s):
             f.seek(offset)
             data = f.read()
         end = data.rfind(b"\n") + 1  # only complete lines
-        s["kconn"] = {"offset": offset + end}
+        s[key] = {"offset": offset + end}
         for line in data[:end].decode("utf-8", "replace").splitlines():
-            if KSEARCH not in line and "failedMcpServers" not in line:
+            if needle not in line and "failedMcpServers" not in line:
                 continue
             try:
                 a = json.loads(line).get("attachment") or {}
             except ValueError:
                 continue
             if a.get("type") != "deferred_tools_delta":
-                if KSEARCH in line:
+                if needle in line:
                     status = True  # e.g. an actual call to the tool
                 continue
-            if KSEARCH in (a.get("addedNames") or []) + (a.get("readdedNames") or []):
+            if any(is_tool(n) for n in (a.get("addedNames") or []) + (a.get("readdedNames") or [])):
                 status = True
-            if KSEARCH in (a.get("removedNames") or []):
+            if any(is_tool(n) for n in a.get("removedNames") or []):
                 status = False
-            if any("keenable" in json.dumps(x).lower() for x in a.get("failedMcpServers") or []):
+            if any(server in json.dumps(x).lower() for x in a.get("failedMcpServers") or []):
                 status = False
     except (OSError, TypeError):
         return None
-    s["kconn"]["status"] = status
+    s[key]["status"] = status
     return status
+
+
+def read_order(sid, d, needed):
+    """`needed` without Firefox when its MCP tools aren't connected in this session (nothing to try)."""
+    if "firefox" not in needed:
+        return needed
+    s = load(sid)
+    connected = mcp_connected(d.get("transcript_path"), s, "fconn")
+    save(sid, s)
+    return needed if connected is True else [k for k in needed if k != "firefox"]
 
 
 # a command that actually runs the Exa fetch or a download: at the start of a line or after ; & | do then
@@ -370,7 +389,7 @@ def main():
         if tool == "WebSearch":
             s = load(sid)
             failed_at = s.get("ksearch_failed_at", 0)
-            connected = keenable_connected(d.get("transcript_path"), s)
+            connected = mcp_connected(d.get("transcript_path"), s, "kconn")
             save(sid, s)
             if connected is not True:
                 return  # Keenable not connected (or can't tell): fail open, allow WebSearch
@@ -385,7 +404,7 @@ def main():
                 # default cap is 20,000 chars; Claude Code saves results over 25k tokens to a file itself
                 out("allow", "web_read_guard: full page text", {**ti, "maxLength": FULL})
         elif tool == KEENABLE:
-            why = missing_steps(sid, keenable_urls(ti), ["firefox", "exa"])
+            why = missing_steps(sid, keenable_urls(ti), read_order(sid, d, ["firefox", "exa"]))
             if why:
                 out("deny", why)
             else:
@@ -394,12 +413,12 @@ def main():
                 upd["max_chars"] = FULL
                 out("allow", "web_read_guard: full page text", upd)
         elif tool == "WebFetch" and ti.get("url"):
-            why = missing_steps(sid, [ti["url"]], ORDER)
+            why = missing_steps(sid, [ti["url"]], read_order(sid, d, ORDER))
             if why:
                 out("deny", why)
         elif tool in ("Agent", "Task") and ti.get("subagent_type") == "web-fetch":
             urls = URL_RE.findall(ti.get("prompt") or "")
-            why = missing_steps(sid, urls, ORDER) if urls else None
+            why = missing_steps(sid, urls, read_order(sid, d, ORDER)) if urls else None
             if why:
                 out("deny", why)
 

@@ -30,12 +30,13 @@ Benchmarks are one run each, on pages and queries chosen by Claude.
 
 ## Install
 
-Needs Python 3 with `requests`, Node.js, Firefox.
+Needs Python 3 with `requests`. Firefox + Node.js are optional (see below).
 
 1. ```
    claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp
    claude mcp add --scope user firefox-devtools -- npx @mozilla/firefox-devtools-mcp-moz@0.10.7 --headless
    ```
+   Skip the second line if you don't use Firefox.
 2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
 3. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`; replace
    `C:/Users/<you>`. On macOS/Linux `python` may need to be `python3` (untested).
@@ -48,7 +49,8 @@ Optional keys:
 | Keenable: add `--header "X-API-Key: <key>"` to step 1 | 10 req/s per IP; over it, WebSearch is allowed for 10 min | own limit; free key = 100,000 req/month |
 | Exa: `EXA_API_KEY=...` in `~/.claude/hooks/.env` | Exa's hosted MCP server, ~40,000 chars per call, all chunks fetched | `/contents`, one call |
 
-Without Firefox, reads start at Exa; infinite-scroll pages are then incomplete.
+Without the Firefox MCP server, the hooks skip the Firefox step (detected from the session transcript) and reads
+start at Exa. Cost: infinite-scroll pages come back incomplete (Exa and Keenable scored 1/5 on one).
 
 ## Hooks
 
@@ -57,14 +59,15 @@ Without Firefox, reads start at Exa; infinite-scroll pages are then incomplete.
 | SessionStart | inject the policy |
 | `WebSearch` | blocked unless a Keenable search failed in the last 10 min or Keenable isn't connected |
 | Firefox `get_page_text` | `maxLength` raised from 20,000 to 5,000,000 |
-| Keenable `fetch_page_content` | blocked until Firefox and Exa tried the URL; then the 20,000-char cap and `prompt` are removed |
-| `WebFetch`, web-fetch agent | blocked until Firefox, Exa and Keenable tried the URL |
+| Keenable `fetch_page_content` | blocked until Firefox (if connected) and Exa tried the URL; then the 20,000-char cap and `prompt` are removed |
+| `WebFetch`, web-fetch agent | blocked until Firefox (if connected), Exa and Keenable tried the URL |
 | Stop | 2+ searches and fewer than min(searches, 3) different pages read → sent back once |
 
 Exa runs via Bash: `python web_read_guard.py exa <url>`. Pages over 20,000 chars are saved to a temp file.
 
 - Reads under `MIN_PAGE_CHARS` (blank, blocked, login wall) and failed reads don't count as pages.
-- "Keenable not connected" comes from the transcript's `deferred_tools_delta`; unreadable transcript → WebSearch allowed.
+- "Keenable/Firefox not connected" comes from the transcript's `deferred_tools_delta`; unreadable transcript →
+  WebSearch allowed and the Firefox step skipped.
 - State: `~/.claude/hooks/state/<session>.json`, deleted after 7 days. The Stop hook takes the larger count from
   state and transcript (the transcript can lag).
 - Cost: ~150 ms per hook call, ~120 ms of it Python startup. Hooks run `python` without a shell; Bash/PowerShell
