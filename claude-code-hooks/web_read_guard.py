@@ -1,6 +1,8 @@
-"""Claude Code hook: read web pages with WebFetch first; when WebFetch fails on a site, fall back to a browser
-(Firefox, else Chrome) -> Exa -> Keenable, and remember per host which tool worked, so later reads of that site
-start there and skip WebFetch.
+"""Claude Code hook: Keenable search, and an enforced order for reading web pages. Two read orders (WEB_READ_FIRST):
+  browser  (default) browser (Firefox, else Chrome) -> Exa -> Keenable -> WebFetch. Claude gets the page itself.
+  webfetch WebFetch first; when WebFetch fails on a site, browser -> Exa -> Keenable, and the host is remembered
+           with the tool that worked, so later reads of that site start there. Cheaper: pages stay out of context.
+Set it with WEB_READ_FIRST=webfetch in the environment or in .env next to this script.
 
 Two modes:
   python web_read_guard.py              hook mode (JSON event on stdin, from ~/.claude/settings.json)
@@ -15,6 +17,8 @@ One script for every event (configured in ~/.claude/settings.json):
   PostToolUse/Failure Bash "... exa <url>" -> record "exa tried <url>"
   PostToolUse/Failure keenable fetch        -> record "keenable tried <url>"
      ...each of the last three, after the URL's first step was tried this session -> learn "<host>: use this tool"
+  PreToolUse firefox/chrome navigate/new, Bash exa -> deny until WebFetch tried the URL (not on learned hosts,
+                                               local/private addresses or non-http URLs)
   PreToolUse firefox get_page_text          -> lift the 20,000-char default cap
   PreToolUse keenable fetch_page_content    -> deny unless the browser and Exa tried every URL;
                                                otherwise lift the 20,000-char cap, drop `prompt`
@@ -45,7 +49,24 @@ SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable sear
 MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
 MAX_PAGES = 3                # ...and requires one different page read per search, up to this many
 MIN_PAGE_CHARS = 500         # a read that returned less text than this (blank/blocked page) doesn't count
-ORDER = ["webfetch", "browser", "exa", "keenable"]
+
+
+def setting(name, default=None):
+    """From the environment, else from .env next to this script (also holds EXA_API_KEY)."""
+    if os.environ.get(name):
+        return os.environ[name].strip()
+    try:
+        with open(os.path.join(HOOKS, ".env"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith(name + "="):
+                    return line.split("=", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    return default
+
+
+FIRST = "webfetch" if (setting("WEB_READ_FIRST", "browser") or "").lower() == "webfetch" else "browser"
+ORDER = ["webfetch", "browser", "exa", "keenable"] if FIRST == "webfetch" else ["browser", "exa", "keenable", "webfetch"]
 SITES = os.path.join(HOOKS, "sites.json")
 SITE_DAYS = 30               # a learned host goes back to WebFetch first after this many days
 FF_PREFIX = "mcp__firefox-devtools__"
@@ -54,16 +75,28 @@ OPEN_TOOLS = {p + t for p in (FF_PREFIX, CR_PREFIX) for t in ("new_page", "navig
 READ_TOOLS = {FF_PREFIX + "get_page_text", FF_PREFIX + "evaluate_script",
               CR_PREFIX + "evaluate_script", CR_PREFIX + "take_snapshot"}
 
-POLICY = f"""Web search and page reading policy (set by the user via hooks):
-To search the web, use Keenable ({KSEARCH}). WebSearch is blocked by a hook unless a Keenable search
-just failed (error or rate limit), when it is allowed for 10 minutes, or Keenable is not connected.
-To read a web page (e.g. URLs found with WebSearch or Keenable search during research):
+READ_STEPS = {
+    "browser": f"""To read a web page (e.g. URLs found with WebSearch or Keenable search during research), use this order:
+1. A browser, if its tools are available (Firefox first, else Chrome; neither: skip to step 2).
+   Firefox: mcp__firefox-devtools__new_page or navigate_page with the URL, then mcp__firefox-devtools__get_page_text.
+   Chrome: mcp__chrome-devtools__new_page with the URL, then mcp__chrome-devtools__evaluate_script with
+   function "() => document.body.innerText" (pass the pageId new_page reported).
+   For infinite-scroll / "load more" pages, scroll first with evaluate_script
+   (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
+2. Only if the browser returned an error, an empty page, a block/captcha page or clearly incomplete text:
+   Exa via Bash: {EXA} "<url>"
+3. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
+4. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
+A hook enforces this: Keenable page fetches are blocked until the browser and Exa tried the URL, and WebFetch
+and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
+""",
+    "webfetch": f"""To read a web page (e.g. URLs found with WebSearch or Keenable search during research):
 1. WebFetch, with a specific question as its prompt. It returns a small model's answer about the page, not
    the page. On long pages it says which part it covered and gives an offset: call it again with that offset
    until you have covered what you need.
 2. A browser, if WebFetch failed (error, 403, blocked/captcha), found the content missing ("Loading...",
    needs JavaScript, empty page), or the task needs long passages of the page verbatim, which WebFetch won't
-   return (go straight to the browser then). Firefox first, else Chrome; neither: step 3.
+   return. Firefox first, else Chrome; neither: step 3.
    Firefox: mcp__firefox-devtools__new_page or navigate_page with the URL, then mcp__firefox-devtools__get_page_text.
    Chrome: mcp__chrome-devtools__new_page with the URL, then mcp__chrome-devtools__evaluate_script with
    function "() => document.body.innerText" (pass the pageId new_page reported).
@@ -72,20 +105,28 @@ To read a web page (e.g. URLs found with WebSearch or Keenable search during res
 3. Only if the browser returned an error, an empty page, a block/captcha page or clearly incomplete text:
    Exa via Bash: {EXA} "<url>"
 4. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
-A hook remembers sites where WebFetch didn't work (it saw you move on to another tool for the same URL) and
-sends you straight to the tool used there; Keenable page fetches are blocked until the browser and Exa tried
-the URL. Keenable search (search_web_pages) is not affected.
-Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
+A hook enforces this: the browser and Exa are blocked for a URL until WebFetch tried it, and Keenable page
+fetches until the browser and Exa did. It remembers sites where WebFetch didn't work (it saw you move on to
+another tool for the same URL) and there sends you straight to the tool used instead. Local and private
+addresses are not affected, nor is Keenable search (search_web_pages).
+""",
+}
+
+POLICY = f"""Web search and page reading policy (set by the user via hooks):
+To search the web, use Keenable ({KSEARCH}). WebSearch is blocked by a hook unless a Keenable search
+just failed (error or rate limit), when it is allowed for 10 minutes, or Keenable is not connected.
+{READ_STEPS[FIRST]}Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
 (every chunk, using offset/limit), do not grep or sample it.
 If you search {MIN_SEARCHES} or more times in a turn, read at least one different source page per search (up to {MAX_PAGES})
 before answering: a hook sends you back once if you answer mostly from search snippets."""
 
 HOW = {
     "webfetch": "WebFetch with this URL",
-    "browser": "Browser: Firefox (mcp__firefox-devtools__navigate_page then get_page_text) or, without "
+    "browser": ("Browser first: " if FIRST == "browser" else "Browser: ") +
+               "Firefox (mcp__firefox-devtools__navigate_page then get_page_text) or, without "
                "Firefox, Chrome (mcp__chrome-devtools__new_page then evaluate_script returning document.body.innerText)",
-    "exa": 'Exa: %s "{u}"' % EXA,
-    "keenable": f"Keenable: {KEENABLE} with this URL",
+    "exa": ('Exa next: ' if FIRST == "browser" else 'Exa: ') + '%s "{u}"' % EXA,
+    "keenable": ("Keenable next: " if FIRST == "browser" else "Keenable: ") + f"{KEENABLE} with this URL",
 }
 
 
@@ -172,7 +213,7 @@ def sites_load():
 def chain(u, sites, browser=True):
     """Steps for this URL, in order: WebFetch first, unless its host was learned; then the learned tool, the
     steps after it, and WebFetch last."""
-    tool = (sites.get(host(u)) or {}).get("tool")
+    tool = (sites.get(host(u)) or {}).get("tool") if FIRST == "webfetch" else None
     c = ORDER if not tool else [tool] + ORDER[ORDER.index(tool) + 1:] + ["webfetch"]
     return [k for k in c if browser or k != "browser"]
 
@@ -197,17 +238,57 @@ def missing_steps(sid, urls, tool, browser=True):
         todo = next((k for k in required(c, tool) if not tried(s, k, u)), None)
         if todo:
             why = (f"WebFetch didn't work on {host(u)} before, so reads there start with another tool. "
-                   if tool == "webfetch" else "")
+                   if tool == "webfetch" and FIRST == "webfetch" else "")
             lines.append(f"- {u}: {why}" + HOW[todo].format(u=u))
     if not lines:
         return None
-    return ("Blocked by the user's web-reading hook: WebFetch first, then a browser (Firefox or Chrome), Exa, "
-            "Keenable; sites where WebFetch failed start at the tool that worked there.\n" + "\n".join(lines))
+    if FIRST == "browser":
+        head = ("Blocked by the user's web-reading hook: read pages with a browser (Firefox or Chrome), then Exa, "
+                "then Keenable, and WebFetch only after all three failed.")
+    else:
+        head = ("Blocked by the user's web-reading hook: WebFetch first, then a browser (Firefox or Chrome), Exa, "
+                "Keenable; sites where WebFetch failed start at the tool that worked there.")
+    return head + "\n" + "\n".join(lines)
+
+
+def local(u):
+    """Not a public web page (localhost, private network, non-http): never gated."""
+    import ipaddress
+    from urllib.parse import urlsplit
+    try:
+        p = urlsplit(u.strip())
+        h = (p.hostname or "").lower()
+    except ValueError:
+        return True
+    if p.scheme not in ("http", "https") or not h or h == "localhost" or h.endswith((".localhost", ".local", ".internal")):
+        return True
+    try:
+        return not ipaddress.ip_address(h).is_global
+    except ValueError:
+        return "." not in h
+
+
+def webfetch_first(sid, urls, what):
+    """Deny text if a public URL whose host isn't learned hasn't been tried with WebFetch this session
+    (WebFetch-first order only)."""
+    if FIRST != "webfetch":
+        return None
+    s, sites = load(sid), sites_load()
+    todo = [u for u in urls if not local(u) and chain(u, sites)[0] == "webfetch" and not tried(s, "webfetch", u)]
+    if not todo:
+        return None
+    return (f"Blocked by the user's web-reading hook: try WebFetch on this page before {what} (ask it your "
+            "question; it answers most questions about a page at a fraction of the cost). Use "
+            f"{what} only if WebFetch fails, comes back without the content, or you need long passages "
+            "verbatim.\n" + "\n".join(f"- {u}: WebFetch with this URL" for u in todo))
 
 
 def learn(sid, kind, urls):
     """After recording `kind` for these URLs: if the URL's first step (WebFetch, or the tool learned for its host)
-    was already tried this session and Claude moved on to `kind`, that step didn't do; remember `kind` for the host."""
+    was already tried this session and Claude moved on to `kind`, that step didn't do; remember `kind` for the host.
+    WebFetch-first order only."""
+    if FIRST != "webfetch":
+        return
     s, sites, changed = load(sid), sites_load(), False
     for u in urls:
         h, c = host(u), chain(u, sites)
@@ -484,6 +565,16 @@ def main():
                     f"({KSEARCH}, same query). WebSearch is allowed only for "
                     f"{SEARCH_FALLBACK_SECS // 60} minutes after a Keenable search fails, or when Keenable "
                     "is not connected.")
+            return
+        if tool in OPEN_TOOLS and ti.get("url"):
+            why = webfetch_first(sid, [ti["url"]], "the browser")
+            if why:
+                out("deny", why)
+            return
+        if tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
+            why = webfetch_first(sid, URL_RE.findall(ti["command"]), "Exa")
+            if why:
+                out("deny", why)
             return
         if tool == "mcp__firefox-devtools__get_page_text":
             if "saveTo" not in ti and (ti.get("maxLength") or 20000) < FULL:

@@ -1,18 +1,21 @@
-"""Crawl benchmark harness.
+"""Reading benchmark: does the tool return the page's own text?
 
-Usage:  python run.py [--tools a,b] [--pages x,y]
+Usage:  python reading.py [--tools a,b] [--pages x,y]   run the tools, then score
+        python reading.py --score-only                  score the saved outputs
 Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, exa_nokey, keenable_nokey, claude_webfetch, chrome
-Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
+Writes: outputs/<tool>/<page>.md, results/<tool>.json, results/scores.json (score: check phrases in canaries.json)
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
-import argparse, asyncio, json, os, time, traceback
+import argparse, asyncio, json, os, re, time, traceback, unicodedata
 from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).parent
+REPO = ROOT.parent.parent
 load_dotenv(ROOT / ".env")
+load_dotenv(REPO / ".env")
 PAGES = json.loads((ROOT / "pages.json").read_text(encoding="utf-8"))
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 TIMEOUT = 180
@@ -83,7 +86,7 @@ def exa_live(url): return _exa(url, True)
 def exa_nokey(url):
     """No key: Exa's hosted MCP server, every chunk, via the hook script's own code."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("wrg", ROOT / "claude-code-hooks" / "web_read_guard.py")
+    spec = importlib.util.spec_from_file_location("wrg", REPO / "claude-code-hooks" / "web_read_guard.py")
     wrg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(wrg)
     page, err = wrg.exa_mcp_page(url)
@@ -267,14 +270,65 @@ async def run_tool(tool, pages):
     (res / f"{tool}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
 
 
+CANARIES = json.loads((ROOT / "canaries.json").read_text(encoding="utf-8"))
+TOOLS = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKC", s).lower()
+    s = re.sub(r"\]\([^)]*\)", "]", s)          # drop markdown link targets
+    s = re.sub(r"[^a-z0-9]+", " ", s)            # punctuation / markdown -> space
+    return " ".join(s.split())
+
+
+def score():
+    """Check phrases (canaries.json, tagged top / mid / bottom) found in each tool's normalised output."""
+    out = {}
+    for t in TOOLS:
+        rf = ROOT / "results" / f"{t}.json"
+        if not rf.exists():
+            continue
+        meta = {r["page"]: r for r in json.loads(rf.read_text(encoding="utf-8"))}
+        out[t] = {}
+        for p in PAGES:
+            pid = p["id"]
+            f = ROOT / "outputs" / t / f"{pid}.md"
+            text = norm(f.read_text(encoding="utf-8")) if f.exists() else ""
+            hits = {pos: [norm(c) in text for c in cs] for pos, cs in CANARIES.get(pid, {}).items()}
+            found = sum(sum(v) for v in hits.values())
+            total = sum(len(v) for v in hits.values())
+            m = meta.get(pid, {})
+            out[t][pid] = {"found": found, "total": total,
+                           "by_pos": {k: f"{sum(v)}/{len(v)}" for k, v in hits.items()},
+                           "chars": m.get("chars", 0), "seconds": m.get("seconds"),
+                           "error": m.get("error")}
+    (ROOT / "results" / "scores.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+
+    pids = [p["id"] for p in PAGES]
+    print(f"{'tool':14}" + "".join(f"{p[:10]:>11}" for p in pids) + f"{'TOTAL':>9}{'avg s':>8}")
+    for t, rows in out.items():
+        cells, F, T, secs = "", 0, 0, []
+        for p in pids:
+            r = rows[p]
+            F += r["found"]; T += r["total"]
+            if r["seconds"] is not None: secs.append(r["seconds"])
+            cell = "ERR" if r["error"] else "{found}/{total}".format(**r)
+            cells += f"{cell:>11}"
+        print(f"{t:14}{cells}{f'{F}/{T}':>9}{sum(secs)/max(len(secs),1):8.1f}")
+
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tools", default=",".join(ALL))
     ap.add_argument("--pages", default="")
+    ap.add_argument("--score-only", action="store_true")
     a = ap.parse_args()
-    pages = [p for p in PAGES if not a.pages or p["id"] in a.pages.split(",")]
-    for t in a.tools.split(","):
-        await run_tool(t, pages)
+    if not a.score_only:
+        pages = [p for p in PAGES if not a.pages or p["id"] in a.pages.split(",")]
+        for t in a.tools.split(","):
+            await run_tool(t, pages)
+    score()
 
 
 if __name__ == "__main__":

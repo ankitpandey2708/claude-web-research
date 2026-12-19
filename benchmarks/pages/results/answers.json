@@ -1,0 +1,5358 @@
+[
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.1259922,
+  "sec": 14.326,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. The parentheses are optional, except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.1259922,
+  "sec": 14.326,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using code that works across Python versions, because these APIs were added in security patch releases in versions before 3.12. Setting it to 0 disables the limit.",
+  "cost": 0.1259922,
+  "sec": 14.326,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.1259922,
+  "sec": 14.326,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "The page lists numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.1426956,
+  "sec": 16.628,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. The parentheses are optional, except for the empty tuple or when they are needed to avoid ambiguity.",
+  "cost": 0.1426956,
+  "sec": 16.628,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "It says the default is expected to be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using code that works on any Python version, because these APIs were added in security patch releases in versions before 3.12.",
+  "cost": 0.1426956,
+  "sec": 16.628,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "47",
+  "cost": 0.1426956,
+  "sec": 16.628,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.2437028,
+  "sec": 16.533,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5",
+  "cost": 0.2437028,
+  "sec": 16.533,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.2437028,
+  "sec": 16.533,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "The product details list German, English, French, Japanese and Spanish. The page's AI-generated FAQ conflicts with this: it says Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French and German.",
+  "cost": 0.2437028,
+  "sec": 16.533,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.1643158,
+  "sec": 23.916,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5 (40,898 reviews)",
+  "cost": 0.1643158,
+  "sec": 23.916,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.1643158,
+  "sec": 23.916,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "German, English, French, Japanese, Spanish (from the product details section; the AI-generated FAQ on the same page instead says Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French, and German)",
+  "cost": 0.1643158,
+  "sec": 23.916,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.25111479999999997,
+  "sec": 16.066,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "As a platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.25111479999999997,
+  "sec": 16.066,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.25111479999999997,
+  "sec": 16.066,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.25111479999999997,
+  "sec": 16.066,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.247689,
+  "sec": 15.506,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.247689,
+  "sec": 15.506,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.247689,
+  "sec": 15.506,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.247689,
+  "sec": 15.506,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.1773114,
+  "sec": 14.195,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.1773114,
+  "sec": 14.195,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How conflicts are handled, for example when the same image is changed offline on a laptop and also on a desktop, and the laptop is then reconnected",
+  "cost": 0.1773114,
+  "sec": 14.195,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.1773114,
+  "sec": 14.195,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.1832604,
+  "sec": 16.718,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.1832604,
+  "sec": 16.718,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How sync conflicts are handled, e.g. when the same image is modified on an offline laptop and on the desktop before the laptop reconnects",
+  "cost": 0.1832604,
+  "sec": 16.718,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.1832604,
+  "sec": 16.718,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.1177624,
+  "sec": 22.976,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.1177624,
+  "sec": 22.976,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.1177624,
+  "sec": 22.976,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "100",
+  "cost": 0.1177624,
+  "sec": 22.976,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.1163264,
+  "sec": 20.538,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.1163264,
+  "sec": 20.538,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.1163264,
+  "sec": 20.538,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "100",
+  "cost": 0.1163264,
+  "sec": 20.538,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.10574639999999999,
+  "sec": 11.539,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.10574639999999999,
+  "sec": 11.539,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.10574639999999999,
+  "sec": 11.539,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.10574639999999999,
+  "sec": 11.539,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.031357800000000005,
+  "sec": 11.489,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.031357800000000005,
+  "sec": 11.489,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.031357800000000005,
+  "sec": 11.489,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "js_render",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.031357800000000005,
+  "sec": 11.489,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in the machine learning toolbox: they have pros and cons, work in some places, and can sometimes win Kaggle competitions.",
+  "cost": 0.13609480000000002,
+  "sec": 11.804,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.13609480000000002,
+  "sec": 11.804,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.13609480000000002,
+  "sec": 11.804,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.13609480000000002,
+  "sec": 11.804,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in your machine learning toolbox, with some pros and cons, that works here or there and can sometimes win Kaggle competitions",
+  "cost": 0.06355519999999999,
+  "sec": 9.678,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.06355519999999999,
+  "sec": 9.678,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.06355519999999999,
+  "sec": 9.678,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "medium",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.06355519999999999,
+  "sec": 9.678,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.12853520000000002,
+  "sec": 12.665,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.12853520000000002,
+  "sec": 12.665,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.12853520000000002,
+  "sec": 12.665,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the cognitive layers and a small model to drive the deterministic work, to bring the per-run cost down.",
+  "cost": 0.12853520000000002,
+  "sec": 12.665,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.026550200000000003,
+  "sec": 12.094,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.026550200000000003,
+  "sec": 12.094,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.026550200000000003,
+  "sec": 12.094,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the cognitive layers and a small model to drive the deterministic work, to bring the per-run cost down.",
+  "cost": 0.026550200000000003,
+  "sec": 12.094,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.2559368,
+  "sec": 14.31,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect instead.",
+  "cost": 0.2559368,
+  "sec": 14.31,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render with changed dependencies. Also, in development, React runs setup and cleanup one extra time right after the component mounts.",
+  "cost": 0.2559368,
+  "sec": 14.31,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Replace useEffect with useLayoutEffect.",
+  "cost": 0.2559368,
+  "sec": 14.31,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.2090682,
+  "sec": 10.003,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect.",
+  "cost": 0.2090682,
+  "sec": 10.003,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render with changed dependencies. In development, React also runs setup+cleanup one extra time right after the component mounts.",
+  "cost": 0.2090682,
+  "sec": 10.003,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "useLayoutEffect",
+  "cost": 0.2090682,
+  "sec": 10.003,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.732391,
+  "sec": 17.203,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.732391,
+  "sec": 17.203,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.732391,
+  "sec": 17.203,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started trade wars with Canada and Mexico and continued one with China. The page also mentions a trade war with the EU later on, but it doesn't say whether that one was started or continued.",
+  "cost": 0.732391,
+  "sec": 17.203,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.794319,
+  "sec": 23.07,
+  "turns": 10,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 5
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.794319,
+  "sec": 23.07,
+  "turns": 10,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 5
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.794319,
+  "sec": 23.07,
+  "turns": 10,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 5
+  }
+ },
+ {
+  "arm": "browser",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started trade wars with Canada and Mexico and continued one with China. The page also mentions a trade war with the EU in the same section.",
+  "cost": 0.794319,
+  "sec": 23.07,
+  "turns": 10,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 5
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.0692519,
+  "sec": 23.236,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. Parentheses are optional except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.0692519,
+  "sec": 23.236,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using code that works on any Python version, because these APIs were added in security patch releases in versions before 3.12. Setting it to 0 disables the limit entirely.",
+  "cost": 0.0692519,
+  "sec": 23.236,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.0692519,
+  "sec": 23.236,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.07176769999999999,
+  "sec": 28.653,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. The parentheses are optional except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.07176769999999999,
+  "sec": 28.653,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using version-agnostic code, because these APIs were added in security patch releases in versions before 3.12.",
+  "cost": 0.07176769999999999,
+  "sec": 28.653,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.07176769999999999,
+  "sec": 28.653,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0314464,
+  "sec": 4.035,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0314464,
+  "sec": 4.035,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0314464,
+  "sec": 4.035,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0314464,
+  "sec": 4.035,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.008945600000000001,
+  "sec": 3.718,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.008945600000000001,
+  "sec": 3.718,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.008945600000000001,
+  "sec": 3.718,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.008945600000000001,
+  "sec": 3.718,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.0266155,
+  "sec": 15.057,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.0266155,
+  "sec": 15.057,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.0266155,
+  "sec": 15.057,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.0266155,
+  "sec": 15.057,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.0265981,
+  "sec": 14.49,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.0265981,
+  "sec": 14.49,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.0265981,
+  "sec": 14.49,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.0265981,
+  "sec": 14.49,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.037390400000000004,
+  "sec": 20.728,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.037390400000000004,
+  "sec": 20.728,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How conflicts are handled when a file is edited offline on a laptop and also changed on another computer",
+  "cost": 0.037390400000000004,
+  "sec": 20.728,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.037390400000000004,
+  "sec": 20.728,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.0495041,
+  "sec": 30.573,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.0495041,
+  "sec": 30.573,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How file conflicts are handled when the same image is edited offline on a laptop and also on a desktop, then the laptop is reconnected",
+  "cost": 0.0495041,
+  "sec": 30.573,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.0495041,
+  "sec": 30.573,
+  "turns": 4,
+  "tools": {
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0206193,
+  "sec": 8.204,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0206193,
+  "sec": 8.204,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0206193,
+  "sec": 8.204,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0206193,
+  "sec": 8.204,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0225637,
+  "sec": 11.111,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0225637,
+  "sec": 11.111,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0225637,
+  "sec": 11.111,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0225637,
+  "sec": 11.111,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "1",
+  "q": "top",
+  "correct": false,
+  "grounded": true,
+  "answer": "NOT FOUND",
+  "cost": 0.018363300000000003,
+  "sec": 8.38,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "1",
+  "q": "mid",
+  "correct": false,
+  "grounded": true,
+  "answer": "NOT FOUND",
+  "cost": 0.018363300000000003,
+  "sec": 8.38,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "1",
+  "q": "end",
+  "correct": false,
+  "grounded": true,
+  "answer": "NOT FOUND",
+  "cost": 0.018363300000000003,
+  "sec": 8.38,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "1",
+  "q": "whole",
+  "correct": false,
+  "grounded": true,
+  "answer": "NOT FOUND",
+  "cost": 0.018363300000000003,
+  "sec": 8.38,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "2",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0106418,
+  "sec": 8.511,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "2",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0106418,
+  "sec": 8.511,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "2",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0106418,
+  "sec": 8.511,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "js_render",
+  "rep": "2",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0106418,
+  "sec": 8.511,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "1",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0281852,
+  "sec": 7.186,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "1",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0281852,
+  "sec": 7.186,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "1",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0281852,
+  "sec": 7.186,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "1",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.0281852,
+  "sec": 7.186,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "2",
+  "q": "top",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.022251600000000003,
+  "sec": 7.95,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "2",
+  "q": "mid",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.022251600000000003,
+  "sec": 7.95,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "2",
+  "q": "end",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.022251600000000003,
+  "sec": 7.95,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "medium",
+  "rep": "2",
+  "q": "whole",
+  "correct": false,
+  "grounded": false,
+  "answer": "NOT FOUND",
+  "cost": 0.022251600000000003,
+  "sec": 7.95,
+  "turns": 3,
+  "tools": {
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.022141300000000003,
+  "sec": 11.99,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.022141300000000003,
+  "sec": 11.99,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.022141300000000003,
+  "sec": 11.99,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the reasoning-heavy layers and a small model for predictable work, to cut the cost of each run",
+  "cost": 0.022141300000000003,
+  "sec": 11.99,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.0156001,
+  "sec": 14.205,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds per LSP call",
+  "cost": 0.0156001,
+  "sec": 14.205,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.0156001,
+  "sec": 14.205,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for cognitive layers and a small model for the deterministic work, to bring the per-run cost down",
+  "cost": 0.0156001,
+  "sec": 14.205,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.0256083,
+  "sec": 8.654,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect instead.",
+  "cost": 0.0256083,
+  "sec": 8.654,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render where the dependencies have changed.",
+  "cost": 0.0256083,
+  "sec": 8.654,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Replace useEffect with useLayoutEffect.",
+  "cost": 0.0256083,
+  "sec": 8.654,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "undefined",
+  "cost": 0.0263612,
+  "sec": 8.953,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect instead.",
+  "cost": 0.0263612,
+  "sec": 8.953,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render where the dependencies changed. In development, React also runs setup and cleanup one extra time right after the component mounts.",
+  "cost": 0.0263612,
+  "sec": 8.953,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "useLayoutEffect",
+  "cost": 0.0263612,
+  "sec": 8.953,
+  "turns": 2,
+  "tools": {
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.075929,
+  "sec": 15.401,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.075929,
+  "sec": 15.401,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.075929,
+  "sec": 15.401,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Started a trade war with Canada and Mexico; continued a trade war with China",
+  "cost": 0.075929,
+  "sec": 15.401,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.0783834,
+  "sec": 23.532,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.0783834,
+  "sec": 23.532,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.0783834,
+  "sec": 23.532,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "builtin",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started a trade war with Canada and Mexico and continued one with China. The page also mentions a trade war with the EU, which is not a country.",
+  "cost": 0.0783834,
+  "sec": 23.532,
+  "turns": 5,
+  "tools": {
+   "WebFetch": 4
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.1328758,
+  "sec": 16.343,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. The parentheses are optional except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.1328758,
+  "sec": 16.343,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using code that works on any Python version, because these APIs were added in security patch releases in versions before 3.12. Setting it to 0 disables the limit entirely.",
+  "cost": 0.1328758,
+  "sec": 16.343,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.1328758,
+  "sec": 16.343,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.06213720000000001,
+  "sec": 13.503,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. Parentheses are optional except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.06213720000000001,
+  "sec": 13.503,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set one from its main entry point using code that works on any Python version, because these APIs were added in security patch releases in versions before 3.12.",
+  "cost": 0.06213720000000001,
+  "sec": 13.503,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.06213720000000001,
+  "sec": 13.503,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.2829399,
+  "sec": 28.673,
+  "turns": 8,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "ff:evaluate_script": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5 (40,898 reviews)",
+  "cost": 0.2829399,
+  "sec": 28.673,
+  "turns": 8,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "ff:evaluate_script": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.2829399,
+  "sec": 28.673,
+  "turns": 8,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "ff:evaluate_script": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "German, English, French, Japanese, Spanish. The page's AI-generated FAQ gives a different count, saying Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French and German.",
+  "cost": 0.2829399,
+  "sec": 28.673,
+  "turns": 8,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1,
+   "ff:evaluate_script": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.15979739999999998,
+  "sec": 13.314,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5",
+  "cost": 0.15979739999999998,
+  "sec": 13.314,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.15979739999999998,
+  "sec": 13.314,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "The product details list German, English, French, Japanese and Spanish. The page's AI-generated FAQ disagrees: it says Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French and German.",
+  "cost": 0.15979739999999998,
+  "sec": 13.314,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.2516922,
+  "sec": 23.397,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "As a platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.2516922,
+  "sec": 23.397,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.2516922,
+  "sec": 23.397,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "5",
+  "cost": 0.2516922,
+  "sec": 23.397,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.0576792,
+  "sec": 14.628,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.0576792,
+  "sec": 14.628,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.0576792,
+  "sec": 14.628,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.0576792,
+  "sec": 14.628,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.18643959999999998,
+  "sec": 14.084,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.18643959999999998,
+  "sec": 14.084,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How sync conflicts are handled, e.g. when the same image is edited offline on a laptop and also on a desktop, and the laptop is then reconnected.",
+  "cost": 0.18643959999999998,
+  "sec": 14.084,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.18643959999999998,
+  "sec": 14.084,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.11692899999999999,
+  "sec": 12.577,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.11692899999999999,
+  "sec": 12.577,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How file conflicts are handled when the same file (an image) is changed on an offline laptop and on the desktop, then the laptop is plugged back in",
+  "cost": 0.11692899999999999,
+  "sec": 12.577,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.11692899999999999,
+  "sec": 12.577,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.12673840000000003,
+  "sec": 24.948,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.12673840000000003,
+  "sec": 24.948,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.12673840000000003,
+  "sec": 24.948,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "100",
+  "cost": 0.12673840000000003,
+  "sec": 24.948,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.055479600000000004,
+  "sec": 23.903,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.055479600000000004,
+  "sec": 23.903,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.055479600000000004,
+  "sec": 23.903,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "100",
+  "cost": 0.055479600000000004,
+  "sec": 23.903,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.11365940000000001,
+  "sec": 12.461,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.11365940000000001,
+  "sec": 12.461,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.11365940000000001,
+  "sec": 12.461,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.11365940000000001,
+  "sec": 12.461,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.049651400000000005,
+  "sec": 13.02,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.049651400000000005,
+  "sec": 13.02,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.049651400000000005,
+  "sec": 13.02,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "js_render",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.049651400000000005,
+  "sec": 13.02,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in your machine learning toolbox: one more classifier with pros and cons that works in some places and can sometimes win Kaggle competitions",
+  "cost": 0.138054,
+  "sec": 12.284,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.138054,
+  "sec": 12.284,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.138054,
+  "sec": 12.284,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.138054,
+  "sec": 12.284,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in your machine learning toolbox: something with pros and cons that works here or there and can sometimes win Kaggle competitions",
+  "cost": 0.0790422,
+  "sec": 11.813,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.0790422,
+  "sec": 11.813,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.0790422,
+  "sec": 11.813,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "medium",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "8",
+  "cost": 0.0790422,
+  "sec": 11.813,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.1380392,
+  "sec": 15.16,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.1380392,
+  "sec": 15.16,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.1380392,
+  "sec": 15.16,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the cognitive layers and a small model for the deterministic work, to lower the per-run cost.",
+  "cost": 0.1380392,
+  "sec": 15.16,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.07290340000000001,
+  "sec": 13.529,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.07290340000000001,
+  "sec": 13.529,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.07290340000000001,
+  "sec": 13.529,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the cognitive layers and a small model to drive the deterministic work, to lower the cost of each run.",
+  "cost": 0.07290340000000001,
+  "sec": 13.529,
+  "turns": 4,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "undefined",
+  "cost": 0.256885,
+  "sec": 19.536,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect",
+  "cost": 0.256885,
+  "sec": 19.536,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render with changed dependencies. In development, React also runs setup+cleanup one extra time right after the component mounts.",
+  "cost": 0.256885,
+  "sec": 19.536,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "useLayoutEffect",
+  "cost": 0.256885,
+  "sec": 19.536,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.1916108,
+  "sec": 14.073,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect.",
+  "cost": 0.1916108,
+  "sec": 14.073,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render with changed dependencies. In development, React also runs setup+cleanup one extra time right after the component mounts.",
+  "cost": 0.1916108,
+  "sec": 14.073,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Replace useEffect with useLayoutEffect.",
+  "cost": 0.1916108,
+  "sec": 14.073,
+  "turns": 6,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.1699244,
+  "sec": 15.818,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.1699244,
+  "sec": 15.818,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.1699244,
+  "sec": 15.818,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started trade wars with Canada and Mexico and continued one with China. A later passage in the same section also mentions the administration's trade war with the EU.",
+  "cost": 0.1699244,
+  "sec": 15.818,
+  "turns": 5,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.6827676,
+  "sec": 19.345,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.6827676,
+  "sec": 19.345,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.6827676,
+  "sec": 19.345,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "learn",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started trade wars with Canada and Mexico and continued one with China. Later in the same section the page also mentions the administration's \"trade war with the EU\".",
+  "cost": 0.6827676,
+  "sec": 19.345,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "Read": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.142143565,
+  "sec": 48.557,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 5
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses. Parentheses are optional except for the empty tuple or when they are needed to avoid syntactic ambiguity.",
+  "cost": 0.142143565,
+  "sec": 48.557,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 5
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The default should be reasonable for most applications. If an application needs a different limit, it should set it from its main entry point using code that works on any Python version, because these APIs were added in security patch releases in versions before 3.12.",
+  "cost": 0.142143565,
+  "sec": 48.557,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 5
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "47",
+  "cost": 0.142143565,
+  "sec": 48.557,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 5
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Numerics, sequences, mappings, classes, instances and exceptions.",
+  "cost": 0.19080013499999998,
+  "sec": 77.988,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 2,
+   "Agent": 1,
+   "WebFetch": 6,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "The comma makes a tuple, not the parentheses.",
+  "cost": 0.19080013499999998,
+  "sec": 77.988,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 2,
+   "Agent": 1,
+   "WebFetch": 6,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "The section says the default should be reasonable for most applications. If an application needs a different limit, it should set one from its main entry point using code that works across Python versions. Setting it to 0 disables the limit entirely.",
+  "cost": 0.19080013499999998,
+  "sec": 77.988,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 2,
+   "Agent": 1,
+   "WebFetch": 6,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "docs_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "47",
+  "cost": 0.19080013499999998,
+  "sec": 77.988,
+  "turns": 7,
+  "tools": {
+   "ToolSearch": 1,
+   "ff:new_page": 2,
+   "Agent": 1,
+   "WebFetch": 6,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.310248655,
+  "sec": 34.136,
+  "turns": 10,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "ff:evaluate_script": 1,
+   "exa": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5 (from 40,898 reviews)",
+  "cost": 0.310248655,
+  "sec": 34.136,
+  "turns": 10,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "ff:evaluate_script": 1,
+   "exa": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.310248655,
+  "sec": 34.136,
+  "turns": 10,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "ff:evaluate_script": 1,
+   "exa": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "The product details list German, English, French, Japanese and Spanish. The page's AI-generated FAQ disagrees: it says Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French and German.",
+  "cost": 0.310248655,
+  "sec": 34.136,
+  "turns": 10,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 2,
+   "ff:evaluate_script": 1,
+   "exa": 2,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Salesforce",
+  "cost": 0.1584124,
+  "sec": 19.714,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": false,
+  "answer": "4.5 out of 5 (40,898 reviews)",
+  "cost": 0.1584124,
+  "sec": 19.714,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "$12.50 per active user, per month (billed annually)",
+  "cost": 0.1584124,
+  "sec": 19.714,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "g2_reviews",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "German, English, French, Japanese, Spanish (the product details section). The page contradicts itself: its AI-generated FAQ says Slack supports 10 languages, including Chinese (Simplified), Chinese (Traditional), English, French and German.",
+  "cost": 0.1584124,
+  "sec": 19.714,
+  "turns": 4,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "Read": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.11322218,
+  "sec": 38.823,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring, and analyzing structured and unstructured machine-generated big data in real time",
+  "cost": 0.11322218,
+  "sec": 38.823,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.11322218,
+  "sec": 38.823,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "5",
+  "cost": 0.11322218,
+  "sec": 38.823,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 3
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Node.js",
+  "cost": 0.048531485,
+  "sec": 33.197,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "A platform for searching, monitoring and analyzing structured and unstructured machine-generated big data in real time (listed under Big Data)",
+  "cost": 0.048531485,
+  "sec": 33.197,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Track Awesome List",
+  "cost": 0.048531485,
+  "sec": 33.197,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "gh_readme",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "5",
+  "cost": 0.048531485,
+  "sec": 33.197,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.10366141,
+  "sec": 18.459,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.10366141,
+  "sec": 18.459,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "palish asks how conflicts are handled, for example when the same image is changed on an offline laptop and on the desktop and the laptop is then reconnected.",
+  "cost": 0.10366141,
+  "sec": 18.459,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.10366141,
+  "sec": 18.459,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "curlftpfs",
+  "cost": 0.035859535,
+  "sec": 19.882,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "5:30am",
+  "cost": 0.035859535,
+  "sec": 19.882,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "How Dropbox handles sync conflicts, such as when the same image is edited on an offline laptop and on a desktop before the laptop reconnects.",
+  "cost": 0.035859535,
+  "sec": 19.882,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "hn_thread",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.035859535,
+  "sec": 19.882,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.13928067500000002,
+  "sec": 32.834,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.13928067500000002,
+  "sec": 32.834,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.13928067500000002,
+  "sec": 32.834,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": false,
+  "answer": "100",
+  "cost": 0.13928067500000002,
+  "sec": 32.834,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.09835079999999999,
+  "sec": 34.488,
+  "turns": 7,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "“Love does not begin and end the way we seem to think it does. Love is a battle, love is a war; love is a growing up.”",
+  "cost": 0.09835079999999999,
+  "sec": 34.488,
+  "turns": 7,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“... a mind needs books as a sword needs a whetstone, if it is to keep its edge.” by George R.R. Martin",
+  "cost": 0.09835079999999999,
+  "sec": 34.488,
+  "turns": 7,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "inf_scroll",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "100",
+  "cost": 0.09835079999999999,
+  "sec": 34.488,
+  "turns": 7,
+  "tools": {
+   "Agent": 1,
+   "exa": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:evaluate_script": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.1266638,
+  "sec": 15.375,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.1266638,
+  "sec": 15.375,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.1266638,
+  "sec": 15.375,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.1266638,
+  "sec": 15.375,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Albert Einstein",
+  "cost": 0.04248300000000001,
+  "sec": 12.247,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Marilyn Monroe",
+  "cost": 0.04248300000000001,
+  "sec": 12.247,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "“A day without sunshine is like, you know, night.” by Steve Martin",
+  "cost": 0.04248300000000001,
+  "sec": 12.247,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "js_render",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "10",
+  "cost": 0.04248300000000001,
+  "sec": 12.247,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in your machine learning toolbox: they have pros and cons, work here or there, and can sometimes win Kaggle competitions",
+  "cost": 0.17008233,
+  "sec": 21.074,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.17008233,
+  "sec": 21.074,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.17008233,
+  "sec": 21.074,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.17008233,
+  "sec": 21.074,
+  "turns": 5,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1,
+   "ToolSearch": 1,
+   "ff:new_page": 1,
+   "ff:get_page_text": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "As just another tool in your machine learning toolbox",
+  "cost": 0.0763968,
+  "sec": 11.265,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Up to 70% faster",
+  "cost": 0.0763968,
+  "sec": 11.265,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Any domain where repeated evaluation is possible and cheap, and where the algorithm itself is difficult to design explicitly",
+  "cost": 0.0763968,
+  "sec": 11.265,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "medium",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "8",
+  "cost": 0.0763968,
+  "sec": 11.265,
+  "turns": 3,
+  "tools": {
+   "Agent": 1,
+   "exa": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.09752213000000001,
+  "sec": 13.244,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds",
+  "cost": 0.09752213000000001,
+  "sec": 13.244,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.09752213000000001,
+  "sec": 13.244,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for cognitive layers and a small model for the deterministic work, to bring the per-run cost down.",
+  "cost": 0.09752213000000001,
+  "sec": 13.244,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "Spring 2",
+  "cost": 0.034867835,
+  "sec": 14.567,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "50 to 100 milliseconds per call",
+  "cost": 0.034867835,
+  "sec": 14.567,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Around $100 to $125",
+  "cost": 0.034867835,
+  "sec": 14.567,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "sahaj_blog",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Pin models per task: use the strongest model only for the cognitive layers and a small model for the deterministic work, to bring the per-run cost down.",
+  "cost": 0.034867835,
+  "sec": 14.567,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 1
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.10644574,
+  "sec": 26.042,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect instead.",
+  "cost": 0.10644574,
+  "sec": 26.042,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "Before every re-render where the dependencies have changed.",
+  "cost": 0.10644574,
+  "sec": 26.042,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Replace useEffect with useLayoutEffect.",
+  "cost": 0.10644574,
+  "sec": 26.042,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "useEffect returns undefined.",
+  "cost": 0.041439870000000004,
+  "sec": 25.315,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "Create the object inside the Effect instead.",
+  "cost": 0.041439870000000004,
+  "sec": 25.315,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "It also runs before every re-render where the dependencies have changed.",
+  "cost": 0.041439870000000004,
+  "sec": 25.315,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "spa_docs",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Replace it with useLayoutEffect.",
+  "cost": 0.041439870000000004,
+  "sec": 25.315,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 2
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.25182209000000005,
+  "sec": 78.631,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 9
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.25182209000000005,
+  "sec": 78.631,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 9
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.25182209000000005,
+  "sec": 78.631,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 9
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "1",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "He started a trade war with Canada and Mexico and continued one with China. A separate sentence about NATO also mentions a trade war with the EU.",
+  "cost": 0.25182209000000005,
+  "sec": 78.631,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 9
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "top",
+  "correct": true,
+  "grounded": true,
+  "answer": "575",
+  "cost": 0.1970974,
+  "sec": 61.053,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 11
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "mid",
+  "correct": true,
+  "grounded": true,
+  "answer": "August 9, 1974",
+  "cost": 0.1970974,
+  "sec": 61.053,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 11
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "end",
+  "correct": true,
+  "grounded": true,
+  "answer": "April 2026",
+  "cost": 0.1970974,
+  "sec": 61.053,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 11
+  }
+ },
+ {
+  "arm": "webfetch",
+  "page": "wiki_long",
+  "rep": "2",
+  "q": "whole",
+  "correct": true,
+  "grounded": true,
+  "answer": "Started a trade war with Canada and Mexico; continued a trade war with China",
+  "cost": 0.1970974,
+  "sec": 61.053,
+  "turns": 2,
+  "tools": {
+   "Agent": 1,
+   "WebFetch": 11
+  }
+ }
+]

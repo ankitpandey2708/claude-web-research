@@ -14,7 +14,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRIPT = "web_read_guard.py"
-PRE_MATCHER = "WebFetch|WebSearch|mcp__firefox-devtools__get_page_text|mcp__keenable__fetch_page_content"
+PRE_MATCHER = "|".join([
+    "WebFetch", "WebSearch", "mcp__firefox-devtools__get_page_text", "mcp__keenable__fetch_page_content",
+    "mcp__firefox-devtools__navigate_page", "mcp__firefox-devtools__new_page",
+    "mcp__chrome-devtools__navigate_page", "mcp__chrome-devtools__new_page"])
 POST_MATCHER = "|".join([
     "mcp__firefox-devtools__navigate_page", "mcp__firefox-devtools__new_page",
     "mcp__firefox-devtools__get_page_text", "mcp__firefox-devtools__evaluate_script",
@@ -51,7 +54,8 @@ def build(py, target):
     hooks = {
         "SessionStart": [{"hooks": [h()]}],
         "Stop": [{"hooks": [h()]}],
-        "PreToolUse": [{"matcher": PRE_MATCHER, "hooks": [h()]}, {"matcher": "Agent|Task", "hooks": [h()]}],
+        "PreToolUse": [{"matcher": PRE_MATCHER, "hooks": [h()]}, {"matcher": "Agent|Task", "hooks": [h()]}] +
+                      [{"matcher": sh, "hooks": [h(**{"if": exa[sh]})]} for sh in shells],
         "PostToolUse": post,
         "PostToolUseFailure": json.loads(json.dumps(post)),
     }

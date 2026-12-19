@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 
 results/run.log
+
+# hook state if the script is run from this folder
+claude-code-hooks/state/
+claude-code-hooks/sites.json

@@ -1,15 +1,40 @@
-# Claude Code hooks: Keenable search, full-page reads
+# Claude Code hooks: better search, and pages WebFetch can't read
 
 - Search: Keenable. `WebSearch` blocked unless Keenable fails.
-- Read: browser → Exa → Keenable → `WebFetch`; each step allowed only after the previous one tried the URL.
-  Browser = Firefox if connected, else Chrome, else skipped.
+- Read, two orders (setting `WEB_READ_FIRST`):
+  - `browser` (default): browser → Exa → Keenable → `WebFetch`. Claude reads the page itself.
+  - `webfetch`: `WebFetch` first; if it fails (403, empty, content missing) or long passages are needed
+    verbatim, browser → Exa → Keenable. Sites where `WebFetch` failed are remembered (30 days) and read with the
+    tool that worked there.
+  - Browser = Firefox if connected, else Chrome, else skipped.
 - End check: 2+ searches → read one different page per search (max 3), or sent back once.
 
-No API keys required. Tested: Windows 11, Claude Code 2.1.353, Python 3.14, Firefox 162, chrome-devtools-mcp 1.17.0.
+No API keys required. No site list is built in. Tested: Windows 11, Claude Code 2.1.353, Python 3.14, Firefox 162,
+chrome-devtools-mcp 1.17.0.
 
 ## Evidence
 
-Reading ([benchmark](../README.md), 10 pages, 53 phrases, one run):
+Answers ([benchmark](../benchmarks/pages/README.md#answers-does-claude-answer-correctly-about-a-page), 10 pages × 4 questions, 2 runs):
+
+| setup | ordinary pages | blocked / JavaScript / infinite scroll | $ / run | s / run |
+|---|---|---|---|---|
+| built-in `WebFetch` | 48/48 | **0/32** | 0.03 | 14 |
+| hooks, `browser` (default) | 48/48 | 32/32 | 0.21 | 16 |
+| hooks, `webfetch` | 48/48 | 32/32 | 0.12 | 32 |
+
+## Which order
+
+| | `browser` (default) | `webfetch` |
+|---|---|---|
+| cost | higher: whole pages go into Claude's context (Wikipedia $0.76 per run) | about half ($0.22) |
+| context | big pages fill it, so long sessions compact sooner | pages stay out; Claude gets answers |
+| speed | faster | slower on long pages (the `web-fetch` subagent reads them in small parts) |
+| exact text | always available | one wasted `WebFetch` call first, and the site is then learned wrongly |
+| moving parts | fixed order | learned sites (`sites.json`), which can be wrong |
+
+Switch: `WEB_READ_FIRST=webfetch` in `~/.claude/hooks/.env` (or the environment). New sessions pick it up.
+
+Reading ([benchmark](../benchmarks/pages/README.md#reading-does-the-tool-return-the-pages-own-text), 10 pages, 53 phrases from the returned text, one run):
 
 | tool | score | s/page | missed |
 |---|---|---|---|
@@ -17,11 +42,11 @@ Reading ([benchmark](../README.md), 10 pages, 53 phrases, one run):
 | Exa | 48 | 0.7 (no key 1.8) | infinite scroll |
 | Keenable | 47 | 2.0 (no key 2.9) | infinite scroll, 1 phrase |
 | Chrome | 44 | 4.3* | G2, Medium (Cloudflare) |
-| `WebFetch` | 0 | 14.2 | all (returns a summary) |
+| `WebFetch` | 0 | 14.2 | returns a model's answer, not the page |
 
 \* full load + scroll loop. In use: ~1 s/page, plus ~4 s browser start on the first read.
 
-Search ([benchmark](../search/README.md), 21 queries, one run):
+Search ([benchmark](../benchmarks/search/README.md), 21 queries, one run):
 
 | tool | right page found | at #1 | median s |
 |---|---|---|---|
@@ -32,7 +57,7 @@ Search ([benchmark](../search/README.md), 21 queries, one run):
 ## Install
 
 Needs Python 3 + `requests`. Browser and Node.js optional; without a browser, infinite-scroll pages come back
-incomplete (Exa/Keenable 1/5, browsers 5/5).
+incomplete (Exa/Keenable 1/5 phrases, browsers 5/5).
 
 1. ```
    claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp
@@ -63,16 +88,20 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 
 ## Hooks
 
-| event | rule |
-|---|---|
-| SessionStart | inject the policy |
-| `WebSearch` | blocked unless a Keenable search failed in the last 10 min or Keenable isn't connected |
-| Firefox `get_page_text` | `maxLength` 20,000 → 5,000,000 |
-| Keenable `fetch_page_content` | blocked until browser (if connected) and Exa tried the URL; then cap and `prompt` removed |
-| `WebFetch`, web-fetch agent | blocked until browser (if connected), Exa and Keenable tried the URL |
-| Stop | 2+ searches, fewer than min(searches, 3) different pages read → sent back once |
+| event | `browser` order (default) | `webfetch` order |
+|---|---|---|
+| SessionStart | inject the policy | same, its own policy text |
+| `WebSearch` | blocked unless a Keenable search failed in the last 10 min or Keenable isn't connected | same |
+| `WebFetch`, web-fetch agent | blocked until browser (if connected), Exa and Keenable tried the URL | allowed, except on a learned site: there blocked until the learned tool and the steps after it tried the URL |
+| Firefox/Chrome `new_page`, `navigate_page`; Exa command | allowed | blocked until `WebFetch` tried the URL, unless the site is learned; local and private addresses never blocked |
+| Firefox `get_page_text` | `maxLength` 20,000 → 5,000,000 | same |
+| Keenable `fetch_page_content` | blocked until browser (if connected) and Exa tried the URL; then cap and `prompt` removed | same |
+| after a read | – | `WebFetch` tried the URL, then Claude used another tool on it → site learned with that tool |
+| Stop | 2+ searches, fewer than min(searches, 3) different pages read → sent back once | same |
 
-- Browser tried = `new_page`/`navigate_page` on the URL, either browser, success or failure.
+- Learned sites (`webfetch` order): `~/.claude/hooks/sites.json`, by host (`www.` dropped). A later step on the same
+  URL replaces the entry; entries expire after `SITE_DAYS`. Delete the file to forget them all.
+- Tried = the tool was called on the URL, success or failure. Browser tried = `new_page`/`navigate_page`.
 - Chrome reads via `evaluate_script` returning `document.body.innerText` (185k-char page returned whole).
 - Exa: `python web_read_guard.py exa <url>` via Bash; pages over 20,000 chars saved to a temp file.
 - Not counted as pages: failed reads, reads under `MIN_PAGE_CHARS` (blank, blocked, login wall, script returning a value).
@@ -84,14 +113,24 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 
 | name | default | meaning |
 |---|---|---|
+| `WEB_READ_FIRST` | `browser` | read order, `browser` or `webfetch`; set in `~/.claude/hooks/.env` or the environment, not in the script |
 | `MIN_SEARCHES` | 2 | searches before the end check applies |
 | `MAX_PAGES` | 3 | cap on pages required |
 | `MIN_PAGE_CHARS` | 500 | shorter reads don't count |
 | `SEARCH_FALLBACK_SECS` | 600 | WebSearch window after a Keenable failure |
 | `FULL` | 5,000,000 | char limit for Firefox and Keenable reads |
+| `SITE_DAYS` | 30 | days a learned site skips `WebFetch` (`webfetch` order) |
 
 ## Limits
 
+`webfetch` order:
+
+- A site is learned from what Claude did, not from whether `WebFetch` really failed: moving on to the browser
+  after a good `WebFetch` answer (e.g. to count something) teaches a wrong lesson. In the benchmark, 1 of 4 learned
+  sites was wrong (`docs.python.org`). Remove it from `sites.json`, or wait for it to expire.
+- Using the browser on a public site for something other than reading (a form, a login) costs one `WebFetch`
+  call first, and the site is then learned as a browser site.
+- The first visit to a failing site pays for one wasted `WebFetch` call.
 - Counts pages, not coverage. One-search answers aren't checked.
 - Blank/blocked browser pages aren't blocked; Claude must move to Exa. They don't count.
 - A real page under 500 chars doesn't count (one unneeded send-back).

@@ -1,0 +1,425 @@
+{
+ "wiki_long": [
+  {
+   "id": "top",
+   "q": "According to the page's opening, how many federally recognized tribes are there?",
+   "expect": [
+    [
+     "575"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "On what date did Nixon resign, according to the page?",
+   "expect": [
+    [
+     "august 9, 1974",
+     "august 9 1974",
+     "9 august 1974"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "In what month and year did the Artemis II lunar flyby mission launch, according to the page?",
+   "expect": [
+    [
+     "april"
+    ],
+    [
+     "2026"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "Which countries does the page say Trump started or continued a trade war with in his second administration?",
+   "expect": [
+    [
+     "canada"
+    ],
+    [
+     "mexico"
+    ],
+    [
+     "china"
+    ]
+   ]
+  }
+ ],
+ "docs_long": [
+  {
+   "id": "top",
+   "q": "What does the page list as the principal built-in types?",
+   "expect": [
+    [
+     "numerics"
+    ],
+    [
+     "sequences"
+    ],
+    [
+     "mappings"
+    ],
+    [
+     "classes"
+    ],
+    [
+     "instances"
+    ],
+    [
+     "exceptions"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "According to the page, what actually makes a tuple?",
+   "expect": [
+    [
+     "comma"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What does the 'Recommended configuration' section say about sys.int_info.default_max_str_digits?",
+   "expect": [
+    [
+     "reasonable for most applications"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many distinct str methods (entries like str.isalnum()) does the page document? Give one number.",
+   "count": 47,
+   "tolerance": 2
+  }
+ ],
+ "gh_readme": [
+  {
+   "id": "top",
+   "q": "What is the first entry under the Platforms section?",
+   "expect": [
+    [
+     "node.js",
+     "nodejs"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "How does the page describe Splunk?",
+   "expect": [
+    [
+     "machine-generated",
+     "machine generated"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What is the last entry in the Related section at the end of the list?",
+   "expect": [
+    [
+     "track awesome list"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many entries are listed under the Related section at the end of the list? Give one number.",
+   "count": 5,
+   "tolerance": 0
+  }
+ ],
+ "spa_docs": [
+  {
+   "id": "top",
+   "q": "What does useEffect return, according to the page?",
+   "expect": [
+    [
+     "undefined"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "Instead of using an object created during rendering as a dependency, what does the page say to do?",
+   "expect": [
+    [
+     "inside the effect",
+     "inside the effect"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "According to the Troubleshooting section, when does the cleanup function run besides unmount?",
+   "expect": [
+    [
+     "re-render",
+     "rerender"
+    ],
+    [
+     "dependencies"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "If an Effect does something visual and the delay is noticeable, what does the page say to replace useEffect with?",
+   "expect": [
+    [
+     "uselayouteffect"
+    ]
+   ]
+  }
+ ],
+ "hn_thread": [
+  {
+   "id": "top",
+   "q": "In the first comment, which tool does the commenter suggest for mounting an FTP account locally?",
+   "expect": [
+    [
+     "curlftpfs"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "At what time of day does dhouston say he was pacing his living room, excited about an idea?",
+   "expect": [
+    [
+     "5:30"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What does the commenter palish ask about?",
+   "expect": [
+    [
+     "conflict"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many comments on the page were posted by the user jganetsk? Give one number.",
+   "count": 8,
+   "tolerance": 0
+  }
+ ],
+ "inf_scroll": [
+  {
+   "id": "top",
+   "q": "Who is the author of the first quote on the page?",
+   "expect": [
+    [
+     "einstein"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "What is the quote by James Baldwin on the page?",
+   "expect": [
+    [
+     "love does not begin and end"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What is the last quote on the page, and who is it by?",
+   "expect": [
+    [
+     "whetstone"
+    ],
+    [
+     "martin"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many quotes in total are on the page once it has fully loaded (it loads more as you scroll)? Give one number.",
+   "count": 100,
+   "tolerance": 0
+  }
+ ],
+ "g2_reviews": [
+  {
+   "id": "top",
+   "q": "Who is listed as the seller of the product?",
+   "expect": [
+    [
+     "salesforce"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "What is the product's overall star rating on the page (out of 5)?",
+   "expect": [
+    [
+     "4.5"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What is the price of the Plus plan, according to the pricing options on the page?",
+   "expect": [
+    [
+     "12.50",
+     "12.5"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "Which languages does the page say are supported?",
+   "expect": [
+    [
+     "german"
+    ],
+    [
+     "english"
+    ],
+    [
+     "french"
+    ],
+    [
+     "japanese"
+    ],
+    [
+     "spanish"
+    ]
+   ]
+  }
+ ],
+ "medium": [
+  {
+   "id": "top",
+   "q": "According to the opening, how do people often see neural networks (the view the author disagrees with)?",
+   "expect": [
+    [
+     "toolbox"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "By up to how much faster than cache-optimized B-Trees did learned index structures perform, according to the page?",
+   "expect": [
+    [
+     "70"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "In what kind of domain does the author say Software 2.0 will become increasingly prevalent?",
+   "expect": [
+    [
+     "repeated evaluation"
+    ],
+    [
+     "cheap"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many benefits does the page list under why we should prefer to port complex programs into Software 2.0? Give one number.",
+   "count": 8,
+   "tolerance": 0
+  }
+ ],
+ "js_render": [
+  {
+   "id": "top",
+   "q": "Who is the author of the first quote on the page?",
+   "expect": [
+    [
+     "einstein"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "Who is the author of the quote beginning 'Imperfection is beauty'?",
+   "expect": [
+    [
+     "monroe"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What is the last quote on the page, and who is it by?",
+   "expect": [
+    [
+     "sunshine"
+    ],
+    [
+     "martin"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "How many quotes are on this page? Give one number.",
+   "count": 10,
+   "tolerance": 0
+  }
+ ],
+ "sahaj_blog": [
+  {
+   "id": "top",
+   "q": "The monolith was written on which framework version, before Spring Boot existed?",
+   "expect": [
+    [
+     "spring 2"
+    ]
+   ]
+  },
+  {
+   "id": "mid",
+   "q": "How long did each LSP call take, according to the page?",
+   "expect": [
+    [
+     "50"
+    ],
+    [
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "q": "What does the page say a full run cost?",
+   "expect": [
+    [
+     "100"
+    ],
+    [
+     "125"
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "q": "What is the first item in the list of what they would do next?",
+   "expect": [
+    [
+     "pin models"
+    ]
+   ]
+  }
+ ]
+}
