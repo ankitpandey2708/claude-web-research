@@ -8,7 +8,7 @@ Benchmarks of web search and page-reading tools, and Claude Code hooks that appl
 
 # Page-reading benchmark: does the tool return the whole page?
 
-One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 10 tool configurations.
+One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 12 tool configurations.
 
 ## Results
 
@@ -18,10 +18,12 @@ Score = canary phrases found in the output (see Method).
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | exa | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 0.7 |
 | exa_live | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 1.5 |
+| exa_nokey | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 48/53 | 1.8 |
 | firefox_headless | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 4/4 | 8/8 | 48/53 | 4.0 |
 | chrome | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 5/5 | 4/4 | 0/5 (empty) | 0/4 (Cloudflare block) | 8/8 | 44/53 | 4.3 |
 | firecrawl | 7/7 | 6/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 5/5 | 4/4 | 8/8 | 48/53 | 4.0 |
 | keenable_full | 6/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 47/53 | 2.0 |
+| keenable_nokey | 6/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 4/5 | 4/4 | 8/8 | 47/53 | 2.9 |
 | crawl4ai | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 3/5 | 4/4 | error (DataDome) | 4/4 | 8/8 | 46/53 | 7.7 |
 | jina | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 0/5 (captcha) | 0/4 (403) | 8/8 | 40/53 | 3.4 |
 | keenable | 2/7 | 1/7 | 1/5 | 3/3 | 2/5 | 1/5 | 2/4 | 4/5 | 4/4 | 8/8 | 28/53 | 2.4 |
@@ -38,6 +40,8 @@ Score = canary phrases found in the output (see Method).
 | firecrawl | Firecrawl `scrape`, `formats: ["markdown"]`, other options default |
 | keenable | Keenable MCP `fetch_page_content`, default options (20,000-char cap) |
 | keenable_full | same, `max_chars: 2000000` |
+| keenable_nokey | same as keenable_full, with no API key |
+| exa_nokey | no API key: Exa's hosted MCP server (`mcp.exa.ai`), `web_fetch_exa` called with `offset` until the page ends (about 40,000 chars per call), using `exa_mcp_page` from `claude-code-hooks/web_read_guard.py` |
 | crawl4ai | Crawl4AI 0.9.6, installed Google Chrome, headless, `scan_full_page=True` |
 | jina | `GET https://r.jina.ai/<url>`, no API key |
 | claude_webfetch | `claude -p` (Claude Code 2.1.353), WebFetch as the only tool, prompted to return the page verbatim |
@@ -74,6 +78,8 @@ Python packages are pinned in `requirements.txt`; the two MCP servers are pinned
 
 ## Observations
 
+- Without an API key, Exa (via its hosted MCP server) and Keenable scored the same as with one on every page;
+  they were slower (exa_nokey 1.8 s vs 0.7 s, because long pages take several calls; keenable_nokey 2.9 s vs 2.0 s).
 - keenable at default settings cuts output at 20,000 characters, so the middle and end of long pages are missing.
 - Infinite-scroll page (100 quotes): firefox_headless and chrome 100, crawl4ai 50, claude_webfetch 0, all others 10.
 - Medium: chrome got Cloudflare's "Sorry, you have been blocked" page; firefox_headless got the article.

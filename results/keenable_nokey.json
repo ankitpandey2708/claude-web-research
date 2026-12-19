@@ -1,0 +1,62 @@
+[
+  {
+    "page": "wiki_long",
+    "seconds": 4.75,
+    "chars": 117039,
+    "error": null
+  },
+  {
+    "page": "docs_long",
+    "seconds": 1.95,
+    "chars": 227404,
+    "error": null
+  },
+  {
+    "page": "gh_readme",
+    "seconds": 3.23,
+    "chars": 78792,
+    "error": null
+  },
+  {
+    "page": "js_render",
+    "seconds": 4.33,
+    "chars": 1249,
+    "error": null
+  },
+  {
+    "page": "spa_docs",
+    "seconds": 1.76,
+    "chars": 65650,
+    "error": null
+  },
+  {
+    "page": "inf_scroll",
+    "seconds": 4.78,
+    "chars": 1259,
+    "error": null
+  },
+  {
+    "page": "hn_thread",
+    "seconds": 1.76,
+    "chars": 29829,
+    "error": null
+  },
+  {
+    "page": "g2_reviews",
+    "seconds": 3.42,
+    "chars": 9078,
+    "error": null
+  },
+  {
+    "page": "medium",
+    "seconds": 1.68,
+    "chars": 14561,
+    "error": null
+  },
+  {
+    "page": "sahaj_blog",
+    "seconds": 1.69,
+    "chars": 11391,
+    "error": null
+  }
+]

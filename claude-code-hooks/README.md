@@ -24,6 +24,8 @@ Each choice comes from a benchmark in this repo. Nothing here needs you to chang
 | Keenable (full) | 47 | an infinite-scroll page, one Wikipedia phrase |
 | Claude Code `WebFetch` | 0 | returns a summary, so none of the exact phrases came through |
 
+Without API keys, Exa and Keenable scored the same (48 and 47), only slower (1.8 s and 2.9 s per page).
+
 Firefox and Exa fail on different pages, so Firefox first and Exa second covers both. Exa is also the fastest
 (0.7 s per page against Firefox's 4.0 s), but Firefox is the one that handles scrolling pages.
 
@@ -52,6 +54,9 @@ Each hook call takes about 150 ms on Windows 11, most of it Python startup.
 ## Install
 
 You need Python 3 with `requests`, Node.js and Firefox. No API keys are required: Exa and Keenable keys are optional.
+Without Firefox, its reads fail and Claude moves on to Exa, so the setup still works; it loses the infinite-scroll
+pages that only a browser reads in full. Headless Chrome scored 44/53 against Firefox's 48 (Cloudflare blocked it on
+Medium), and the hooks are written for Firefox's tools only.
 
 1. Add the two MCP servers:
    ```

@@ -1,7 +1,7 @@
 """Crawl benchmark harness.
 
 Usage:  python run.py [--tools a,b] [--pages x,y]
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, claude_webfetch, chrome
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox_headless, exa, exa_live, exa_nokey, keenable_nokey, claude_webfetch, chrome
 Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
@@ -80,6 +80,18 @@ def exa(url):      return _exa(url, False)
 def exa_live(url): return _exa(url, True)
 
 
+def exa_nokey(url):
+    """No key: Exa's hosted MCP server, every chunk, via the hook script's own code."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wrg", ROOT / "claude-code-hooks" / "web_read_guard.py")
+    wrg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wrg)
+    page, err = wrg.exa_mcp_page(url)
+    if err:
+        raise RuntimeError(err[:500])
+    return page[1]
+
+
 CLAUDE_PROMPT = (
     "Call WebFetch exactly once on {url} with this prompt: "
     "'Return the complete text content of this page verbatim, from the first line to the last. "
@@ -109,14 +121,14 @@ def _keenable_key():
     return os.environ["KEENABLE_API_KEY"]
 
 
-async def _keenable(url, full):
+async def _keenable(url, full, key=True):
     from mcp import ClientSession
     from mcp.client.streamable_http import streamable_http_client, create_mcp_http_client
     import httpx2
     args = {"urls": [url]}
     if full:
         args["max_chars"] = 2_000_000
-    http = create_mcp_http_client(headers={"X-API-Key": _keenable_key()},
+    http = create_mcp_http_client(headers={"X-API-Key": _keenable_key()} if key else {},
                                   timeout=httpx2.Timeout(TIMEOUT))
     async with http, streamable_http_client("https://api.keenable.ai/mcp", http_client=http,
                                             max_sse_event_size=64 * 1024 * 1024) as (r, w):
@@ -131,6 +143,7 @@ async def _keenable(url, full):
 
 async def keenable(url):      return await _keenable(url, False)
 async def keenable_full(url): return await _keenable(url, True)
+async def keenable_nokey(url): return await _keenable(url, True, key=False)
 
 
 class Firefox:
@@ -216,9 +229,9 @@ def _unwrap_eval(out):
 
 
 # ---------------------------------------------------------------- runner
-SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "claude_webfetch": claude_webfetch}
-ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "claude_webfetch", "chrome"]
+SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "exa_nokey": exa_nokey, "claude_webfetch": claude_webfetch}
+ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full, "keenable_nokey": keenable_nokey}
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox_headless", "exa", "exa_live", "exa_nokey", "keenable_nokey", "claude_webfetch", "chrome"]
 
 
 async def run_tool(tool, pages):
