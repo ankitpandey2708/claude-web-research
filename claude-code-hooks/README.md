@@ -105,4 +105,3 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 |---|---|
 | `web_read_guard.py` | all hooks (no args); Exa reader (`exa <url>...`) |
 | `settings.snippet.json` | hooks + permissions for `~/.claude/settings.json` |
-| `mcp.snippet.json` | Firefox server for `~/.claude.json` (alternative to `claude mcp add`) |
