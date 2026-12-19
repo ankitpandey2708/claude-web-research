@@ -19,13 +19,12 @@ One script for every event (configured in ~/.claude/settings.json):
                                                or Keenable is not connected in this session (fail open)
 State: ~/.claude/hooks/state/<session_id>.json
 """
-import json, re, sys, time
-from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+import json, os, re, sys, time
 
-HOOKS = Path(__file__).resolve().parent
-STATE = HOOKS / "state"
-EXA = 'python "%s" exa' % Path(__file__).resolve().as_posix()
+SELF = os.path.abspath(__file__).replace("\\", "/")
+HOOKS = os.path.dirname(SELF)
+STATE = os.path.join(HOOKS, "state")
+EXA = 'python "%s" exa' % SELF
 INLINE_MAX = 20000
 FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")
@@ -58,6 +57,7 @@ HOW = {
 
 
 def norm(u):
+    from urllib.parse import urlsplit, urlunsplit
     u = u.strip().rstrip(".,;:")
     try:
         p = urlsplit(u)
@@ -67,30 +67,45 @@ def norm(u):
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), path, p.query, ""))
 
 
+def spath(sid):
+    return os.path.join(STATE, sid + ".json")
+
+
 def load(sid):
     try:
-        return json.loads((STATE / f"{sid}.json").read_text(encoding="utf-8"))
+        with open(spath(sid), encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
         return {}
 
 
+def save(sid, s):
+    os.makedirs(STATE, exist_ok=True)
+    with open(spath(sid), "w", encoding="utf-8") as f:
+        json.dump(s, f)
+
+
 def record(sid, kind, urls):
-    STATE.mkdir(exist_ok=True)
     s = load(sid)
     lst = s.setdefault(kind, [])
     for u in urls:
         n = norm(u)
         if n not in lst:
             lst.append(n)
-    (STATE / f"{sid}.json").write_text(json.dumps(s), encoding="utf-8")
+    save(sid, s)
 
 
 def cleanup():
     cutoff = time.time() - 7 * 86400
-    for f in STATE.glob("*.json"):
+    try:
+        names = os.listdir(STATE)
+    except OSError:
+        return
+    for n in names:
+        p = os.path.join(STATE, n)
         try:
-            if f.stat().st_mtime < cutoff:
-                f.unlink()
+            if n.endswith(".json") and os.path.getmtime(p) < cutoff:
+                os.remove(p)
         except OSError:
             pass
 
@@ -116,31 +131,42 @@ def missing_steps(sid, urls, needed):
             "and WebFetch only after all three failed.\n" + "\n".join(lines))
 
 
-def keenable_connected(transcript_path):
+def keenable_connected(transcript_path, s):
     """True/False from the session transcript's deferred_tools_delta entries (tool names added/removed,
-    failed MCP servers); None if it can't tell."""
-    status = None
+    failed MCP servers); None if it can't tell. Scans only what was appended since the last call
+    (offset and result cached in the session state `s`)."""
+    if not transcript_path:
+        return None
+    cache = s.get("kconn") or {}
+    status, offset = cache.get("status"), cache.get("offset", 0)
     try:
-        with open(transcript_path, encoding="utf-8") as f:
-            for line in f:
-                if KSEARCH not in line and "failedMcpServers" not in line:
-                    continue
-                try:
-                    a = json.loads(line).get("attachment") or {}
-                except ValueError:
-                    continue
-                if a.get("type") != "deferred_tools_delta":
-                    if KSEARCH in line:
-                        status = True  # e.g. an actual call to the tool
-                    continue
-                if KSEARCH in (a.get("addedNames") or []) + (a.get("readdedNames") or []):
-                    status = True
-                if KSEARCH in (a.get("removedNames") or []):
-                    status = False
-                if any("keenable" in json.dumps(x).lower() for x in a.get("failedMcpServers") or []):
-                    status = False
+        if os.path.getsize(transcript_path) < offset:
+            status, offset = None, 0  # transcript was rewritten
+        with open(transcript_path, "rb") as f:
+            f.seek(offset)
+            data = f.read()
+        end = data.rfind(b"\n") + 1  # only complete lines
+        s["kconn"] = {"offset": offset + end}
+        for line in data[:end].decode("utf-8", "replace").splitlines():
+            if KSEARCH not in line and "failedMcpServers" not in line:
+                continue
+            try:
+                a = json.loads(line).get("attachment") or {}
+            except ValueError:
+                continue
+            if a.get("type") != "deferred_tools_delta":
+                if KSEARCH in line:
+                    status = True  # e.g. an actual call to the tool
+                continue
+            if KSEARCH in (a.get("addedNames") or []) + (a.get("readdedNames") or []):
+                status = True
+            if KSEARCH in (a.get("removedNames") or []):
+                status = False
+            if any("keenable" in json.dumps(x).lower() for x in a.get("failedMcpServers") or []):
+                status = False
     except (OSError, TypeError):
         return None
+    s["kconn"]["status"] = status
     return status
 
 
@@ -156,7 +182,7 @@ def main():
     ti = d.get("tool_input") or {}
 
     if ev == "SessionStart":
-        STATE.mkdir(exist_ok=True)
+        os.makedirs(STATE, exist_ok=True)
         cleanup()
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": POLICY}}))
 
@@ -174,13 +200,15 @@ def main():
             if failed:
                 s = load(sid)
                 s["ksearch_failed_at"] = time.time()
-                STATE.mkdir(exist_ok=True)
-                (STATE / f"{sid}.json").write_text(json.dumps(s), encoding="utf-8")
+                save(sid, s)
 
     elif ev == "PreToolUse":
         if tool == "WebSearch":
-            failed_at = load(sid).get("ksearch_failed_at", 0)
-            if keenable_connected(d.get("transcript_path")) is not True:
+            s = load(sid)
+            failed_at = s.get("ksearch_failed_at", 0)
+            connected = keenable_connected(d.get("transcript_path"), s)
+            save(sid, s)
+            if connected is not True:
                 return  # Keenable not connected (or can't tell): fail open, allow WebSearch
             if time.time() - failed_at > SEARCH_FALLBACK_SECS:
                 out("deny", "Blocked by the user's web-search hook: search with Keenable first "
@@ -213,17 +241,19 @@ def main():
 
 
 def exa_key():
-    import os
     if os.environ.get("EXA_API_KEY"):
         return os.environ["EXA_API_KEY"]
-    for line in (HOOKS / ".env").read_text(encoding="utf-8").splitlines():
-        if line.startswith("EXA_API_KEY="):
-            return line.split("=", 1)[1].strip().strip('"')
-    sys.exit("EXA_API_KEY not found in environment or %s" % (HOOKS / ".env"))
+    env = os.path.join(HOOKS, ".env")
+    with open(env, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("EXA_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"')
+    sys.exit("EXA_API_KEY not found in environment or %s" % env)
 
 
 def exa(urls):
     import hashlib, tempfile
+    from pathlib import Path
     import requests
     r = requests.post("https://api.exa.ai/contents", timeout=90,
                       headers={"x-api-key": exa_key(), "Content-Type": "application/json"},

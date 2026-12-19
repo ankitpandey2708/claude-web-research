@@ -20,6 +20,14 @@ removed, failed MCP servers). If the transcript can't be read, WebSearch is allo
 
 State (which tool tried which URL) is kept per session in `~/.claude/hooks/state/`, deleted after 7 days.
 
+## Speed
+
+- Hooks run `python` directly (`args` exec form), not through a shell; on Windows that skips Git Bash startup.
+- Bash/PowerShell commands fire the hook only when they are the Exa command (`if` filter), so ordinary shell
+  commands pay nothing.
+- The transcript check for WebSearch caches its result and offset, and reads only what was appended since.
+- Measured on Windows 11: Python startup is about 120 ms of each hook call; the script adds about 25 ms.
+
 ## Not enforced
 
 - Claude can still answer from search snippets without reading any page. A clear prompt fixes this in practice,

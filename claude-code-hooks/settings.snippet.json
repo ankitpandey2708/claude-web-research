@@ -5,7 +5,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
             "timeout": 10
           }
         ]
@@ -13,38 +16,116 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "WebFetch|WebSearch|mcp__firefox-devtools__get_page_text|mcp__keenable__fetch_page_content",
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
             "timeout": 10
           }
-        ],
-        "matcher": "WebFetch|WebSearch|Agent|Task|mcp__firefox-devtools__get_page_text|mcp__keenable__fetch_page_content"
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages",
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
             "timeout": 10
           }
-        ],
-        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|Bash|PowerShell|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages"
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10,
+            "if": "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10,
+            "if": "PowerShell(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [
       {
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages",
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
             "timeout": 10
           }
-        ],
-        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|Bash|PowerShell|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages"
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10,
+            "if": "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10,
+            "if": "PowerShell(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)"
+          }
+        ]
       }
     ]
   },
