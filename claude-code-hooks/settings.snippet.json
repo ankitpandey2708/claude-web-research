@@ -14,6 +14,20 @@
         ]
       }
     ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "C:/Users/<you>/.claude/hooks/web_read_guard.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "WebFetch|WebSearch|mcp__firefox-devtools__get_page_text|mcp__keenable__fetch_page_content",

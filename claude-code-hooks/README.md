@@ -12,6 +12,7 @@ falling back to Exa, then Keenable, then WebFetch. The order comes from the two 
 | Firefox `get_page_text` | its 20,000-char default cap is raised to 5,000,000 (Claude Code saves results over 25k tokens to a file by itself) |
 | Keenable `fetch_page_content` | blocked until Firefox and Exa tried every URL; then the 20,000-char cap is lifted and `prompt` (extract-only) is removed |
 | `WebFetch`, `web-fetch` agent | blocked until Firefox, Exa and Keenable tried every URL |
+| end of Claude's reply (Stop) | if the turn made 2+ searches but read no page, Claude is sent back once to read the sources (or say why snippets are enough) |
 
 Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via Bash) → Keenable → WebFetch.
 
@@ -30,8 +31,11 @@ State (which tool tried which URL) is kept per session in `~/.claude/hooks/state
 
 ## Not enforced
 
-- Claude can still answer from search snippets without reading any page. A clear prompt fixes this in practice,
-  e.g. "read each source page in full, don't answer from search snippets, cite the link for every number".
+- The end check forces at least one page read after 2+ searches, not enough reading: two pages for a big question
+  pass. One-search answers are not checked. A clear prompt still helps, e.g. "read each source page in full,
+  don't answer from search snippets, cite the link for every number".
+- Page reads counted by the end check: Firefox `get_page_text`/`evaluate_script`, the Exa command, Keenable fetch,
+  WebFetch, the web-fetch agent, and Bash/PowerShell commands that run curl/wget/Invoke-WebRequest.
 - A blank or blocked page in Firefox is not detected; Claude has to notice it and move to Exa.
 - A failed Keenable search is detected by an error result or "too many requests" / "rate limit" in the text.
 
