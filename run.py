@@ -144,7 +144,7 @@ class Firefox:
         from mcp.client.stdio import stdio_client
         self.stack = AsyncExitStack()
         p = StdioServerParameters(command="npx.cmd", cwd=str(ROOT),
-                                  args=["@mozilla/firefox-devtools-mcp-moz"] + (["--headless"] if self.headless else []))
+                                  args=["@mozilla/firefox-devtools-mcp-moz@0.10.7"] + (["--headless"] if self.headless else []))
         r, w = await self.stack.enter_async_context(stdio_client(p))
         self.s = await self.stack.enter_async_context(ClientSession(r, w))
         await self.s.initialize()

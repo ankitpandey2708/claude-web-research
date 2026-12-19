@@ -1,0 +1,5 @@
+crawl4ai==0.9.6
+firecrawl-py==4.63.0
+mcp==2.4.0
+python-dotenv==1.2.4
+requests==2.34.2

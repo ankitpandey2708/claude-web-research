@@ -34,6 +34,28 @@ Score = canary phrases found in the output (see Method).
 | jina | `GET https://r.jina.ai/<url>`, no API key |
 | claude_webfetch | `claude -p` (Claude Code 2.1.353), WebFetch as the only tool, prompted to return the page verbatim |
 
+## Versions
+
+All were the latest release on 2026-12-19. Exa, Jina, Keenable and Firecrawl's backend are hosted APIs
+with no client-side version; their results reflect the service as of that date.
+
+| component | version |
+|---|---|
+| crawl4ai | 0.9.6 |
+| firecrawl-py | 4.63.0 |
+| mcp (Python SDK) | 2.4.0 |
+| python-dotenv | 1.2.4 |
+| requests | 2.34.2 |
+| @mozilla/firefox-devtools-mcp-moz | 0.10.7 |
+| chrome-devtools-mcp | 1.17.0 |
+| Claude Code | 2.1.353 |
+| Python | 3.14.0 |
+| Node.js / npm | 26.13.0 / 12.2.2 |
+| Google Chrome | 159.0.8154.108 |
+| Firefox | 162.0.1 |
+
+Python packages are pinned in `requirements.txt`; the two MCP servers are pinned in `run.py`.
+
 ## Method
 
 - For each page, 3–8 phrases from the top, middle and end of the content (plus the reference list on two pages).
@@ -65,7 +87,7 @@ Score = canary phrases found in the output (see Method).
 ## Run
 
 ```
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pip install crawl4ai firecrawl-py python-dotenv requests mcp
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 pip install -r requirements.txt
 ```
 
 `.env`:
