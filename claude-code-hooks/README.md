@@ -31,6 +31,7 @@ Constants at the top of `web_read_guard.py`:
 |---|---|---|
 | `MIN_SEARCHES` | 2 | the end check applies to turns with at least this many searches |
 | `MAX_PAGES` | 3 | ...and requires one different page read per search, up to this many |
+| `MIN_PAGE_CHARS` | 500 | a read that returned less text than this (blank or blocked page) doesn't count; failed reads never count |
 | `SEARCH_FALLBACK_SECS` | 600 | WebSearch is allowed this long after a Keenable search fails |
 | `FULL` | 5,000,000 | character limit set on Firefox `get_page_text` and Keenable `fetch_page_content` |
 
@@ -50,7 +51,8 @@ Constants at the top of `web_read_guard.py`:
   don't answer from search snippets, cite the link for every number".
 - Page reads counted by the end check: Firefox `get_page_text`/`evaluate_script`, the Exa command, Keenable fetch,
   WebFetch, the web-fetch agent, and Bash/PowerShell commands that run curl/wget/Invoke-WebRequest.
-- A blank or blocked page in Firefox is not detected; Claude has to notice it and move to Exa.
+- A blank or blocked page in Firefox is not blocked: Claude has to notice it and move to Exa (it did, live, on G2).
+  It doesn't count as a page read for the end check (under `MIN_PAGE_CHARS`), so ignoring it doesn't help Claude pass.
 - A failed Keenable search is detected by an error result or "too many requests" / "rate limit" in the text.
 
 ## Files

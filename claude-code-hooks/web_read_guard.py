@@ -36,6 +36,7 @@ KSEARCH = "mcp__keenable__search_web_pages"
 SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable search fails
 MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
 MAX_PAGES = 3                # ...and requires one different page read per search, up to this many
+MIN_PAGE_CHARS = 500         # a read that returned less text than this (blank/blocked page) doesn't count
 ORDER = ["firefox", "exa", "keenable"]
 
 POLICY = f"""Web search and page reading policy (set by the user via hooks):
@@ -199,7 +200,7 @@ def turn_tool_uses(transcript_path):
             lines = f.read().decode("utf-8", "replace").splitlines()
         if start:
             lines = lines[1:]  # first line may be cut
-        uses, found = [], False
+        uses, found, results = [], False, {}
         for line in reversed(lines):
             if '"tool_use"' not in line and '"user"' not in line:
                 continue
@@ -209,6 +210,10 @@ def turn_tool_uses(transcript_path):
                 continue
             m = d.get("message") or {}
             c = m.get("content")
+            if d.get("type") == "user" and isinstance(c, list):
+                for b in c:
+                    if isinstance(b, dict) and b.get("type") == "tool_result":
+                        results[b.get("tool_use_id")] = result_chars(b.get("content"))
             if d.get("type") == "user" and not d.get("isMeta") and not d.get("isCompactSummary"):
                 if isinstance(c, str) or any(isinstance(b, dict) and b.get("type") == "text" for b in c or []):
                     found = True
@@ -216,6 +221,9 @@ def turn_tool_uses(transcript_path):
             elif d.get("type") == "assistant" and isinstance(c, list):
                 uses += [b for b in reversed(c) if isinstance(b, dict) and b.get("type") == "tool_use"]
         if found or not start:
+            for u in uses:
+                if u.get("id") in results:
+                    u["_chars"] = results[u["id"]]
             return uses[::-1]  # oldest first
         chunk *= 4
 
@@ -224,14 +232,40 @@ def is_search(u):
     return u.get("name") in (KSEARCH, "WebSearch")
 
 
+def result_chars(res):
+    """Size of the page text a read returned. Uses the tools' own counts where they print one: Firefox
+    "[full content, N chars]", the Exa command's "chars: N" (also when it saved the page to a file)."""
+    if isinstance(res, dict):
+        res = res.get("content", res.get("result", res.get("stdout", json.dumps(res))))
+    if isinstance(res, list):
+        res = "\n".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in res)
+    res = res if isinstance(res, str) else str(res or "")
+    counts = [int(x.replace(",", "")) for x in re.findall(r"\[full content, ([\d,]+) chars\]|^chars: (\d+)\s*$", res, re.M)
+              for x in x if x]
+    return max(counts) if counts else len(res)
+
+
+def too_short(u):
+    """A page read whose result is known and is smaller than MIN_PAGE_CHARS (curl/wget downloads go to a file,
+    so their output size says nothing and they are never too short)."""
+    if "_chars" not in u:
+        return False
+    if u.get("name") in ("Bash", "PowerShell") and "exa" not in (u.get("input") or {}).get("command", ""):
+        return False
+    return u["_chars"] < MIN_PAGE_CHARS
+
+
 def pages_read(uses):
     """Distinct pages read in these tool calls (oldest first). Firefox: the page open when get_page_text or
-    evaluate_script ran. Exa/curl/wget: each URL in the command (a command with none counts as one page)."""
+    evaluate_script ran. Exa/curl/wget: each URL in the command (a command with none counts as one page).
+    Reads that returned less than MIN_PAGE_CHARS of text are skipped."""
     pages, ff_page = set(), None
     for k, u in enumerate(uses):
         n, i = u.get("name", ""), u.get("input") or {}
         if n in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and i.get("url"):
             ff_page = norm(i["url"])
+        elif too_short(u):
+            continue
         elif n in ("mcp__firefox-devtools__get_page_text", "mcp__firefox-devtools__evaluate_script"):
             pages.add(ff_page or "firefox-page")
         elif n == KEENABLE:
@@ -260,6 +294,10 @@ def turn_state(s, pid):
     return t
 
 
+def ev_ok(d):
+    return d.get("hook_event_name") == "PostToolUse"  # a failed read (PostToolUseFailure) never counts
+
+
 def note_turn(sid, d, tool, ti):
     """PostToolUse/Failure: count searches and pages read this turn (works even if the transcript lags)."""
     pid = d.get("prompt_id")
@@ -271,8 +309,8 @@ def note_turn(sid, d, tool, ti):
         t["searches"] += 1
     elif tool in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and ti.get("url"):
         s["ff_page"] = norm(ti["url"])
-    else:
-        new = pages_read([{"name": tool, "input": ti}])
+    elif ev_ok(d):
+        new = pages_read([{"name": tool, "input": ti, "_chars": result_chars(d.get("tool_response"))}])
         new = {s.get("ff_page") or "firefox-page" if p == "firefox-page" else p for p in new}
         new = {f"{p}@{d.get('tool_use_id')}" if p.startswith(("cmd-", "agent-")) else p for p in new}
         t["pages"] = sorted(set(t["pages"]) | new)
