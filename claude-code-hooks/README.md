@@ -12,7 +12,7 @@ falling back to Exa, then Keenable, then WebFetch. The order comes from the two 
 | Firefox `get_page_text` | its 20,000-char default cap is raised to 5,000,000 (Claude Code saves results over 25k tokens to a file by itself) |
 | Keenable `fetch_page_content` | blocked until Firefox and Exa tried every URL; then the 20,000-char cap is lifted and `prompt` (extract-only) is removed |
 | `WebFetch`, `web-fetch` agent | blocked until Firefox, Exa and Keenable tried every URL |
-| end of Claude's reply (Stop) | if the turn made 2+ searches but read no page, Claude is sent back once to read the sources (or say why snippets are enough) |
+| end of Claude's reply (Stop) | if the turn made 2+ searches but read fewer than 2 different pages, Claude is sent back once to read more (or say why snippets are enough) |
 
 Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via Bash) → Keenable → WebFetch.
 
@@ -20,6 +20,17 @@ Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via B
 removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed.
 
 State (which tool tried which URL) is kept per session in `~/.claude/hooks/state/`, deleted after 7 days.
+
+## Settings
+
+Constants at the top of `web_read_guard.py`:
+
+| name | default | meaning |
+|---|---|---|
+| `MIN_SEARCHES` | 2 | the end check applies to turns with at least this many searches |
+| `MIN_PAGES` | 2 | ...and requires at least this many different pages read |
+| `SEARCH_FALLBACK_SECS` | 600 | WebSearch is allowed this long after a Keenable search fails |
+| `FULL` | 5,000,000 | character limit set on Firefox `get_page_text` and Keenable `fetch_page_content` |
 
 ## Speed
 
@@ -31,8 +42,8 @@ State (which tool tried which URL) is kept per session in `~/.claude/hooks/state
 
 ## Not enforced
 
-- The end check forces at least one page read after 2+ searches, not enough reading: two pages for a big question
-  pass. One-search answers are not checked. A clear prompt still helps, e.g. "read each source page in full,
+- The end check forces at least 2 different pages after 2+ searches, not enough reading: two pages for a big
+  question pass. Reading the same page twice counts once. One-search answers are not checked. A clear prompt still helps, e.g. "read each source page in full,
   don't answer from search snippets, cite the link for every number".
 - Page reads counted by the end check: Firefox `get_page_text`/`evaluate_script`, the Exa command, Keenable fetch,
   WebFetch, the web-fetch agent, and Bash/PowerShell commands that run curl/wget/Invoke-WebRequest.

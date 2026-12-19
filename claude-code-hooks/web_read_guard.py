@@ -17,8 +17,8 @@ One script for every event (configured in ~/.claude/settings.json):
   PostToolUse/Failure keenable search       -> record a failed search (error / rate limit)
   PreToolUse WebSearch                      -> deny unless a Keenable search failed in the last 10 min,
                                                or Keenable is not connected in this session (fail open)
-  Stop                                      -> if this turn made 2+ searches but read no page, send Claude
-                                               back once to read the sources
+  Stop                                      -> if this turn made MIN_SEARCHES+ searches but read fewer than
+                                               MIN_PAGES different pages, send Claude back once to read more
 State: ~/.claude/hooks/state/<session_id>.json
 """
 import json, os, re, sys, time
@@ -32,7 +32,9 @@ FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")
 KEENABLE = "mcp__keenable__fetch_page_content"
 KSEARCH = "mcp__keenable__search_web_pages"
-SEARCH_FALLBACK_SECS = 600
+SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable search fails
+MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
+MIN_PAGES = 2                # ...and requires at least this many different pages read
 ORDER = ["firefox", "exa", "keenable"]
 
 POLICY = f"""Web search and page reading policy (set by the user via hooks):
@@ -50,8 +52,8 @@ A hook enforces this: Keenable page fetches are blocked until Firefox and Exa tr
 and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
 Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
 (every chunk, using offset/limit), do not grep or sample it.
-If you search 2 or more times in a turn, read at least one source page before answering: a hook sends you
-back once if you answer from search snippets alone."""
+If you search {MIN_SEARCHES} or more times in a turn, read at least {MIN_PAGES} different source pages before answering:
+a hook sends you back once if you answer from search snippets alone."""
 
 HOW = {
     "firefox": "Firefox first: mcp__firefox-devtools__navigate_page then get_page_text",
@@ -174,16 +176,15 @@ def keenable_connected(transcript_path, s):
     return status
 
 
-MIN_SEARCHES = 2
 # a command that actually runs the Exa fetch or a download: at the start of a line or after ; & | do then
 # (not the same words inside quoted text, e.g. a test script)
 _CMD_START = r"(?:^|[;&|]|\bdo\b|\bthen\b)\s*"
 READ_CMD_RE = re.compile(_CMD_START + r"(?:python\S*\s+\"?[^\"\n]*web_read_guard\.py\"?\s+exa\s"
                          r"|(?:curl|wget|Invoke-WebRequest|iwr)\s)", re.I | re.M)
-STOP_REASON = ("You searched the web {n} times this turn but did not read any page in full, so the answer rests "
-               "on search snippets. Before answering, read the main sources (Firefox first, per the reading "
-               "policy). If snippets really are enough for this question (e.g. a one-line fact), say so in your "
-               "answer and finish.")
+STOP_REASON = ("You searched the web {n} times this turn but read {r} page(s) in full; at least {m} different "
+               "pages are required, so the answer rests too much on search snippets. Before answering, read more "
+               "of the main sources (Firefox first, per the reading policy). If snippets really are enough for "
+               "this question (e.g. a one-line fact), say so in your answer and finish.")
 
 
 def turn_tool_uses(transcript_path):
@@ -212,9 +213,9 @@ def turn_tool_uses(transcript_path):
                     found = True
                     break
             elif d.get("type") == "assistant" and isinstance(c, list):
-                uses += [b for b in c if isinstance(b, dict) and b.get("type") == "tool_use"]
+                uses += [b for b in reversed(c) if isinstance(b, dict) and b.get("type") == "tool_use"]
         if found or not start:
-            return uses
+            return uses[::-1]  # oldest first
         chunk *= 4
 
 
@@ -222,13 +223,28 @@ def is_search(u):
     return u.get("name") in (KSEARCH, "WebSearch")
 
 
-def is_read(u):
-    n, i = u.get("name", ""), u.get("input") or {}
-    if n in ("mcp__firefox-devtools__get_page_text", "mcp__firefox-devtools__evaluate_script", KEENABLE, "WebFetch"):
-        return True
-    if n in ("Agent", "Task") and i.get("subagent_type") == "web-fetch":
-        return True
-    return n in ("Bash", "PowerShell") and bool(READ_CMD_RE.search(i.get("command") or ""))
+def pages_read(uses):
+    """Distinct pages read in these tool calls (oldest first). Firefox: the page open when get_page_text or
+    evaluate_script ran. Exa/curl/wget: each URL in the command (a command with none counts as one page)."""
+    pages, ff_page = set(), None
+    for k, u in enumerate(uses):
+        n, i = u.get("name", ""), u.get("input") or {}
+        if n in ("mcp__firefox-devtools__new_page", "mcp__firefox-devtools__navigate_page") and i.get("url"):
+            ff_page = norm(i["url"])
+        elif n in ("mcp__firefox-devtools__get_page_text", "mcp__firefox-devtools__evaluate_script"):
+            pages.add(ff_page or "firefox-page")
+        elif n == KEENABLE:
+            pages.update(norm(x) for x in keenable_urls(i))
+        elif n == "WebFetch" and i.get("url"):
+            pages.add(norm(i["url"]))
+        elif n in ("Agent", "Task") and i.get("subagent_type") == "web-fetch":
+            pages.update(norm(x) for x in URL_RE.findall(i.get("prompt") or "")) or pages.add(f"agent-{k}")
+        elif n in ("Bash", "PowerShell"):
+            cmd = i.get("command") or ""
+            if READ_CMD_RE.search(cmd):
+                urls = URL_RE.findall(cmd)
+                pages.update(norm(x) for x in urls) if urls else pages.add(f"cmd-{k}")
+    return pages
 
 
 def keenable_urls(ti):
@@ -247,8 +263,10 @@ def main():
             return  # already sent back once this turn
         uses = turn_tool_uses(d["transcript_path"])
         n = sum(1 for u in uses if is_search(u))
-        if n >= MIN_SEARCHES and not any(is_read(u) for u in uses):
-            print(json.dumps({"decision": "block", "reason": STOP_REASON.format(n=n)}))
+        if n >= MIN_SEARCHES:
+            r = len(pages_read(uses))
+            if r < MIN_PAGES:
+                print(json.dumps({"decision": "block", "reason": STOP_REASON.format(n=n, r=r, m=MIN_PAGES)}))
         return
 
     if ev == "SessionStart":
