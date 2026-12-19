@@ -3,7 +3,7 @@
 Usage:  python run.py [--tools a,b] [--queries x,y] [--workers N]
 Tools:  websearch (mode standard), websearch_extended, keenable
 Writes: outputs/<tool>/<query>.json (raw), results/<tool>.json, then prints the score table (score.py).
-Keys:   KEENABLE_API_KEY from ../crawl_benchmark/.env or ./.env
+Keys:   KEENABLE_API_KEY from ../.env (repo root) or ./.env
 """
 import argparse, asyncio, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
-load_dotenv(ROOT.parent / "crawl_benchmark" / ".env")
+load_dotenv(ROOT.parent / ".env")
 QUERIES = json.loads((ROOT / "queries.json").read_text(encoding="utf-8"))
 TIMEOUT = 180
 

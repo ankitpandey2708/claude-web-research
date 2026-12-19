@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "firefox-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@mozilla/firefox-devtools-mcp-moz@0.10.7",
+        "--headless"
+      ],
+      "env": {}
+    }
+  }
+}

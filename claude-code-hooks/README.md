@@ -1,0 +1,48 @@
+# Claude Code hooks: search with Keenable, read pages in full
+
+Hooks that make Claude Code search with Keenable and read web pages with headless Firefox first,
+falling back to Exa, then Keenable, then WebFetch. The order comes from the two benchmarks in this repo.
+
+## What it enforces
+
+| when | rule |
+|---|---|
+| session start | Claude is told the policy below |
+| `WebSearch` | blocked unless a Keenable search failed in the last 10 min, or Keenable is not connected in this session |
+| Firefox `get_page_text` | its 20,000-char default cap is raised to 5,000,000 (Claude Code saves results over 25k tokens to a file by itself) |
+| Keenable `fetch_page_content` | blocked until Firefox and Exa tried every URL; then the 20,000-char cap is lifted and `prompt` (extract-only) is removed |
+| `WebFetch`, `web-fetch` agent | blocked until Firefox, Exa and Keenable tried every URL |
+
+Page reading order: Firefox → Exa (`exa_fetch.py`, via Bash) → Keenable → WebFetch.
+
+"Keenable not connected" is read from the session transcript's `deferred_tools_delta` entries (tools added or
+removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed.
+
+State (which tool tried which URL) is kept per session in `~/.claude/hooks/state/`, deleted after 7 days.
+
+## Not enforced
+
+- Claude can still answer from search snippets without reading any page. A clear prompt fixes this in practice,
+  e.g. "read each source page in full, don't answer from search snippets, cite the link for every number".
+- A blank or blocked page in Firefox is not detected; Claude has to notice it and move to Exa.
+- A failed Keenable search is detected by an error result or "too many requests" / "rate limit" in the text.
+
+## Files
+
+| file | goes to |
+|---|---|
+| `web_read_guard.py` | `~/.claude/hooks/` (one script for every hook event) |
+| `exa_fetch.py` | `~/.claude/hooks/` (Exa `/contents`; pages over 20,000 chars are saved to a temp file) |
+| `settings.snippet.json` | merge `hooks` and `permissions.allow` into `~/.claude/settings.json` |
+| `mcp.snippet.json` | merge into `mcpServers` in `~/.claude.json` (headless Firefox, pinned 0.10.7) |
+
+## Install
+
+1. Copy the two `.py` files to `~/.claude/hooks/`.
+2. Create `~/.claude/hooks/.env` with `EXA_API_KEY=...`.
+3. Merge `settings.snippet.json` into `~/.claude/settings.json`; replace `C:/Users/<you>` with your home folder.
+4. Merge `mcp.snippet.json` into `~/.claude.json`.
+5. Requires Python with `requests`, Node.js (for npx), Firefox, and the Keenable MCP server.
+6. Start a new Claude Code session. `/hooks` shows or disables them.
+
+Tested on Windows 11 with Claude Code 2.1.353, Python 3.14, Firefox 162.

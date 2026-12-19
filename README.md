@@ -1,5 +1,10 @@
 # Crawl benchmark: does the tool return the whole page?
 
+This repo has three parts:
+- this page: which tool returns a web page's full content
+- [`search/`](search/README.md): Claude Code WebSearch vs Keenable search
+- [`claude-code-hooks/`](claude-code-hooks/README.md): hooks that make Claude Code use the winners (Keenable search; Firefox → Exa → Keenable → WebFetch for reading)
+
 One run, 2026-12-19, Windows 11, Python 3.14. 10 pages, 10 tool configurations.
 
 ## Results

@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "timeout": 10
+          }
+        ],
+        "matcher": "WebFetch|WebSearch|Agent|Task|mcp__firefox-devtools__get_page_text|mcp__keenable__fetch_page_content"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "timeout": 10
+          }
+        ],
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|Bash|PowerShell|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages"
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\"",
+            "timeout": 10
+          }
+        ],
+        "matcher": "mcp__firefox-devtools__navigate_page|mcp__firefox-devtools__new_page|Bash|PowerShell|mcp__keenable__fetch_page_content|mcp__keenable__search_web_pages"
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python \"C:/Users/<you>/.claude/hooks/exa_fetch.py\" *)",
+      "mcp__firefox-devtools__new_page",
+      "mcp__firefox-devtools__navigate_page",
+      "mcp__firefox-devtools__get_page_text",
+      "mcp__firefox-devtools__evaluate_script"
+    ]
+  }
+}

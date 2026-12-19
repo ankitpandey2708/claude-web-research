@@ -1,7 +1,7 @@
 # Search benchmark: Claude Code WebSearch vs Keenable search
 
 One run, 2026-12-19, Windows 11, Python 3.14. 22 queries, 3 tool configurations.
-Companion to [crawl_benchmark](https://github.com/ankitpandey2708/crawl_benchmark) (which reads pages; this one finds them).
+Part of [crawl_benchmark](../README.md): the page-reading benchmark is at the repo root; this one finds pages.
 
 ## Results
 
@@ -80,7 +80,7 @@ Per query (`#n` = rank of the first expected URL, `F` = fact found, `f-` = fact 
 pip install -r requirements.txt
 ```
 
-`.env` (here or in `../crawl_benchmark/`):
+`.env` (repo root or `search/`):
 ```
 KEENABLE_API_KEY=...
 ```
