@@ -50,7 +50,7 @@
   },
   "permissions": {
     "allow": [
-      "Bash(python \"C:/Users/<you>/.claude/hooks/exa_fetch.py\" *)",
+      "Bash(python \"C:/Users/<you>/.claude/hooks/web_read_guard.py\" exa *)",
       "mcp__firefox-devtools__new_page",
       "mcp__firefox-devtools__navigate_page",
       "mcp__firefox-devtools__get_page_text",

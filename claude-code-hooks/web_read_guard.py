@@ -1,9 +1,14 @@
 """Claude Code hook: read web pages in this order: Firefox -> Exa -> Keenable -> WebFetch.
 
+Two modes:
+  python web_read_guard.py              hook mode (JSON event on stdin, from ~/.claude/settings.json)
+  python web_read_guard.py exa <url>... fetch full page text via Exa /contents (EXA_API_KEY in ./.env);
+                                        pages over 20,000 chars are saved to a temp file whose path is printed
+
 One script for every event (configured in ~/.claude/settings.json):
   SessionStart                              -> tell Claude the policy
   PostToolUse/Failure firefox navigate/new  -> record "firefox tried <url>"
-  PostToolUse/Failure Bash exa_fetch.py     -> record "exa tried <url>"
+  PostToolUse/Failure Bash "... exa <url>" -> record "exa tried <url>"
   PostToolUse/Failure keenable fetch        -> record "keenable tried <url>"
   PreToolUse firefox get_page_text          -> lift the 20,000-char default cap
   PreToolUse keenable fetch_page_content    -> deny unless Firefox and Exa tried every URL;
@@ -20,7 +25,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 HOOKS = Path(__file__).resolve().parent
 STATE = HOOKS / "state"
-EXA = (HOOKS / "exa_fetch.py").as_posix()
+EXA = 'python "%s" exa' % Path(__file__).resolve().as_posix()
+INLINE_MAX = 20000
 FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")
 KEENABLE = "mcp__keenable__fetch_page_content"
@@ -36,7 +42,7 @@ To read a web page (e.g. URLs found with WebSearch or Keenable search during res
    mcp__firefox-devtools__get_page_text. For infinite-scroll / "load more" pages, scroll first with
    evaluate_script (window.scrollTo(0, document.body.scrollHeight) repeatedly until the height stops changing).
 2. Only if Firefox returned an error, an empty page, a block/captcha page or clearly incomplete text:
-   Exa via Bash: python "{EXA}" "<url>"
+   Exa via Bash: {EXA} "<url>"
 3. Only if Exa also failed: Keenable {KEENABLE}, one URL per call.
 4. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
 A hook enforces this: Keenable page fetches are blocked until Firefox and Exa tried the URL, and WebFetch
@@ -46,7 +52,7 @@ Read pages completely: if a tool result was saved to a file because it was large
 
 HOW = {
     "firefox": "Firefox first: mcp__firefox-devtools__navigate_page then get_page_text",
-    "exa": 'Exa next: python "%s" "{u}"' % EXA,
+    "exa": 'Exa next: %s "{u}"' % EXA,
     "keenable": f"Keenable next: {KEENABLE} with this URL",
 }
 
@@ -157,7 +163,7 @@ def main():
     elif ev in ("PostToolUse", "PostToolUseFailure"):
         if tool.startswith("mcp__firefox-devtools__") and ti.get("url"):
             record(sid, "firefox", [ti["url"]])
-        elif tool in ("Bash", "PowerShell") and "exa_fetch.py" in (ti.get("command") or ""):
+        elif tool in ("Bash", "PowerShell") and re.search(r"web_read_guard\.py\"?\s+exa\s", ti.get("command") or ""):
             record(sid, "exa", URL_RE.findall(ti["command"]))
         elif tool == KEENABLE:
             record(sid, "keenable", keenable_urls(ti))
@@ -206,7 +212,50 @@ def main():
                 out("deny", why)
 
 
+def exa_key():
+    import os
+    if os.environ.get("EXA_API_KEY"):
+        return os.environ["EXA_API_KEY"]
+    for line in (HOOKS / ".env").read_text(encoding="utf-8").splitlines():
+        if line.startswith("EXA_API_KEY="):
+            return line.split("=", 1)[1].strip().strip('"')
+    sys.exit("EXA_API_KEY not found in environment or %s" % (HOOKS / ".env"))
+
+
+def exa(urls):
+    import hashlib, tempfile
+    import requests
+    r = requests.post("https://api.exa.ai/contents", timeout=90,
+                      headers={"x-api-key": exa_key(), "Content-Type": "application/json"},
+                      json={"urls": urls, "text": True, "livecrawl": "preferred"})
+    if r.status_code != 200:
+        sys.exit(f"Exa HTTP {r.status_code}: {r.text[:500]}")
+    data = r.json()
+    for st in data.get("statuses", []):
+        if st.get("status") != "success":
+            print(f"## {st.get('id')}\nEXA FAILED: {json.dumps(st.get('error') or st)}\n")
+    out_dir = Path(tempfile.gettempdir()) / "exa_pages"
+    for x in data.get("results", []):
+        text = x.get("text") or ""
+        head = f"## {x.get('title') or ''}\nURL: {x.get('url')}\nchars: {len(text)}\n"
+        if len(text) <= INLINE_MAX:
+            print(head + "\n" + text + "\n")
+        else:
+            out_dir.mkdir(exist_ok=True)
+            f = out_dir / (hashlib.sha1((x.get("url") or "").encode()).hexdigest()[:12] + ".md")
+            f.write_text(f"# {x.get('title') or ''}\nURL: {x.get('url')}\n\n{text}", encoding="utf-8")
+            print(head + f"Saved full text to {f.as_posix()} - Read the whole file (all chunks), do not grep.\n")
+    if not data.get("results") and not data.get("statuses"):
+        print("EXA returned no results")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        if sys.argv[1] != "exa" or len(sys.argv) < 3:
+            sys.exit(__doc__)
+        sys.stdout.reconfigure(encoding="utf-8")
+        exa(sys.argv[2:])
+        sys.exit(0)
     try:
         main()
     except Exception as e:  # never break Claude Code because of this hook

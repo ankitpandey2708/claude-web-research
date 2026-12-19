@@ -13,7 +13,7 @@ falling back to Exa, then Keenable, then WebFetch. The order comes from the two 
 | Keenable `fetch_page_content` | blocked until Firefox and Exa tried every URL; then the 20,000-char cap is lifted and `prompt` (extract-only) is removed |
 | `WebFetch`, `web-fetch` agent | blocked until Firefox, Exa and Keenable tried every URL |
 
-Page reading order: Firefox → Exa (`exa_fetch.py`, via Bash) → Keenable → WebFetch.
+Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via Bash) → Keenable → WebFetch.
 
 "Keenable not connected" is read from the session transcript's `deferred_tools_delta` entries (tools added or
 removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed.
@@ -31,14 +31,13 @@ State (which tool tried which URL) is kept per session in `~/.claude/hooks/state
 
 | file | goes to |
 |---|---|
-| `web_read_guard.py` | `~/.claude/hooks/` (one script for every hook event) |
-| `exa_fetch.py` | `~/.claude/hooks/` (Exa `/contents`; pages over 20,000 chars are saved to a temp file) |
+| `web_read_guard.py` | `~/.claude/hooks/`. With no arguments it is the hook (every event). `exa <url>...` fetches pages via Exa `/contents`; pages over 20,000 chars are saved to a temp file |
 | `settings.snippet.json` | merge `hooks` and `permissions.allow` into `~/.claude/settings.json` |
 | `mcp.snippet.json` | merge into `mcpServers` in `~/.claude.json` (headless Firefox, pinned 0.10.7) |
 
 ## Install
 
-1. Copy the two `.py` files to `~/.claude/hooks/`.
+1. Copy `web_read_guard.py` to `~/.claude/hooks/`.
 2. Create `~/.claude/hooks/.env` with `EXA_API_KEY=...`.
 3. Merge `settings.snippet.json` into `~/.claude/settings.json`; replace `C:/Users/<you>` with your home folder.
 4. Merge `mcp.snippet.json` into `~/.claude.json`.
