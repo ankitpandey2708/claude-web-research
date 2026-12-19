@@ -40,11 +40,10 @@ incomplete (Exa/Keenable 1/5, browsers 5/5).
    claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@1.17.0 --headless --isolated
    ```
    Lines 2–3 optional (Firefox preferred). Keep the server names: the hooks match on them.
-2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
-3. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, replacing
-   `<python>` with `python` (Windows) or `python3` (macOS/Linux; untested) and `<home>` with your home folder
-   (`C:/Users/you`, `/Users/you`, `/home/you`). The script tells Claude to run Exa with the same name.
-4. New session. `/hooks` lists them.
+2. `python install.py` (macOS/Linux: `python3`). Copies `web_read_guard.py` to `~/.claude/hooks/` and merges hooks
+   and permissions into `~/.claude/settings.json` (backup first; other settings kept; re-run updates in place).
+   `--dry-run` shows the result, `--uninstall` removes it. Honours `CLAUDE_CONFIG_DIR`. macOS/Linux untested.
+3. New session. `/hooks` lists them.
 
 | optional key | without | with |
 |---|---|---|
@@ -105,4 +104,4 @@ Exa via MCP: no key or whole pages, not both. The script does both. Keenable sea
 | file | purpose |
 |---|---|
 | `web_read_guard.py` | all hooks (no args); Exa reader (`exa <url>...`) |
-| `settings.snippet.json` | hooks + permissions for `~/.claude/settings.json` |
+| `install.py` | installs, updates or removes the hooks and permissions |
