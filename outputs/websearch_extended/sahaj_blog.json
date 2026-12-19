@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Reverse Engineer Large Codebase With Agents",
+   "url": "https://sahaj.ai/reverse-engineer-large-codebase-agents/"
+  },
+  {
+   "title": "The Practical Guide to Reverse Engineering XXL Codebases with Agentic AI Sahaj Software",
+   "url": "https://sahaj.ai/events/the-practical-guide-to-reverse-engineering-xxl-codebases-with-agentic-ai/"
+  },
+  {
+   "title": "Engineering Judgment in the Age of AI: Reflections from Sahaj Dev Day",
+   "url": "https://gsvasan.substack.com/p/engineering-judgment-in-the-age-of"
+  },
+  {
+   "title": "The Practical Guide to Reverse Engineering XXL Codebases with Agentic AI - YouTube",
+   "url": "https://www.youtube.com/watch?v=wjIx8WWP4FI"
+  },
+  {
+   "title": "Beyond Greenfield: Reverse-Engineering Patterns for AI Coding Agents on Brownfield Systems",
+   "url": "https://nitineusebius.substack.com/p/beyond-greenfield-an-operational"
+  },
+  {
+   "title": "Reverse Engineering a 10,000-File Codebase With Agents",
+   "url": "https://karun.me/blog/2026/11/17/reverse-engineering-large-codebases-with-agents/"
+  },
+  {
+   "title": "Challenges and Future Directions in Agentic Reverse Engineering Systems",
+   "url": "https://arxiv.org/pdf/2604.14317"
+  },
+  {
+   "title": "SaaSBench: Exploring the Boundaries of Coding Agents in Long-Horizon Enterprise SaaS Engineering",
+   "url": "https://arxiv.org/pdf/2605.17526"
+  },
+  {
+   "title": "Legacy Code Reverse Engineering with AI: Turning Undocumented Systems into a Modernization Blueprint",
+   "url": "https://www.entrans.ai/blog/legacy-code-reverse-engineering-with-ai"
+  }
+ ],
+ "text": "The search turned up a Sahaj Software post and talk on using agent pipelines to reverse engineer very large codebases.\n\n- **Main approach:** The Sahaj post argues that a single agent struggles with codebases of 10,000+ files. Point it at 10,000 files and it will give you an equally confident answer that is partly made up. It says a bigger context window doesn't solve this, and proposes layers of narrow agents with one job, reads the previous layer's output, and writes its own.\n- **Tooling and updates:** The post says deterministic tools should do the parsing, and that a coordinating component re-runs only the agents that depend on it when a file changes.\n- **Talk:** Harshad Nawathe presented the framework at Sahaj Devday. The event listing describes an army of specialised, tool-driven subagents for mapping 10,000+ file codebases. The listing's date (1 November 2024) conflicts with its \"103 days ago\" age label, so the timing is unclear.\n- **Related practice:** A separate write-up on brownfield systems recommends fanning out parallel specialized agents, each scoped to one facet (backend, data, API, frontend, tests, history) and then synthesizing the results. It also suggests keeping analysis agents read-only.\n\nThe main sources are the Sahaj post and the talk listing; the blog post by the presenter (karun.me) describes the same pipeline. I did not open the full post or the YouTube video, so the detailed architecture is only partly covered here.",
+ "seconds": 4.6262881,
+ "wall_seconds": 9.83,
+ "cost_usd": 0.0331818,
+ "sent_input": {
+  "query": "sahaj reverse engineer large codebase agents",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "sahaj reverse engineer large codebase agents"
+}

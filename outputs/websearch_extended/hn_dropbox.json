@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Dropbox doing things that don't scale",
+   "url": "https://www.alexanderjarvis.com/dropbox-doing-things-that-dont-scale/"
+  },
+  {
+   "title": "TL;DR: How Dropbox Turned Cloud Storage into a Viral Growth Engine",
+   "url": "https://substack.com/home/post/p-158562683"
+  },
+  {
+   "title": "April 5, 2007: \"Show HN, Dropbox\"",
+   "url": "https://news.ycombinator.com/item?id=6625306"
+  },
+  {
+   "title": "How Hacker News Users Had Dismissed These Top Products During Their Launch",
+   "url": "https://officechai.com/startups/how-hacker-news-users-had-dismissed-these-top-products-during-their-launch/"
+  },
+  {
+   "title": "DropBox: https://news.ycombinator.com/item?id=8863",
+   "url": "https://news.ycombinator.com/item?id=13104221"
+  },
+  {
+   "title": "Dropbox Growth Study",
+   "url": "https://benchhacks.com/growthstudies/dropbox-growth-hacks.htm"
+  },
+  {
+   "title": "15 Best Founder Video Examples That Build Trust (2027)",
+   "url": "https://burnwe.com/blog/founder-video-examples"
+  },
+  {
+   "title": "Dropbox YC Story: Drew Houston, the Demo Video & Getting Into Y Combinator (YC W07)",
+   "url": "https://ycinsight.com/stories/dropbox"
+  },
+  {
+   "title": "Hacker News",
+   "url": "https://news.ycombinator.com/item?id=10403"
+  }
+ ],
+ "text": "The search turned up consistent coverage of the post. In April 2007, Drew Houston submitted a demo video to Hacker News under the title \"My YC app: Dropbox – Throw away your USB drive,\" and it was aimed at Y Combinator's founders, especially Paul Graham. Sources give the date as April 4 or 5, 2007.\n\nDropbox officially launched to the public in September 2008, about a year after the demo video went viral. Houston reportedly secured YC funding in June 2007.\n\nReactions were mixed. One Hacker News commenter suggested dropping the tagline because it would \"muddy your vision\" ('My suggestion is to drop the \"Throw away your USB drive\" tag line and use something else... it will just muddy your vision.'). Another early commenter, BrandonM, questioned whether cloud storage was viable and said a technical user could build something similar over FTP (\"I have a few qualms with this app,\" user BrandonM had written.). The post also drew a trademark warning from a commenter named danw, who noted an earlier product had changed its name over a trademark dispute.",
+ "seconds": 3.8924409,
+ "wall_seconds": 10.63,
+ "cost_usd": 0.0374862,
+ "sent_input": {
+  "query": "hacker news my YC app dropbox throw away your USB drive",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "hacker news my YC app dropbox throw away your USB drive"
+}

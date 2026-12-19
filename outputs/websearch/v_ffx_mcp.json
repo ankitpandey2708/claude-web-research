@@ -1,0 +1,99 @@
+{
+ "results": [
+  {
+   "title": "🎩 You're Invited:Meet the Socket team at Black Hat in Las Vegas, August 3-6.RSVP",
+   "url": "https://socket.dev/npm/package/@mozilla/firefox-devtools-mcp-moz"
+  },
+  {
+   "title": "%40mozilla%2Ffirefox devtools mcp",
+   "url": "https://socket.dev/npm/package/%40mozilla%2Ffirefox-devtools-mcp"
+  },
+  {
+   "title": "Firefox DevTools MCP for AI Agent Testing",
+   "url": "https://firefox-source-docs.mozilla.org/ai-agent-tools/firefox-devtools-mcp.html"
+  },
+  {
+   "title": "firefox devtools mcp.rst",
+   "url": "https://firefox-source-docs.mozilla.org/_sources/ai-agent-tools/firefox-devtools-mcp.rst.txt"
+  },
+  {
+   "title": "# Firefox DevTools MCP",
+   "url": "https://cdn.jsdelivr.net/gh/mozilla/firefox-devtools-mcp@main/README.md"
+  },
+  {
+   "title": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/mozilla/firefox-devtools-mcp/main/README.md"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://security.snyk.io/package/npm/firefox-devtools-mcp"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/docs/ai-agent-tools/firefox-devtools-mcp.md"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://mcpservers.org/id/servers/mozilla/firefox-devtools-mcp"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://mcpservers.org/servers/mozilla/firefox-devtools-mcp"
+  },
+  {
+   "title": "Source code",
+   "url": "https://searchfox.org/firefox-main/source/docs/ai-agent-tools/firefox-devtools-mcp.md"
+  },
+  {
+   "title": "github.com%2Fmozilla%2Ffirefox devtools mcp",
+   "url": "https://awesome.ecosyste.ms/projects/github.com%2Fmozilla%2Ffirefox-devtools-mcp"
+  },
+  {
+   "title": "glama.ai",
+   "url": "https://glama.ai/mcp/servers/ggou50ckdo"
+  },
+  {
+   "title": "Source code",
+   "url": "https://searchfox.org/firefox-main/source/docs/ai-agent-tools/firefox-devtools-mcp.rst"
+  },
+  {
+   "title": "File: firefox-devtools-mcp.rst",
+   "url": "https://sources.debian.org/src/firefox/149.0-1/docs/ai-agent-tools/firefox-devtools-mcp.rst"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://glama.ai/mcp/servers/mozilla/firefox-devtools-mcp"
+  },
+  {
+   "title": "21.2 firefox devtools mcp server",
+   "url": "https://deepwiki.com/mozilla-firefox/firefox/21.2-firefox-devtools-mcp-server"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://github.com/Yohan94/firefox-devtools-mcp"
+  },
+  {
+   "title": "firefox devtools mcp",
+   "url": "https://www.remoteopenclaw.com/mcp/freema/firefox-devtools-mcp"
+  },
+  {
+   "title": "pkg:firefox devtools mcp",
+   "url": "https://www.pkgstats.com/pkg:firefox-devtools-mcp"
+  },
+  {
+   "title": "Firefox MCP logo",
+   "url": "https://www.typingmind.com/mcp/firefox-mcp"
+  }
+ ],
+ "text": "The `@mozilla/firefox-devtools-mcp-moz` package is a Model Context Protocol server for automating Firefox through DevTools. Socket lists version 0.9.12 as the latest release. Mozilla's Firefox source docs show it being registered with Claude Code via npx @mozilla/firefox-devtools-mcp-moz. The same docs also describe running it through the Firefox build tool, where it is typically executed via the Firefox build tool, mach.\n\nRelated packages are easy to confuse with this one. Mozilla's public README points to npx so you always run the latest published version from npm using the unsuffixed `@mozilla/firefox-devtools-mcp` name. A separate unscoped `firefox-devtools-mcp` package also exists, and Snyk reports that it receives a total of 470 downloads a week. I found no source that explains exactly how the `-moz` variant differs from the public package, so I can't confirm that from these results.",
+ "seconds": 4.4765539,
+ "wall_seconds": 9.13,
+ "cost_usd": 0.0364563,
+ "sent_input": {
+  "query": "firefox-devtools-mcp-moz npm",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "firefox-devtools-mcp-moz npm"
+}

@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "karpathy-lessons/docs/03-software-2.0.md at main · cobusgreyling/karpathy-lessons · GitHub",
+   "url": "https://github.com/cobusgreyling/karpathy-lessons/blob/main/docs/03-software-2.0.md"
+  },
+  {
+   "title": "Software 1.0 vs 2.0 vs 3.0: How AI Is Rewriting the Rules of Programming",
+   "url": "https://www.mindstudio.ai/blog/software-1-0-2-0-3-0-ai-programming-paradigm"
+  },
+  {
+   "title": "Software 2.0 Explained: Karpathy's Neural Code Paradigm",
+   "url": "https://www.skillsintelligence.tools/glossary/term/software-2-0"
+  },
+  {
+   "title": "Andrej Karpathy's essay \"Software 2.0\"",
+   "url": "https://postcutoff.com/e/2017-11-11-karpathy-software-2-0/"
+  },
+  {
+   "title": "Software 2.0 (Andrej Karpathy-2017)",
+   "url": "https://papers.bea.ai/software-2.0-andrej-karpathy-2017"
+  },
+  {
+   "title": "Engineering Philosophy: Andrej Karpathy, The Stack You Don't Write",
+   "url": "https://blakecrosley.com/blog/engineering-philosophy-andrej-karpathy"
+  },
+  {
+   "title": "Karpathy's Software 2.0 (2017): the blog post that predicted the decade · cables",
+   "url": "https://www.frenxt.com/cables/claude-code/karpathy-01-software-2-0"
+  },
+  {
+   "title": "Software 2.0 (Andrej Karpathy, 2017) - The AI Library",
+   "url": "https://devthrottle.com/ai-library/papers/software-2-0"
+  },
+  {
+   "title": "Software 2.0 · LLM Wiki",
+   "url": "https://vivarium.sh/wiki/wiki/Software_2.0.html"
+  },
+  {
+   "title": "How Andrej Karpathy's Software 2.0 Thesis Became So…",
+   "url": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-andrej-karpathy-software-thesis-evolution-2026-06-17"
+  }
+ ],
+ "text": "Karpathy's \"Software 2.0\" is a November 11, 2017 Medium essay, written while he was Tesla's AI director. In it, he argues that neural network weights, found by optimization against a dataset, are a new kind of software, in contrast to hand-written code. The programmer specifies a goal and a search space, and gradient descent produces the actual program. Curating data becomes a core programming activity. He also later extended the idea to \"Software 3.0,\" where natural-language prompts program LLMs, in his 2025 talk \"Software Is Changing (Again).\" One 2026 source reports a June 2026 blog summary of a Sequoia talk that updates the framework. Some sources are low-quality aggregators, so the original essay (karpathy.medium.com/software-2-0-a64152b37c35) is the best primary reference.",
+ "seconds": 4.4137797,
+ "wall_seconds": 8.49,
+ "cost_usd": 0.031176400000000003,
+ "sent_input": {
+  "query": "karpathy software 2.0",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "karpathy software 2.0"
+}

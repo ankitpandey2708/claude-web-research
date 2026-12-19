@@ -1,0 +1,87 @@
+{
+ "results": [
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://code.claude.com/docs/en/changelog.md"
+  },
+  {
+   "title": "code.claude.com",
+   "url": "https://code.claude.com/docs/en/changelog"
+  },
+  {
+   "title": "claude code changelog",
+   "url": "https://allthings.how/claude-code-changelog/"
+  },
+  {
+   "title": "allthings.how",
+   "url": "https://allthings.how/?p=973"
+  },
+  {
+   "title": "code.claude.com",
+   "url": "https://code.claude.com/docs/en/changelog?method=x"
+  },
+  {
+   "title": "2026 w23",
+   "url": "https://code.claude.com/docs/en/whats-new/2026-w23"
+  },
+  {
+   "title": "www.havoptic.com",
+   "url": "https://www.havoptic.com/tools/claude-code/index.md"
+  },
+  {
+   "title": "Release Notes",
+   "url": "https://docs.anthropic.com/en/release-notes/claude-code"
+  },
+  {
+   "title": "code.claude.com",
+   "url": "https://code.claude.com/docs/it/changelog"
+  },
+  {
+   "title": "# How to Check and Update Your Claude Code Version",
+   "url": "https://www.fast.io/resources/claude-code-version-changelog-guide.md"
+  },
+  {
+   "title": "How to Check and Update Your Claude Code Version",
+   "url": "https://fast.io/resources/claude-code-version-changelog-guide/"
+  },
+  {
+   "title": "claude code release notes",
+   "url": "https://claudelog.com/faqs/claude-code-release-notes"
+  },
+  {
+   "title": "What's new in Claude Code",
+   "url": "https://www.havoptic.com/whats-new/claude-code"
+  },
+  {
+   "title": "claude code",
+   "url": "https://www.gradually.ai/en/changelogs/claude-code/"
+  },
+  {
+   "title": "Claude Code Changelog & Release Notes",
+   "url": "https://www.havoptic.com/tools/claude-code"
+  },
+  {
+   "title": "Claude Code Latest Version, Update Commands, and Changelog",
+   "url": "https://claudecode101.com/en/upgrade"
+  },
+  {
+   "title": "Claude Code Releases",
+   "url": "https://cc.bruniaux.com/releases/"
+  },
+  {
+   "title": "Claude FastClaude Fast",
+   "url": "https://claudefa.st/blog/guide/changelog"
+  }
+ ],
+ "text": "The search results don't agree on a single latest version, and the most recent figures are from mid-2026 or later.\n\n- **Highest version found:** One site reports v2.1.340, released Dec 8, 2026, and says it is updated hourly. That is the newest date in the results, given today is December 19, 2026.\n- **Older snapshots:** Other pages list lower versions with earlier dates. One says as of July 10, 2026, the latest Claude Code release is v2.1.207, and another gives v2.1.215, released Jul 19, 2026. These look like stale caches rather than current information.\n- **Official changelog:** The official changelog's most recent entry in these results is 2.1.195, June 26, 2026. That is older than the Dec 8 figure, so I could not confirm the 2.1.340 number against the official source.\n\nTo check your own install, run `claude --version` to check your installed version. To update, run `claude update`. The official changelog at code.claude.com is the most reliable place to confirm the current release.",
+ "seconds": 4.5488979,
+ "wall_seconds": 8.79,
+ "cost_usd": 0.0314005,
+ "sent_input": {
+  "query": "claude code latest version",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "claude code latest version"
+}

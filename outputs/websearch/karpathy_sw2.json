@@ -1,0 +1,75 @@
+{
+ "results": [
+  {
+   "title": "engineering philosophy andrej karpathy",
+   "url": "https://blakecrosley.com/blog/engineering-philosophy-andrej-karpathy"
+  },
+  {
+   "title": "Andrej Karpathy on Building the Software 2.0 Stack",
+   "url": "https://tenstorrent.com/vision/the-classic-andrej-software-2-0"
+  },
+  {
+   "title": "Andrej Karpathy on Building the Software 2.0 Stack",
+   "url": "https://ko.tenstorrent.com/newsroom/the-classic-andrej-software-2-0"
+  },
+  {
+   "title": "software 2 0 a64152b37c35",
+   "url": "https://karpathy.medium.com/software-2-0-a64152b37c35"
+  },
+  {
+   "title": "andrej karpathy",
+   "url": "https://www.simonwillison.net/2022/Aug/24/andrej-karpathy"
+  },
+  {
+   "title": "software 1 0 2 0 3 0 ai programming paradigm",
+   "url": "https://www.mindstudio.ai/blog/software-1-0-2-0-3-0-ai-programming-paradigm"
+  },
+  {
+   "title": "Andrej Karpathy on Building the Software 2.0 Stack",
+   "url": "https://open.tenstorrent.com/vision/the-classic-andrej-software-2-0"
+  },
+  {
+   "title": "← Todos los articulos",
+   "url": "https://blakecrosley.com/es/blog/engineering-philosophy-andrej-karpathy"
+  },
+  {
+   "title": "latent.space",
+   "url": "https://latent.space/s3"
+  },
+  {
+   "title": "What's Software 3.0? (Spoiler: You're Already Using It)",
+   "url": "https://huggingface.co/blog/fdaudens/karpathy-software-3"
+  },
+  {
+   "title": "Andrej Karpathy: Software Is Changing (Again)",
+   "url": "https://catalaize.substack.com/p/andrej-karpathy-software-is-changing"
+  },
+  {
+   "title": "Article Complete",
+   "url": "https://analyticsindiamag.com/global-tech/2025-is-not-the-year-of-ai-agents/"
+  },
+  {
+   "title": "engineering philosophy andrej karpathy",
+   "url": "https://blakecrosley.com/zh-Hans/blog/engineering-philosophy-andrej-karpathy"
+  },
+  {
+   "title": "engineering philosophy andrej karpathy",
+   "url": "https://blakecrosley.com/zh-Hant/blog/engineering-philosophy-andrej-karpathy"
+  },
+  {
+   "title": "← Todos os Posts",
+   "url": "https://blakecrosley.com/pt-BR/blog/engineering-philosophy-andrej-karpathy"
+  }
+ ],
+ "text": "Karpathy's 2017 essay \"Software 2.0\" argued that neural networks mark a new way of writing software. In his framing, a neural network is a program compiled from data, not written by hand. The dataset is the source code; training is the compiler.\n\nDeveloper work changes under this view. Much of the developer's attention shifts from designing an explicit algorithm to curating large, varied, and clean datasets. Karpathy pointed to his time at Tesla as evidence. Karpathy recalls that in Tesla's Autopilot, many hand-coded modules (Software 1.0) were gradually supplanted by neural networks (Software 2.0) as the AI proved more capable.\n\nHe later extended the framework. A paradigm Karpathy calls \"Software 3.0\" uses natural-language prompts to program large language models. In his words, \"Software 3.0 is eating 1.0/2.0,\" meaning the newer approach will gradually replace older code.",
+ "seconds": 3.9245928,
+ "wall_seconds": 8.88,
+ "cost_usd": 0.0326641,
+ "sent_input": {
+  "query": "karpathy software 2.0",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "karpathy software 2.0"
+}

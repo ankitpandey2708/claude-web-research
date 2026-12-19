@@ -1,0 +1,79 @@
+{
+ "results": [
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/mcp/2.0.1/"
+  },
+  {
+   "title": "simple-repository.app.cern.ch",
+   "url": "https://simple-repository.app.cern.ch/project/mcp"
+  },
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/mcp/1.30.0/"
+  },
+  {
+   "title": "MCP Python SDK",
+   "url": "https://pypi.org/project/mcp/1.29.1/"
+  },
+  {
+   "title": "Model Context Protocol SDK",
+   "url": "https://pypi.org/project/mcp/2.0.0rc1/"
+  },
+  {
+   "title": "Model Context Protocol SDK",
+   "url": "https://pypi.python.org/pypi/mcp"
+  },
+  {
+   "title": "Model Context Protocol SDK",
+   "url": "https://pypi.org/project/mcp/2.0.0/"
+  },
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/MCP"
+  },
+  {
+   "title": "Model Context Protocol SDK",
+   "url": "https://pypi.org/project/mcp/1.29.0/"
+  },
+  {
+   "title": "snyk.io",
+   "url": "https://snyk.io/advisor/python/mcp"
+  },
+  {
+   "title": "Model Context Protocol implementation for Python",
+   "url": "https://pypi.org/project/mcp"
+  },
+  {
+   "title": "pypi mcp 2.0.0",
+   "url": "https://newreleases.io/project/pypi/mcp/release/2.0.0"
+  },
+  {
+   "title": "python sdk",
+   "url": "https://github.com/jc-su/python-sdk"
+  },
+  {
+   "title": "python sdk",
+   "url": "https://github.com/simonw/python-sdk"
+  },
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/hud-mcp-python-sdk/2.14.2/"
+  },
+  {
+   "title": "mcp python sdk",
+   "url": "https://github.com/beyonddream/mcp-python-sdk"
+  }
+ ],
+ "text": "The latest release of the MCP Python SDK on PyPI appears to be **mcp 2.3.0**, released October 2, 2026. A CERN PyPI mirror lists it as Latest version, and PyPI's attestation page shows the wheel for that release verified by PyPI on Oct 2, 2026.\n\nThe 2.x line is the current major series. Version 2.0.0 is described as the current stable release line, and pip install mcp now installs 2.x. If you need to stay on the previous major version, the project suggests keeping a <2 upper bound. The 1.x line, with 1.30.0 as its latest release I found, is the maintenance line.\n\nSources are consistent on the main point, but I didn't find a single authoritative changelog for the 2.x releases, so confirm the exact version on pypi.org/project/mcp before pinning.",
+ "seconds": 4.1695194,
+ "wall_seconds": 8.52,
+ "cost_usd": 0.030504399999999997,
+ "sent_input": {
+  "query": "python mcp sdk latest version pypi",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "python mcp sdk latest version pypi"
+}

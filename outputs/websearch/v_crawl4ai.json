@@ -1,0 +1,99 @@
+{
+ "results": [
+  {
+   "title": "hub.docker.com",
+   "url": "https://hub.docker.com/r/protemplate/crawl4ai/tags"
+  },
+  {
+   "title": "data.safetycli.com",
+   "url": "https://data.safetycli.com/changelogs/crawl4ai"
+  },
+  {
+   "title": "github.com",
+   "url": "https://github.com/stophobia/crawl4ai"
+  },
+  {
+   "title": "github.com",
+   "url": "https://github.com/LiquidError/crawl4ai"
+  },
+  {
+   "title": "safetycli.com",
+   "url": "https://data.safetycli.com/packages/pypi/crawl4ai/changelog?page=2"
+  },
+  {
+   "title": "crawl4ai gautamp8",
+   "url": "https://pypi.org/project/crawl4ai-gautamp8/"
+  },
+  {
+   "title": "13.1 release history",
+   "url": "https://deepwiki.com/unclecode/crawl4ai/13.1-release-history"
+  },
+  {
+   "title": "huggingface.co",
+   "url": "https://huggingface.co/spaces/theYEH/Crawl4AI/blob/main/docs/md_v2/blog/index.md"
+  },
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/Crawl4AI/"
+  },
+  {
+   "title": "New good news for everyone who runs Crawl4AI",
+   "url": "https://docs.crawl4ai.com/blog/"
+  },
+  {
+   "title": "www.piwheels.org",
+   "url": "https://www.piwheels.org/project/crawl4ai"
+  },
+  {
+   "title": "File size: 2,280 Bytes",
+   "url": "https://huggingface.co/spaces/JimLin0704/Crawl4AI/blame/main/docs/md_v2/blog/index.md"
+  },
+  {
+   "title": "release v0.7.8",
+   "url": "https://raw.githubusercontent.com/unclecode/crawl4ai/main/docs/blog/release-v0.7.8.md"
+  },
+  {
+   "title": "Crawl4AI v0.6.0 Release Notes",
+   "url": "https://docs.crawl4ai.com/blog/releases/0.6.0/"
+  },
+  {
+   "title": "Crawl4AI avatar",
+   "url": "https://apify.com/janbuchar/crawl4ai/changelog"
+  },
+  {
+   "title": "cnb.cool",
+   "url": "https://cnb.cool/l_docker/pa/crawl4ai"
+  },
+  {
+   "title": "github unclecode/crawl4ai vr0.6.0rc1",
+   "url": "https://newreleases.io/project/github/unclecode/crawl4ai/release/vr0.6.0rc1"
+  },
+  {
+   "title": "github unclecode/crawl4ai v0.7.8",
+   "url": "https://newreleases.io/project/github/unclecode/crawl4ai/release/v0.7.8"
+  },
+  {
+   "title": "crawl4ai nightly",
+   "url": "https://www.piwheels.org/project/crawl4ai-nightly"
+  },
+  {
+   "title": "gitee.com",
+   "url": "https://gitee.com/lisbitid/crawl4ai"
+  },
+  {
+   "title": "hub.docker.com",
+   "url": "https://hub.docker.com/r/unclecode/crawl4ai/tags"
+  }
+ ],
+ "text": "The most recent version I found is **v0.9.6**, released 20 November 2026. The PyPI project page lists it as the latest release and gives `pip install -U crawl4ai` as the install command Latest: v0.9.6 (20 Nov 2026).\n\nAnother source disagrees. A DeepWiki page on Crawl4AI's release history names v0.9.0 as the current stable release, and says it is a major release focused on hardening the Docker API server ([deepwiki.com](https://deepwiki.com/unclecode/crawl4ai/13.1-release-history)). That page likely predates v0.9.6, so I'd trust PyPI as the newer source. For a definitive answer, check the PyPI page or the project's GitHub releases.",
+ "seconds": 3.3949035000000003,
+ "wall_seconds": 7.46,
+ "cost_usd": 0.0333766,
+ "sent_input": {
+  "query": "crawl4ai latest version",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "crawl4ai latest version"
+}

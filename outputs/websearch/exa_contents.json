@@ -1,0 +1,83 @@
+{
+ "results": [
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/contents-api-guide-for-coding-agents.md"
+  },
+  {
+   "title": "Contents Endpoint Reference",
+   "url": "https://exa.ai/docs/.mintlify/skills/build-with-exa/references/contents"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/.mintlify/skills/build-with-exa/references/contents.md"
+  },
+  {
+   "title": "livecrawling contents",
+   "url": "https://exa.ai/docs/reference/livecrawling-contents"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/contents-best-practices.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/contents-api-guide.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/livecrawling-contents.md"
+  },
+  {
+   "title": "contents api guide for coding agents",
+   "url": "https://exa.ai/docs/reference/contents-api-guide-for-coding-agents"
+  },
+  {
+   "title": "# Exa Contents - Documentation",
+   "url": "https://novita.ai/docs/api-reference/model-apis-exa-contents.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/get-contents.md"
+  },
+  {
+   "title": "agpt.co",
+   "url": "https://agpt.co/docs/integrations/block-integrations/contents/"
+  },
+  {
+   "title": "livecrawling contents",
+   "url": "https://docs.exa.ai/reference/livecrawling-contents"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/changelog/livecrawl-preferred-option.md"
+  },
+  {
+   "title": "Get contents",
+   "url": "https://docs.exa.ai/reference/get-contents"
+  },
+  {
+   "title": "get contents",
+   "url": "https://exa.ai/docs/reference/get-contents"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://exa.ai/docs/reference/contents-retrieval.md"
+  },
+  {
+   "title": "exa.ai",
+   "url": "https://exa.ai/docs/llms.txt"
+  }
+ ],
+ "text": "The Exa `/contents` endpoint is `POST https://api.exa.ai/contents`, authenticated with an `x-api-key` header. Its freshness controls have changed, so older examples may be out of date.\n\n- **Freshness:** Exa's guidance is to use `maxAgeHours` instead of `livecrawl`, and not to send both in one request (Do not send livecrawl and maxAgeHours together; prefer maxAgeHours in new requests and examples.). The `livecrawl` parameter is marked deprecated in the get-contents reference (livecrawl enum<string> | null deprecated).\n- **Livecrawl modes:** Older docs show `\"always\"`. Exa's changelog adds a `\"preferred\"` value, which tries a fresh crawl and falls back to the cache if that fails (The `preferred` option is now available in both `/contents` and `/search_and_contents` endpoints.).\n- **Timeouts:** The examples pair the freshness setting with a `livecrawlTimeout` value, such as 12000 ms, for reliability (Pair with `livecrawlTimeout` for reliability).\n- **Default behavior:** The endpoint serves cached results first and live-crawls uncached pages as a fallback (Returns instant results from our cache, with automatic live crawling as fallback for uncached pages.).\n- **Per-URL errors:** A 200 response doesn't guarantee every URL worked. Failures are reported in a `statuses` array, so check it (The contents endpoint can return HTTP 200 even when some requested URLs fail.).\n- **No streaming:** The endpoint doesn't support `stream: true` (Do not add `stream: true`; the contents endpoint does not support streaming.).\n\nSources are mostly Exa's own docs. The Novita and AGPT pages are third-party passthroughs, and I didn't confirm the parameter names against Exa's current OpenAPI spec, so check that spec if exact field names matter.",
+ "seconds": 5.4818709,
+ "wall_seconds": 10.43,
+ "cost_usd": 0.034434,
+ "sent_input": {
+  "query": "exa api contents endpoint livecrawl",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "exa api contents endpoint livecrawl"
+}

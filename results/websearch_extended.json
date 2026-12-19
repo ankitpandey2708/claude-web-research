@@ -1,0 +1,222 @@
+{
+ "py_removeprefix": {
+  "seconds": 4.7978035,
+  "wall_seconds": 11.7,
+  "cost_usd": 0.0374146,
+  "error": null,
+  "sent_input": {
+   "query": "python str removeprefix",
+   "mode": "extended"
+  }
+ },
+ "react_useeffect": {
+  "seconds": 4.598600600000001,
+  "wall_seconds": 9.29,
+  "cost_usd": 0.0293935,
+  "error": null,
+  "sent_input": {
+   "query": "react useEffect reference",
+   "mode": "extended"
+  }
+ },
+ "cc_mcp_tokens": {
+  "seconds": 3.5698144000000003,
+  "wall_seconds": 7.51,
+  "cost_usd": 0.0296322,
+  "error": null,
+  "sent_input": {
+   "query": "claude code MAX_MCP_OUTPUT_TOKENS default",
+   "mode": "extended"
+  }
+ },
+ "chrome_mcp_repo": {
+  "seconds": 5.2606367,
+  "wall_seconds": 10.42,
+  "cost_usd": 0.0365869,
+  "error": null,
+  "sent_input": {
+   "query": "chrome devtools mcp github",
+   "mode": "extended"
+  }
+ },
+ "firecrawl_scrape": {
+  "seconds": 5.4491361,
+  "wall_seconds": 10.23,
+  "cost_usd": 0.0312549,
+  "error": null,
+  "sent_input": {
+   "query": "firecrawl python sdk scrape markdown",
+   "mode": "extended"
+  }
+ },
+ "exa_contents": {
+  "seconds": 4.54844,
+  "wall_seconds": 8.69,
+  "cost_usd": 0.030995099999999998,
+  "error": null,
+  "sent_input": {
+   "query": "exa api contents endpoint livecrawl",
+   "mode": "extended"
+  }
+ },
+ "pw_skip_dl": {
+  "seconds": 5.451946700000001,
+  "wall_seconds": 9.67,
+  "cost_usd": 0.0325235,
+  "error": null,
+  "sent_input": {
+   "query": "playwright skip browser download environment variable",
+   "mode": "extended"
+  }
+ },
+ "mcp_spec": {
+  "seconds": 5.585549000000001,
+  "wall_seconds": 9.56,
+  "cost_usd": 0.0304083,
+  "error": null,
+  "sent_input": {
+   "query": "model context protocol specification",
+   "mode": "extended"
+  }
+ },
+ "karpathy_sw2": {
+  "seconds": 4.4137797,
+  "wall_seconds": 8.49,
+  "cost_usd": 0.031176400000000003,
+  "error": null,
+  "sent_input": {
+   "query": "karpathy software 2.0",
+   "mode": "extended"
+  }
+ },
+ "awesome": {
+  "seconds": 3.5259291000000004,
+  "wall_seconds": 7.51,
+  "cost_usd": 0.028628,
+  "error": null,
+  "sent_input": {
+   "query": "sindresorhus awesome list",
+   "mode": "extended"
+  }
+ },
+ "hn_dropbox": {
+  "seconds": 3.8924409,
+  "wall_seconds": 10.63,
+  "cost_usd": 0.0374862,
+  "error": null,
+  "sent_input": {
+   "query": "hacker news my YC app dropbox throw away your USB drive",
+   "mode": "extended"
+  }
+ },
+ "wiki_ushist": {
+  "seconds": 4.642840399999999,
+  "wall_seconds": 8.47,
+  "cost_usd": 0.0311418,
+  "error": null,
+  "sent_input": {
+   "query": "history of the united states wikipedia",
+   "mode": "extended"
+  }
+ },
+ "sahaj_blog": {
+  "seconds": 4.6262881,
+  "wall_seconds": 9.83,
+  "cost_usd": 0.0331818,
+  "error": null,
+  "sent_input": {
+   "query": "sahaj reverse engineer large codebase agents",
+   "mode": "extended"
+  }
+ },
+ "toscrape": {
+  "seconds": 4.4616031000000005,
+  "wall_seconds": 9.3,
+  "cost_usd": 0.0327331,
+  "error": null,
+  "sent_input": {
+   "query": "quotes to scrape javascript",
+   "mode": "extended"
+  }
+ },
+ "g2_slack": {
+  "seconds": 4.3455335,
+  "wall_seconds": 8.61,
+  "cost_usd": 0.0304038,
+  "error": null,
+  "sent_input": {
+   "query": "slack reviews g2",
+   "mode": "extended"
+  }
+ },
+ "v_crawl4ai": {
+  "seconds": 3.9948182,
+  "wall_seconds": 8.2,
+  "cost_usd": 0.0305038,
+  "error": null,
+  "sent_input": {
+   "query": "crawl4ai latest version",
+   "mode": "extended"
+  }
+ },
+ "v_chrome_mcp": {
+  "seconds": 4.389484700000001,
+  "wall_seconds": 8.74,
+  "cost_usd": 0.0310751,
+  "error": null,
+  "sent_input": {
+   "query": "chrome-devtools-mcp latest version npm",
+   "mode": "extended"
+  }
+ },
+ "v_firecrawl": {
+  "seconds": 3.2784943999999996,
+  "wall_seconds": 7.86,
+  "cost_usd": 0.028827000000000002,
+  "error": null,
+  "sent_input": {
+   "query": "firecrawl-py latest version",
+   "mode": "extended"
+  }
+ },
+ "v_claude_code": {
+  "seconds": 3.9148240000000003,
+  "wall_seconds": 8.19,
+  "cost_usd": 0.0302509,
+  "error": null,
+  "sent_input": {
+   "query": "claude code latest version",
+   "mode": "extended"
+  }
+ },
+ "v_mcp_py": {
+  "seconds": 4.3945518,
+  "wall_seconds": 8.49,
+  "cost_usd": 0.0291151,
+  "error": null,
+  "sent_input": {
+   "query": "python mcp sdk latest version pypi",
+   "mode": "extended"
+  }
+ },
+ "v_ffx_mcp": {
+  "seconds": 5.4211515,
+  "wall_seconds": 10.6,
+  "cost_usd": 0.034818600000000005,
+  "error": null,
+  "sent_input": {
+   "query": "firefox-devtools-mcp-moz npm",
+   "mode": "extended"
+  }
+ },
+ "india_2026": {
+  "seconds": 6.1618719,
+  "wall_seconds": 10.39,
+  "cost_usd": 0.0345638,
+  "error": null,
+  "sent_input": {
+   "query": "india 2026 year ender biggest news",
+   "mode": "extended"
+  }
+ }
+}

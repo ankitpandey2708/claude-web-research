@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Contents API Reference - Exa",
+   "url": "https://exa.ai/docs/reference/contents-api-guide-for-coding-agents"
+  },
+  {
+   "title": "Contents - Exa",
+   "url": "https://exa.ai/docs/reference/get-contents"
+  },
+  {
+   "title": "Contents API - Exa",
+   "url": "https://exa.ai/docs/contents/quickstart"
+  },
+  {
+   "title": "Contents API Reference - Exa",
+   "url": "https://exa-52.mintlify.app/reference/contents-api-guide-for-coding-agents"
+  },
+  {
+   "title": "Exa LiveCrawl - Exa",
+   "url": "https://docs.exa.ai/reference/should-we-use-livecrawl"
+  },
+  {
+   "title": "Exa API - Kalshi Research Platform",
+   "url": "https://the-obstacle-is-the-way.github.io/kalshi-starter-code-python/_vendor-docs/exa-api-reference/"
+  },
+  {
+   "title": "Content Extraction APIs That Return a Subpage Crawl From One Starting URL",
+   "url": "https://tpc-contents.exa.ai/blog/solution-recommendation/content-extraction-apis-that-crawl-subpages-from-a-single-starting-url"
+  },
+  {
+   "title": "exa-contents - AI Agent Skill",
+   "url": "https://skills.lc/exa-labs/agent-skills/exa-labs-agent-skills-skills-exa-contents-skill-md"
+  },
+  {
+   "title": "Exa Web Search Skill",
+   "url": "https://agent-skills.md/skills/nicolaischmid/agent-skills/exa-search"
+  }
+ ],
+ "text": "The current Exa Contents endpoint controls livecrawling with `maxAgeHours`, and the older `livecrawl` string parameter is deprecated.\n\n- **Endpoint:** The docs give POST https://api.exa.ai/contents, and it returns instant results from the cache, with automatic live crawling as a fallback for uncached pages.\n- **Freshness control:** maxAgeHours sets the maximum age of cached content in hours. A value of 0 always livecrawls, -1 never livecrawls, and omitting it uses livecrawl as a fallback.\n- **Timeout:** livecrawlTimeout defaults to 10000 ms, with 10000-15000 recommended. One doc suggests pairing it with maxAgeHours.\n- **Migration:** The old values map as follows: \"always\" becomes maxAgeHours: 0, \"never\" becomes maxAgeHours: -1, and \"fallback\" becomes omitting maxAgeHours. Do not send livecrawl and maxAgeHours together.\n- **Caveat:** Some third-party pages and an older Exa LiveCrawl page (about 780 days old) still show `livecrawl: \"always\"` or `\"preferred\"`. Those appear outdated, so the maxAgeHours form is the one to use.",
+ "seconds": 4.54844,
+ "wall_seconds": 8.69,
+ "cost_usd": 0.030995099999999998,
+ "sent_input": {
+  "query": "exa api contents endpoint livecrawl",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "exa api contents endpoint livecrawl"
+}

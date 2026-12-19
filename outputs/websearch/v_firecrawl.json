@@ -1,0 +1,87 @@
+{
+ "results": [
+  {
+   "title": "firecrawl py",
+   "url": "https://pepy.tech/project/firecrawl-py"
+  },
+  {
+   "title": "data.safetycli.com",
+   "url": "https://data.safetycli.com/packages/pypi/firecrawl-py/changelog"
+  },
+  {
+   "title": "snyk.io",
+   "url": "https://snyk.io/advisor/python/firecrawl"
+  },
+  {
+   "title": "data.safetycli.com",
+   "url": "https://data.safetycli.com/packages/pypi/firecrawl-py/changelog?page=2"
+  },
+  {
+   "title": "firecrawl py",
+   "url": "https://www.piwheels.org/project/firecrawl-py/"
+  },
+  {
+   "title": "www.piwheels.org",
+   "url": "https://www.piwheels.org/project/firecrawl"
+  },
+  {
+   "title": "Download Latest Version Firecrawl v2.11.0 source code.zip (30.1 MB)",
+   "url": "https://sourceforge.net/projects/firecrawl.mirror/files/v2.11.0/"
+  },
+  {
+   "title": "firecrawl-py 4.57.0",
+   "url": "https://simple-repository.app.cern.ch/project/firecrawl-py"
+  },
+  {
+   "title": "PyPI Stats",
+   "url": "https://pypistats.org/packages/firecrawl-py"
+  },
+  {
+   "title": "Python SDK for Firecrawl API",
+   "url": "https://pypi.org/project/firecrawl-py/0.0.9"
+  },
+  {
+   "title": "firecrawl py",
+   "url": "https://socket.dev/pypi/package/firecrawl-py"
+  },
+  {
+   "title": "pypi.org",
+   "url": "https://pypi.org/project/firecrawl/"
+  },
+  {
+   "title": "firecrawl py",
+   "url": "https://cloudsmith.com/navigator/pypi/firecrawl-py"
+  },
+  {
+   "title": "pypi firecrawl py",
+   "url": "https://tessl.io/registry/tessl/pypi-firecrawl-py"
+  },
+  {
+   "title": "socket.dev",
+   "url": "https://socket.dev/pypi/package/firecrawl/overview/4.6.0"
+  },
+  {
+   "title": "firecrawl py",
+   "url": "https://pypistats.com/packages/firecrawl-py"
+  },
+  {
+   "title": "RubyGems Navigation menu",
+   "url": "https://rubygems.org/gems/firecrawl"
+  },
+  {
+   "title": "RubyGems Navigation menu",
+   "url": "https://rubygems.org/gems/firecrawl/versions/0.3.0"
+  }
+ ],
+ "text": "The most recent version I found is **4.59.0**, released November 27, 2026, according to pepy.tech, which also reports about 72 million total downloads.\n\nOther sources show older versions, likely because they were cached at different times. The CERN mirror lists 4.57.0 as the latest, released Nov 12, 2026, and PyPI Stats has shown 4.54.0 and 4.41.0 at different points. I did not check the official PyPI page directly, so confirm with `pip index versions firecrawl-py` or the PyPI project page if the exact version matters.",
+ "seconds": 3.5654705000000004,
+ "wall_seconds": 7.85,
+ "cost_usd": 0.0312653,
+ "sent_input": {
+  "query": "firecrawl-py latest version",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "firecrawl-py latest version"
+}

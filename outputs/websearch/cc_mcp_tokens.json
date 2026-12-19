@@ -1,0 +1,91 @@
+{
+ "results": [
+  {
+   "title": "code.claude.com",
+   "url": "https://code.claude.com/docs/en/mcp?frame=0"
+  },
+  {
+   "title": "wikidocs.net",
+   "url": "https://wikidocs.net/345458"
+  },
+  {
+   "title": "Bug Description",
+   "url": "https://github.com/anthropics/claude-code/issues/25569"
+  },
+  {
+   "title": "Docs / Reference / Claude Code token & thinking limits",
+   "url": "https://agenticai.nuilab.org/reference/token-and-thinking-limits/"
+  },
+  {
+   "title": "Currently Available: Need a skilled Software Developer for your next project?",
+   "url": "https://www.vincentschmalbach.com/how-to-hide-or-shorten-mcp-tool-output-in-claude-code-verbose-mode-transcript-view-and-max-mcp-output-tokens/"
+  },
+  {
+   "title": "AI & Agents",
+   "url": "https://fast.io/resources/mcp-token-limit/"
+  },
+  {
+   "title": "# MCP Token Limits: Managing Tool Payloads and Context Window Overflow",
+   "url": "https://fast.io/resources/mcp-token-limit.md"
+  },
+  {
+   "title": "mcp clients issues",
+   "url": "https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/"
+  },
+  {
+   "title": "brewpirate.github.io",
+   "url": "https://brewpirate.github.io/claude-code-docs/env/integrations/"
+  },
+  {
+   "title": "source dump of claude code",
+   "url": "https://tangled.org/oppi.li/claude-code/blob/main/utils/context.ts"
+  },
+  {
+   "title": "fix mcp server crashes on large responses",
+   "url": "https://eseospace.com/blog/fix-mcp-server-crashes-on-large-responses/"
+  },
+  {
+   "title": "[DOCS] `CLAUDE_CODE_MAX_OUTPUT_TOKENS` defaults vs. Amazon Bedrock requirements",
+   "url": "https://claudeissues.com/issue/18963-docs-claude-code-max-output-tokens-defaults-vs-amazon-bedrock-requirements"
+  },
+  {
+   "title": "claude code mcp output limits and timeouts for security queries",
+   "url": "https://safeguard.sh/resources/blog/claude-code-mcp-output-limits-and-timeouts-for-security-queries"
+  },
+  {
+   "title": "claude code advanced mcp limits",
+   "url": "https://www.stanza.dev/courses/claude-code-advanced/claude-code-advanced-mcp-operations/claude-code-advanced-mcp-limits"
+  },
+  {
+   "title": "[DOCS] MCP output warning docs lack format-specific recovery recipes",
+   "url": "https://claudeissues.com/issue/47631-docs-mcp-output-warning-docs-lack-format-specific-recovery-recipes"
+  },
+  {
+   "title": "[DOCS] MCP docs missing `_meta[\"anthropic/maxResultSizeChars\"]` result-size override",
+   "url": "https://claudeissues.com/issue/42869-docs-mcp-docs-missing-meta-anthropic-maxresultsizechars-result-size-override"
+  },
+  {
+   "title": "[FEATURE] Add MAX_MCP_TOOL_SCHEMA_TOKENS configuration option",
+   "url": "https://claudeissues.com/issue/7732-feature-add-max-mcp-tool-schema-tokens-configuration-option"
+  },
+  {
+   "title": "[DOCS] Environment variables page has outdated max output token limits",
+   "url": "https://claudeissues.com/issue/35133-docs-environment-variables-page-has-outdated-max-output-token-limits"
+  },
+  {
+   "title": "Claude Code MCP environment variables debugging 2026",
+   "url": "https://thepromptshelf.dev/blog/claude-code-max-mcp-description-length-env-var-2026/"
+  }
+ ],
+ "text": "The default is generally reported as **25,000 tokens**, with a warning at **10,000 tokens**. Claude Code will display a warning when MCP tool output exceeds 10,000 tokens. To increase this limit, set the MAX_MCP_OUTPUT_TOKENS environment variable (for example, MAX_MCP_OUTPUT_TOKENS=50000). Several sources give the 25,000 figure. One says over the cap, Claude Code saves the result to a file and gives Claude the path instead of failing. Another says Longer outputs are truncated., so the overflow behavior is inconsistent across sources.\n\nThere is also a conflicting source. One 2026 blog says MAX_MCP_OUTPUT_TOKENS caps how many tokens a tool's result can return before Claude Code warns about it (10,000 by default). The official-doc-derived sources point to 25,000, so I'd treat 25,000 as the more likely default, though I couldn't confirm it against the current official env-vars page.",
+ "seconds": 4.4742334,
+ "wall_seconds": 8.89,
+ "cost_usd": 0.0382865,
+ "sent_input": {
+  "query": "claude code MAX_MCP_OUTPUT_TOKENS default",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "claude code MAX_MCP_OUTPUT_TOKENS default"
+}

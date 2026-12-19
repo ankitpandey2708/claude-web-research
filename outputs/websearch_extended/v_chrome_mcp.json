@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://npmjs.org/package/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp?activeTab=dependencies"
+  },
+  {
+   "title": "chrome-devtools - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp?activeTab=dependents"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp?activeTab=readme"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp?activeTab=versions"
+  },
+  {
+   "title": "chrome-devtools-mcp - npm",
+   "url": "https://www.npmjs.com/package/chrome-devtools-mcp?activeTab=code"
+  },
+  {
+   "title": "Releases · ChromeDevTools/chrome-devtools-mcp · GitHub",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases"
+  },
+  {
+   "title": "chrome-devtools-mcp",
+   "url": "https://npm.io/package/chrome-devtools-mcp"
+  }
+ ],
+ "text": "The newest version I found is **1.16.0**, but the npm pages in the results disagree, so confirm on the registry before pinning.\n\n- **GitHub releases:** The releases page marks chrome-devtools-mcp: v1.16.0 Latest, with a release date of 09 Dec.\n- **npm:** Several npm snapshots report 1.15.0 as latest. One says Latest version: 1.15.0, last published: 21 hours ago. Others show older versions, such as Latest version: 1.12.0, last published: 8 days ago. These are cached pages from different dates, so they're likely stale.\n- **Install:** The package is installed with `npm i chrome-devtools-mcp`, and the docs recommend the `@latest` tag so MCP clients always get the newest release.\n\nTo check the current version yourself, run `npm view chrome-devtools-mcp version`. My best answer is 1.16.0, based on the GitHub release marked Latest.",
+ "seconds": 4.389484700000001,
+ "wall_seconds": 8.74,
+ "cost_usd": 0.0310751,
+ "sent_input": {
+  "query": "chrome-devtools-mcp latest version npm",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "chrome-devtools-mcp latest version npm"
+}

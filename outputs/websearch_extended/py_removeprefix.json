@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "Python String - removeprefix() function - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/python/python-string-removeprefix-function/"
+  },
+  {
+   "title": "Remove a Substring from a String in Python",
+   "url": "https://note.nkmk.me/en/python-str-remove-strip/"
+  },
+  {
+   "title": "Python",
+   "url": "https://www.codecademy.com/resources/docs/python/strings/removeprefix"
+  },
+  {
+   "title": "Codemia",
+   "url": "https://codemia.io/knowledge-hub/path/remove_a_prefix_from_a_string_duplicate"
+  },
+  {
+   "title": "str.removeprefix — Python Function Reference",
+   "url": "https://python-academy.org/en/handbook/str.removeprefix"
+  },
+  {
+   "title": "Python String removeprefix() Method",
+   "url": "https://www.tutorialspoint.com/python/removeprefix_method.htm"
+  },
+  {
+   "title": "Removing prefixes and suffixes in Python - Kieran Barker",
+   "url": "https://barker.codes/blog/removing-prefixes-and-suffixes-in-python/"
+  },
+  {
+   "title": "New String Methods to Remove Prefixes and Suffixes in Python 3.9",
+   "url": "https://indhumathychelliah.com/2020/10/12/new-string-methods-to-remove-prefixes-and-suffixes-in-python-3-9/"
+  },
+  {
+   "title": "How to Remove a Prefix from a String in Python with removeprefix",
+   "url": "https://devblogs.dewiride.com/blog/how-to-remove-a-prefix-from-a-string-in-python-with-removeprefix"
+  }
+ ],
+ "text": "`str.removeprefix()` is a built-in string method added in Python 3.9. It returns a new string with the given prefix removed, and returns the original string unchanged when the prefix is absent.\n\n- **Exact match, not character set:** Unlike `str.lstrip`, it removes the prefix as a whole substring rather than stripping any of the listed characters. It removes exactly the substring, not a set of characters.\n- **Single removal:** Only one copy of the prefix is removed, so `\"INV-INV-1004\".removeprefix(\"INV-\")` yields `\"INV-1004\"` (a second copy would stay).\n- **Case-sensitive:** Matching is case-sensitive, so `\"inv-1005\"` is not altered by a prefix of `\"INV-\"` (the method performs a case-sensitive removal by default).\n- **Non-mutating:** Strings are immutable, so you must assign the result back to keep it.\n- **Older versions:** For Python 3.8 and earlier, the usual alternative is a `startswith()` check followed by slicing.\n\nSources: GeeksforGeeks, nkmk.me, Codecademy, Codemia, python-academy.org, TutorialsPoint, Kieran Barker's blog, Indhumathy Chelliah's blog, and a dewiride dev blog post.",
+ "seconds": 4.7978035,
+ "wall_seconds": 11.7,
+ "cost_usd": 0.0374146,
+ "sent_input": {
+  "query": "python str removeprefix",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "python str removeprefix"
+}

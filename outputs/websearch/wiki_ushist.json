@@ -1,0 +1,91 @@
+{
+ "results": [
+  {
+   "title": "History of the United States",
+   "url": "https://Www.Wikipedia.org/wiki/US_History"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://de.wikipedia.org/wiki/w:en:History_of_the_United_States"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://en.Wikipedia.com/wiki/US_history"
+  },
+  {
+   "title": "A People’s History of the United States",
+   "url": "https://www.whitehouse.gov/history/"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://simple.wikipedia.com/wiki/American_History"
+  },
+  {
+   "title": "Outline of the history of the United States",
+   "url": "https://en.wikipedia.com/wiki/Outline_of_United_States_history"
+  },
+  {
+   "title": "Checked content",
+   "url": "https://solarspell-dls.sfis.asu.edu/mea/wikipedia/wp/h/History_of_the_United_States.htm"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://webcf.waybackmachine.org/web/20210825191942/https://en.wikipedia.org/wiki/History_of_the_United_States"
+  },
+  {
+   "title": "US history",
+   "url": "https://www.wikiwand.com/en/articles/US_history"
+  },
+  {
+   "title": "U.S. history",
+   "url": "https://www.wikiwand.com/en/U.S._history"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://en.wikiquote.org/wiki/History_of_the_United_States"
+  },
+  {
+   "title": "American history",
+   "url": "https://wikiwand.com/simple/American_history"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://distantreader.org/stacks/carrels-legacy/americanLiterature-from-wikipedia/cache/en-wikipedia-org-5629.html"
+  },
+  {
+   "title": "corpora.tika.apache.org",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/718/718270.pdf"
+  },
+  {
+   "title": "historycooperative.org",
+   "url": "https://historycooperative.org/?p=8956"
+  },
+  {
+   "title": "Professional Documents",
+   "url": "https://www.scribd.com/document/682821000/history-of-USA"
+  },
+  {
+   "title": "SlideShare a Scribd company logo",
+   "url": "https://fr.slideshare.net/RafiUllah639705/history-of-usapdf"
+  },
+  {
+   "title": "Outline of the history of the United States",
+   "url": "https://wikiwand.com/en/Outline_of_the_history_of_the_United_States"
+  },
+  {
+   "title": "American History",
+   "url": "https://wikiwand.com/en/articles/American_History"
+  }
+ ],
+ "text": "The top result is the English Wikipedia article \"History of the United States,\" which covers the period from the first arrivals in the Americas through the present. Several mirrors and related pages also came up.\n\n- **Main article:** The Wikipedia page begins with the arrival of the first people in the Americas around 15,000 BC. Other copies of it (Wayback Machine, Wikiwand, and a Wikiquote entry) show the same core content.\n- **Colonial era:** Settlement by Europeans is dated from 1607, when Jamestown was established in modern-day Virginia.\n- **Independence:** The Treaty of Paris in 1783 is the point where Britain recognized the new nation.\n- **Modern era:** The article covers the Cold War's end with the Soviet Union's dissolution in 1991, and the Great Recession and COVID-19 pandemic early in the 21st century.\n- **Outline and timelines:** Wikipedia also has an outline of United States history with timelines split into periods from 1790 onward.\n- **Simpler version:** The Simple English Wikipedia has a shorter article, which describes the topic as what happened in the past in the United States, a country in North America.\n\nNon-Wikipedia results included a White House history page and a government PDF overview. Those are useful if you want an official or non-Wikipedia perspective.",
+ "seconds": 4.7603562,
+ "wall_seconds": 9.01,
+ "cost_usd": 0.0337744,
+ "sent_input": {
+  "query": "history of the united states wikipedia",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "history of the united states wikipedia"
+}

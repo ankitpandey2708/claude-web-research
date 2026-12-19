@@ -1,0 +1,75 @@
+{
+ "results": [
+  {
+   "title": "chromium.googlesource.com",
+   "url": "https://chromium.googlesource.com/devtools/devtools-frontend/+show/main/for_agents/README.md"
+  },
+  {
+   "title": "app.unpkg.com",
+   "url": "https://app.unpkg.com/chrome-devtools-mcp@1.14.0/files/README.md"
+  },
+  {
+   "title": "Chrome DevTools for agents",
+   "url": "https://chromium.googlesource.com/devtools/devtools-frontend/+/main/for_agents/README.md"
+  },
+  {
+   "title": "app.unpkg.com",
+   "url": "https://app.unpkg.com/chrome-devtools-mcp@1.16.0/files/README.md"
+  },
+  {
+   "title": "AI Coding Agents Choose Quantum-Vulnerable Cryptography in 67% of Encryption Tests",
+   "url": "https://www.ox.security/ox-radar/npm/chrome-devtools-mcp/"
+  },
+  {
+   "title": "New:Socket for Asana Is Now Available.Learn more",
+   "url": "https://socket.dev/npm/package/@vibebrowser/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/mcp/ChromeDevTools/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/insilications/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/BACH-AI-Tools/chrome-devtools-mcp"
+  },
+  {
+   "title": "# Chrome DevTools for agents",
+   "url": "https://unpkg.com/chrome-devtools-mcp@1.16.0/README.md"
+  },
+  {
+   "title": "ChromeDevTools chrome devtools mcp",
+   "url": "https://github.com/chen-xianfeng/ChromeDevTools-chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/ctrlshiftbryan/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://security.snyk.io/package/npm/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/developGPT/chrome-devtools-mcp"
+  },
+  {
+   "title": "# Chrome DevTools for agents",
+   "url": "https://cdn.jsdelivr.net/npm/chrome-devtools-mcp@1.1.1/README.md"
+  }
+ ],
+ "text": "The most recent version I found is **chrome-devtools-mcp 1.16.0**. I couldn't reach the npm registry page directly, so this comes from third-party mirrors.\n\n- OX Security's npm scan page lists v1.16.0 as the latest version and reports it was published on 9 December 2026 Latest version: v1.16.0.\n- Unpkg also hosts the 1.16.0 package files, which supports that version number.\n- The version count doesn't match across sources. OX Security reports 10 versions, while Snyk reports 45 versions in total.",
+ "seconds": 5.4777299,
+ "wall_seconds": 9.91,
+ "cost_usd": 0.0336477,
+ "sent_input": {
+  "query": "chrome-devtools-mcp latest version npm",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "chrome-devtools-mcp latest version npm"
+}

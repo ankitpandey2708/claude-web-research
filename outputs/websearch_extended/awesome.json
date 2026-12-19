@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "awesome · GitHub Topics · GitHub",
+   "url": "https://github.com/topics/awesome"
+  },
+  {
+   "title": "GitHub - sindresorhus/awesome: 😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones] · GitHub",
+   "url": "https://github.com/sindresorhus/awesome"
+  },
+  {
+   "title": "💡 The Untold History of GitHub Awesome-Lists 🤯 - DEV Community",
+   "url": "https://dev.to/zevireinitz/the-untold-history-of-github-awesome-lists-73d"
+  },
+  {
+   "title": "GitHub awesome lists: the underrated way to discover developer tools",
+   "url": "https://daily.dev/blog/github-awesome-lists-discover-developer-tools/"
+  },
+  {
+   "title": "sindresorhus/awesome - 547.5k Stars · Global Rank #2",
+   "url": "https://www.star-history.com/sindresorhus/awesome/"
+  },
+  {
+   "title": "Awesome List (sindresorhus/awesome) Overview - Track Awesome List",
+   "url": "https://www.trackawesomelist.com/sindresorhus/awesome/readme/"
+  },
+  {
+   "title": "Track Awesome List (sindresorhus/awesome) Updates Daily - Track Awesome List",
+   "url": "https://www.trackawesomelist.com/sindresorhus/awesome/"
+  },
+  {
+   "title": "Awesome Rank for sindresorhus/awesome",
+   "url": "https://awesomerank.github.io/"
+  },
+  {
+   "title": "GitHub - sindresorhus/awesome: A curated list of awesome lists",
+   "url": "http://www.bluecomtech.com/Web%20Sites/saltfactory/github.com/sindresorhus/awesome.html"
+  }
+ ],
+ "text": "The sindresorhus/awesome repository is a meta-index: a curated directory of other \"awesome\" lists rather than a list of tools itself. Sindre Sorhus created it, and the search results agree on that point. Its descriptions of the repo's size and history vary by source. One source says it links to about 700 lists with roughly 497,000 stars. Another, from a star-tracking site, shows about 547.5k stars and 678 contributors. The repo's README also notes that pull requests are temporarily disabled. Sorhus also launched awesome-nodejs the same day he launched the main repo, and that list inspired many later awesome lists. Its categories include Programming Languages, Front-End Development, Gaming, and Learn. Because the results disagree on counts and dates, check the GitHub page for current figures.",
+ "seconds": 3.5259291000000004,
+ "wall_seconds": 7.51,
+ "cost_usd": 0.028628,
+ "sent_input": {
+  "query": "sindresorhus awesome list",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "sindresorhus awesome list"
+}

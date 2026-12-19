@@ -1,0 +1,83 @@
+{
+ "results": [
+  {
+   "title": "github.com",
+   "url": "https://github.com/passy/awesome"
+  },
+  {
+   "title": "awesome.ecosyste.ms",
+   "url": "https://awesome.ecosyste.ms/lists/sindresorhus%2Fawesome?topic=list"
+  },
+  {
+   "title": "www.github.com",
+   "url": "https://www.github.com/shameerc/awesome"
+  },
+  {
+   "title": "<div align=\"center\">",
+   "url": "https://portrait.gitee.com/qianliyue/awesome"
+  },
+  {
+   "title": "<div align=\"center\">",
+   "url": "https://cdn.jsdelivr.net/gh/sindresorhus/awesome@main/readme.md"
+  },
+  {
+   "title": "github.com%2Fhackerkid%2Fawesome copy",
+   "url": "https://awesome.ecosyste.ms/projects/github.com%2Fhackerkid%2Fawesome-copy"
+  },
+  {
+   "title": "docsearch.algolia.com",
+   "url": "https://docsearch.algolia.com/mcp/docs/repo/sindresorhus/awesome"
+  },
+  {
+   "title": "gitee.com",
+   "url": "https://gitee.com/guanzs/awesome"
+  },
+  {
+   "title": "# The awesome manifesto",
+   "url": "https://cdn.jsdelivr.net/gh/sindresorhus/awesome@HEAD/awesome.md"
+  },
+  {
+   "title": "← All open source projects",
+   "url": "https://legost.in/en/open-source/awesome"
+  },
+  {
+   "title": "uithub.com",
+   "url": "https://uithub.com/wujunze/awesome/tree/master"
+  },
+  {
+   "title": "Reach 125K+ monthly visitors",
+   "url": "https://trendshift.io/repositories/4018"
+  },
+  {
+   "title": "Sindre Sorhus",
+   "url": "https://opencollective.com/sindresorhus"
+  },
+  {
+   "title": "awesome list",
+   "url": "https://docs.tenten.co/awesome/devops/awesome-list"
+  },
+  {
+   "title": "굉장한 목록, 어디에나",
+   "url": "https://hackernoon.com/lang/ko/the-history-of-github-awesome-lists"
+  },
+  {
+   "title": "www.libhunt.com",
+   "url": "https://www.libhunt.com/r/awesome"
+  },
+  {
+   "title": "Top Related Projects",
+   "url": "https://best-of-web.builder.io/library/jnv/lists"
+  }
+ ],
+ "text": "The search turned up the main `sindresorhus/awesome` GitHub repository and some related material.\n\n- **What it is:** The repo is a catalog of \"awesome lists,\" each curating resources on a topic. A third-party index describes it as Awesome lists about all kinds of interesting topics, and it's sometimes called the original catalog of this kind of list.\n- **Standards:** Its manifesto says a list should include only genuinely strong entries, since the project is meant to be a curation rather than a collection. The same file explains that the awesome badge is for projects featured in a list, not for the lists themselves.\n- **Popularity:** Trendshift reports that the repo hit #1 on GitHub Trending on Jul 26, 2024. A sponsorship page cites about 60k monthly views on the main repo.\n- **Possible staleness:** One index page says pull requests were temporarily disabled while the maintainer caught up on backlog. That notice may be out of date, so check the repo before relying on it.\n- **Related projects:** Many topic-specific lists follow the same \"awesome-\" naming convention, such as awesome-nodejs and awesome-electron, and a number of them link back to the main list.",
+ "seconds": 4.6746493000000005,
+ "wall_seconds": 9.11,
+ "cost_usd": 0.032595400000000004,
+ "sent_input": {
+  "query": "sindresorhus awesome list",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "sindresorhus awesome list"
+}

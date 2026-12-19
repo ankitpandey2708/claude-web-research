@@ -1,0 +1,51 @@
+{
+ "results": [
+  {
+   "title": "firecrawl-py · 74.9M downloads on PyPI",
+   "url": "https://pepy.tech/projects/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py Changelog",
+   "url": "https://data.safetycli.com/packages/pypi/firecrawl-py/changelog"
+  },
+  {
+   "title": "firecrawl-py - PyPI",
+   "url": "https://secure.software/pypi/packages/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py · PyPI",
+   "url": "https://pypi.org/project/firecrawl-py/4.21.0/"
+  },
+  {
+   "title": "PyPI Download Stats",
+   "url": "https://pypistats.org/packages/firecrawl-py"
+  },
+  {
+   "title": "firecrawl-py · PyPI",
+   "url": "https://pypi.org/project/firecrawl-py/0.0.10/"
+  },
+  {
+   "title": "piwheels - firecrawl-py",
+   "url": "https://www.piwheels.org/project/firecrawl-py/"
+  },
+  {
+   "title": "firecrawl-py · PyPI",
+   "url": "https://pypi.org/project/firecrawl-py/4.52.0/"
+  },
+  {
+   "title": "Package profile for firecrawl-py",
+   "url": "https://pyspect.com/package-profile/firecrawl-py"
+  }
+ ],
+ "text": "The most recent version in these results is **firecrawl-py 4.62.0**, released December 13, 2026. The latest version is 4.62.0, released Dec 13, 2026, according to pepy.tech, and the page was updated about five days before today.\n\nThe other results are older snapshots:\n- pyspect.com lists 4.50.0 on 2026-10-08 as the latest release.\n- A PyPI page for 4.52.0 is dated Oct 19, 2026.\n- Another page shows 4.21.0 dated March 25, 2026.\n\nThose pages were captured at different times, so the 4.62.0 figure is the newest one I found. I'd recommend confirming it on pypi.org/project/firecrawl-py before pinning a version.",
+ "seconds": 3.2784943999999996,
+ "wall_seconds": 7.86,
+ "cost_usd": 0.028827000000000002,
+ "sent_input": {
+  "query": "firecrawl-py latest version",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "firecrawl-py latest version"
+}

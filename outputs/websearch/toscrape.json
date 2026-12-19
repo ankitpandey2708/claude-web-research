@@ -1,0 +1,91 @@
+{
+ "results": [
+  {
+   "title": "www.scrapingbee.com",
+   "url": "https://www.scrapingbee.com/blog/scraping-javascript-rendered-web-pages/index.md"
+  },
+  {
+   "title": "how to scrape javascript rendered pages with python 18c9f88b18fd",
+   "url": "https://medium.com/@crawlbase/how-to-scrape-javascript-rendered-pages-with-python-18c9f88b18fd"
+  },
+  {
+   "title": "How to Scrape JavaScript Rendered Pages? [2024 Guide]",
+   "url": "https://techjury.net/blog/how-to-scrape-javascript-rendered-pages/"
+  },
+  {
+   "title": "scraping javascript pages e12c9b7760d3",
+   "url": "https://medium.com/@zenrows/scraping-javascript-pages-e12c9b7760d3"
+  },
+  {
+   "title": "How to scrape JavaScript-rendered pages with Python",
+   "url": "https://blog.apify.com/scrape-javascript-rendered-pages-python/"
+  },
+  {
+   "title": "Compare the Top Web Scraping Tools that integrate with JavaScript as of August 2026",
+   "url": "https://sourceforge.net/software/web-scraping/integrates-with-javascript/"
+  },
+  {
+   "title": "Effortless Guide to Scraping JavaScript Rendered Web Pages with Python",
+   "url": "https://www.scrapingbee.com/blog/scraping-javascript-rendered-web-pages/"
+  },
+  {
+   "title": "www.scrapingbee.com",
+   "url": "https://www.scrapingbee.com/blog/python-web-scraping-javascript/index.md"
+  },
+  {
+   "title": "www.scrapingbee.com",
+   "url": "https://www.scrapingbee.com/blog/best-scraping-apis-for-javascript-rendered-sites/index.md"
+  },
+  {
+   "title": "> ## Documentation Index",
+   "url": "https://www.octoparse.com/docs/en/academy/scrape-javascript-pages.md"
+  },
+  {
+   "title": "DEV Community",
+   "url": "https://dev.to/alterlab/scrape-javascript-heavy-sites-without-getting-blocked-62h"
+  },
+  {
+   "title": "# Scraping JavaScript-Rendered Web Pages With Python: Complete Guide",
+   "url": "https://www.zenrows.com/blog/scraping-javascript-rendered-web-pages.md"
+  },
+  {
+   "title": "# Scrape with JS Rendering — ScrapeNinja",
+   "url": "https://pipedream.com/apps/scrapeninja/actions/scrape-with-js-rendering.md"
+  },
+  {
+   "title": "How to Scrape JavaScript Heavy Sites Like a Pro With Python",
+   "url": "https://medium.com/thedevproject/how-to-scrape-javascript-heavy-sites-like-a-pro-with-python-1ecf6f829538"
+  },
+  {
+   "title": "DEV Community",
+   "url": "https://dev.to/lucas_gragg_9ca9e7f95852f/scraping-javascript-heavy-sites-without-a-browser-o2f"
+  },
+  {
+   "title": "What is JavaScript rendering in web scraping?",
+   "url": "https://www.firecrawl.dev/glossary/web-scraping-apis/what-is-javascript-rendering-web-scraping"
+  },
+  {
+   "title": "scrape javascript rendered webpages",
+   "url": "https://octoparse.com/blog/scrape-javascript-rendered-webpages"
+  },
+  {
+   "title": "what is javascript rendering web scraping",
+   "url": "https://www.firecrawl.dev/glossary/web-extraction-apis/what-is-javascript-rendering-web-scraping"
+  },
+  {
+   "title": "Best Web Scraping APIs For JavaScript-Rendered Sites in 2026",
+   "url": "https://scrapingbee.com/blog/best-scraping-apis-for-javascript-rendered-sites"
+  }
+ ],
+ "text": "My search didn't return anything about the \"Quotes to Scrape\" practice site, so I'm reading \"quotes\" as the general topic of scraping JavaScript-rendered pages. If you meant that site, tell me and I can search for it.\n\nThe results point to a few common approaches:\n\n- **Browser automation:** Selenium, Playwright, and Scrapy-Splash can launch real or headless browsers, execute JavaScript, and let you scrape the fully rendered page. One guide describes Tools like Selenium or Playwright load the page, run the scripts, and then allow you to scrape the rendered DOM.\n- **Headless browsers:** Puppeteer is another option. One source notes that Tools like Puppeteer and Playwright provide programmatic control over Chrome or Firefox, letting you navigate pages, wait for elements, and extract rendered content.\n- **Hidden data in script tags:** One guide suggests using hidden data in a script tag as a JSON file.\n- **Rendering APIs:** Some hosted services handle rendering for you. One ScrapingBee guide describes an option that takes care of rendering JavaScript, juggling proxies, and serves you the fully loaded HTML or neatly structured JSON with just one simple API call.\n\nThe results are mostly tutorials and vendor pages, so they're useful for orientation but not for comparing tools objectively.",
+ "seconds": 4.4376731,
+ "wall_seconds": 9.07,
+ "cost_usd": 0.037677,
+ "sent_input": {
+  "query": "quotes to scrape javascript",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "quotes to scrape javascript"
+}

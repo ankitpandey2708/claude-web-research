@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "Humans vs. Machines: A Comparison With AI Agents in Software Reverse Engineering",
+   "url": "https://arxiv.org/pdf/2610.14960"
+  },
+  {
+   "title": "Reversa: A Reverse Documentation Engineering Framework for Converting Legacy Software into Operational Specifications for AI Agents",
+   "url": "https://arxiv.org/pdf/2605.18684"
+  },
+  {
+   "title": "Agentic artificial intelligence based software development and modernization",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12717556"
+  },
+  {
+   "title": "Why coding agents fail in large codebases (and what to do about it)",
+   "url": "https://sourcegraph.com/blog/why-coding-agents-fail-large-codebases"
+  },
+  {
+   "title": "Member-only story",
+   "url": "https://levelup.gitconnected.com/how-to-navigate-a-large-codebase-with-ai-without-losing-control-of-your-code-1301aa4e4d33"
+  },
+  {
+   "title": "coding agent failure patterns large codebases",
+   "url": "https://tessl.io/blog/coding-agent-failure-patterns-large-codebases/"
+  },
+  {
+   "title": "From Code Foundation Models to Agents and Applications: A Comprehensive Survey and Practical Guide to Code Intelligence",
+   "url": "https://arxiv.org/pdf/2511.18538"
+  },
+  {
+   "title": "why 400k file codebases break traditional ai",
+   "url": "https://augmentcode.com/guides/why-400k-file-codebases-break-traditional-ai"
+  },
+  {
+   "title": "On owning a codebase, and why it may be the hardest job in software",
+   "url": "https://sourcegraph.com/blog/owning-a-codebase?from=bd_signal"
+  },
+  {
+   "title": "On owning a codebase, and why it may be the hardest job in software",
+   "url": "https://sourcegraph.com/blog/owning-a-codebase"
+  }
+ ],
+ "text": "The search didn't turn up anything specific to \"Sahaj.\" None of the results mention a tool, company, or project by that name, so I can't tell whether it's a product, a person, or a paper.\n\nThe results do cover the general problem of agents reverse engineering or navigating large codebases:\n\n- **Binary reverse engineering:** A study comparing AI agents with human analysts found that scaling autonomous reverse engineering will require better navigation, selective retrieval, and persistent analysis state, not merely larger context windows.\n- **Failure patterns:** A Sourcegraph analysis of 1,281 agent runs across 40+ large open source repos argues the failures are mostly search-infrastructure problems rather than reasoning problems. It notes that in a large codebase, common symbol names appear in dozens of files.\n- **Context limits:** One guide estimates that at roughly 100 tokens per average source file, that \"giant\" window squeezes in about 2,000 files out of your 400,000-file codebase.\n- **Legacy code to specs:** The Reversa paper describes a framework for converting legacy software into operational specifications for AI agents.\n\nIf \"Sahaj\" refers to a specific tool or paper, a search with its full name or a source link would help me narrow this down.",
+ "seconds": 4.1302786,
+ "wall_seconds": 8.59,
+ "cost_usd": 0.0310852,
+ "sent_input": {
+  "query": "sahaj reverse engineer large codebase agents",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "sahaj reverse engineer large codebase agents"
+}

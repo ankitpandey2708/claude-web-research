@@ -1,0 +1,111 @@
+{
+ "results": [
+  {
+   "title": "react.dev",
+   "url": "https://react.dev/reference/react/useEffect.md"
+  },
+  {
+   "title": "az.react.dev",
+   "url": "https://az.react.dev/reference/react/useEffect"
+  },
+  {
+   "title": "hooks data fetching",
+   "url": "https://reactjs.org/link/hooks-data-fetching"
+  },
+  {
+   "title": "react useeffect",
+   "url": "https://www.w3schools.com/react/react_useeffect.asp"
+  },
+  {
+   "title": "react useeffect",
+   "url": "https://www.w3schools.com/REACT/react_useeffect.asp"
+  },
+  {
+   "title": "guide to react useeffect hook",
+   "url": "https://blog.logrocket.com/guide-to-react-useeffect-hook/"
+  },
+  {
+   "title": "useeffect react hook complete guide",
+   "url": "https://blog.logrocket.com/useeffect-react-hook-complete-guide/"
+  },
+  {
+   "title": "title | description | canonical |",
+   "url": "https://github.com/rescript-association/rescript-lang.org/blob/master/pages/docs/react/latest/hooks-effect.mdx"
+  },
+  {
+   "title": "Updated 1 day ago | GitHub",
+   "url": "https://guides.codepath.org/webdev/React-useEffect-Hook"
+  },
+  {
+   "title": "linkedin Skip to Main Content",
+   "url": "https://coderpad.io/blog/development/rules-of-reacts-useeffect/"
+  },
+  {
+   "title": "useeffect hook",
+   "url": "https://mimo.org/glossary/react/useeffect-hook"
+  },
+  {
+   "title": "# useEffect React hook, how to use",
+   "url": "https://flaviocopes.com/react-hook-useeffect.md"
+  },
+  {
+   "title": "### useEffect Hook Reference",
+   "url": "https://glama.ai/mcp/servers/@mksglu/claude-context-mode/blob/46bc99d5a5e2839c553f7b1589726e2512693a30/tests/fixtures/context7-react-docs.md"
+  },
+  {
+   "title": "react useeffect absolute beginners",
+   "url": "https://www.freecodecamp.org/news/react-useeffect-absolute-beginners/"
+  },
+  {
+   "title": "hooks effect",
+   "url": "https://www.rescript-lang.org/docs/react/latest/hooks-effect"
+  },
+  {
+   "title": "docs.scrimba.com",
+   "url": "https://docs.scrimba.com/react/effects"
+  },
+  {
+   "title": "hooks effect",
+   "url": "https://ku.reactjs.org/docs/hooks-effect.html"
+  },
+  {
+   "title": "hooks effect",
+   "url": "https://www.rescript-lang.org/docs/react/hooks-effect"
+  },
+  {
+   "title": "This article was originally published on my blog at https://www.leighhalliday.com/use-effect-hook",
+   "url": "https://dev.to/leighhalliday/using-the-useeffect-hook-3193?comments_sort=latest"
+  },
+  {
+   "title": "react lets deep dive into deps array of useeffect 13ab96468db7",
+   "url": "https://medium.com/suyeonme/react-lets-deep-dive-into-deps-array-of-useeffect-13ab96468db7"
+  },
+  {
+   "title": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/jarrodwatts/claude-code-config/HEAD/skills/react-useeffect/SKILL.md"
+  },
+  {
+   "title": "react new how to deal with side effects",
+   "url": "https://theodinproject.com/lessons/react-new-how-to-deal-with-side-effects"
+  },
+  {
+   "title": "React Effects",
+   "url": "https://uhasker.github.io/getting-things-done-in-next-js/chapter7/03-react-effects.html"
+  },
+  {
+   "title": "React (software)",
+   "url": "https://en.wikipedia.org/wiki/React_(software)"
+  }
+ ],
+ "text": "The official reference is on react.dev. Its page gives the signature useEffect(setup, dependencies?), and it describes the hook as a way to synchronize a component with an external system.\n\nOther useful notes from the results:\n- **Dependency comparison:** React checks each dependency against its previous value with the `Object.is` comparison.\n- **Timing:** For effects triggered by interactions, React may run them before the browser repaints. If you need to block the repaint, the docs point to `useLayoutEffect` instead (React may run your Effect before the browser paints the updated screen).\n- **Server rendering:** Effects only run on the client, so they do not run during server rendering (Effects only run on the client. They don't run during server rendering.).\n- **Object dependencies:** Objects, arrays, and functions created during render are new each time, so listing one as a dependency can re-run the effect on every render (the reference is never equal to last time's.).\n- **Third-party references:** The Scrimba docs and a Claude Code skill on useEffect best practices also appear in the results. The skill notes that if there is no external system involved, you shouldn't need an Effect.\n\nFor the authoritative source, start with the react.dev useEffect page.",
+ "seconds": 4.1529177,
+ "wall_seconds": 8.36,
+ "cost_usd": 0.035309499999999994,
+ "sent_input": {
+  "query": "react useEffect reference",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "react useEffect reference"
+}

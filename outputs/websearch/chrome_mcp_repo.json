@@ -1,0 +1,71 @@
+{
+ "results": [
+  {
+   "title": "Chrome DevTools for agents",
+   "url": "https://chromium.googlesource.com/devtools/devtools-frontend/+/main/for_agents/README.md"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/mcp/ChromeDevTools/chrome-devtools-mcp"
+  },
+  {
+   "title": "chromium.googlesource.com",
+   "url": "https://chromium.googlesource.com/devtools/devtools-frontend/+show/main/for_agents/README.md"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/BACH-AI-Tools/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/insilications/chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/ctrlshiftbryan/chrome-devtools-mcp"
+  },
+  {
+   "title": "ChromeDevTools chrome devtools mcp",
+   "url": "https://github.com/chen-xianfeng/ChromeDevTools-chrome-devtools-mcp"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://github.com/developGPT/chrome-devtools-mcp"
+  },
+  {
+   "title": "Chrome DevTools (MCP) for your AI agent",
+   "url": "https://developer.chrome.com/blog/chrome-devtools-mcp?authuser=0"
+  },
+  {
+   "title": "Get started with Chrome DevTools for agents",
+   "url": "https://developer.chrome.com/blog/chrome-devtools-mcp"
+  },
+  {
+   "title": "iflow mcp chrome devtools mcp",
+   "url": "https://pypi.org/project/iflow-mcp-chrome-devtools-mcp/"
+  },
+  {
+   "title": "chrome devtools mcp",
+   "url": "https://gitee.com/devai/chrome-devtools-mcp"
+  },
+  {
+   "title": "# Chrome DevTools for agents",
+   "url": "https://cdn.jsdelivr.net/gh/chromedevtools/chrome-devtools-mcp@main/README.md"
+  },
+  {
+   "title": "raw.githubusercontent.com",
+   "url": "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/chrome-devtools-mcp-v1.13.0/README.md"
+  }
+ ],
+ "text": "The official project is **ChromeDevTools/chrome-devtools-mcp** on GitHub. Google's Chrome team launched it as a public preview on September 23, 2025, and it's described as an MCP server that brings Chrome DevTools to AI coding assistants.\n\n- **What it does:** It lets a coding agent control and inspect a live Chrome browser (chrome-devtools-mcp lets your coding agent such as Gemini, Claude, Cursor or Copilot control and inspect a live Chrome browser). Its features include recording performance traces, automating pages, and checking network requests, screenshots, and console messages.\n- **Setup:** The usual approach is an MCP config that runs `npx -y chrome-devtools-mcp@latest`. Client-specific install commands are in the README, for example for Claude Code and Gemini CLI.\n- **Extras:** The package also ships a standalone `chrome-devtools` CLI and an installable plugin that bundles the MCP server with skills.\n- **Repository caveat:** One Chromium source page says the real source lives in the devtools-frontend repo's `for_agents/` directory, and the GitHub repo is a read-only mirror. That conflicts with the GitHub project being the primary home, so check the current docs before contributing.\n- **Forks:** Several third-party repos carry the same name, such as BACH-AI-Tools and insilications. I haven't verified them, so prefer the ChromeDevTools org.",
+ "seconds": 6.1746614,
+ "wall_seconds": 10.6,
+ "cost_usd": 0.0343182,
+ "sent_input": {
+  "query": "chrome devtools mcp github",
+  "mode": "standard"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "chrome devtools mcp github"
+}

@@ -1,0 +1,55 @@
+{
+ "results": [
+  {
+   "title": "History of the United States",
+   "url": "https://en.wikipedia.org/wiki/United_States/History"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_United_States"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_United_States_(2008%E2%80%93present)"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://simple.wikipedia.org/wiki/United_States_history"
+  },
+  {
+   "title": "History of the United States (1776%E2%80%931789)",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_United_States_(1776%E2%80%931789)"
+  },
+  {
+   "title": "History of the United States",
+   "url": "https://study.com/learn/lesson/american-history-timeline-historical-events-movements-wars.html"
+  },
+  {
+   "title": "The History of the United States of America 1801%E2%80%931817",
+   "url": "https://en.wikipedia.org/wiki/The_History_of_the_United_States_of_America_1801%E2%80%931817"
+  },
+  {
+   "title": "US History: A Clear Summary and Timeline",
+   "url": "https://americain.org/en/understanding-the-us/us-history"
+  },
+  {
+   "title": "History of the United States — Grokipedia",
+   "url": "https://grokipedia.com/page/History_of_the_United_States"
+  },
+  {
+   "title": "History of the United States from the discovery of the American continent v. 10",
+   "url": "https://library.si.edu/digital-library/book/historyofunite10banc"
+  }
+ ],
+ "text": "The main English Wikipedia article is **\"History of the United States\"** at en.wikipedia.org/wiki/History_of_the_United_States. It covers the period from early settlement to the present. Other Wikipedia results include a variant article on the 2008–present period, a Simple English version, and period-specific articles such as 1776–1789.\n\nThe article's overview covers:\n\n- **Early settlement:** Indigenous societies lived in the land for tens of thousands of years, and English settlement began with Jamestown in 1607 and Plymouth in 1620 (The history of the present-day United States began in 1607 with the establishment of Jamestown).\n- **Independence:** The Declaration of Independence was issued in 1776, and the Treaty of Paris in 1783 recognized American sovereignty (the British acknowledged the independence and sovereignty of the Thirteen Colonies).\n- **Constitution:** The Constitution was drafted in 1787 and then ratified.\n- **Reconstruction and the Gilded Age:** Reconstruction ran from 1865 to 1877, followed by the Gilded Age and Progressive Era.\n- **20th century:** The U.S. entered World War I in 1917, and the Great Depression followed the 1929 stock market crash.\n\nSources differ on how much detail they give. The Wikipedia article is the most comprehensive. The Simple English version is a shorter overview, and Grokipedia is an AI-generated alternative that is not Wikipedia.",
+ "seconds": 4.642840399999999,
+ "wall_seconds": 8.47,
+ "cost_usd": 0.0311418,
+ "sent_input": {
+  "query": "history of the united states wikipedia",
+  "mode": "extended"
+ },
+ "n_calls": 1,
+ "error": null,
+ "query": "history of the united states wikipedia"
+}
