@@ -1,7 +1,7 @@
 """Crawl benchmark harness.
 
-Usage:  .venv/Scripts/python run.py [--tools a,b] [--pages x,y]
-Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live
+Usage:  python run.py [--tools a,b] [--pages x,y]
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox, exa, exa_live, claude_webfetch
 Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
 Secrets: FIRECRAWL_API_KEY, EXA_API_KEY, KEENABLE_API_KEY from .env (never printed).
 """
@@ -80,6 +80,31 @@ def exa(url):      return _exa(url, False)
 def exa_live(url): return _exa(url, True)
 
 
+CLAUDE_PROMPT = (
+    "Call WebFetch exactly once on {url} with this prompt: "
+    "'Return the complete text content of this page verbatim, from the first line to the last. "
+    "Do not summarize, shorten, paraphrase or omit anything.' "
+    "Then reply with exactly what WebFetch returned, verbatim, and nothing else."
+)
+
+
+def claude_webfetch(url):
+    """Claude Code's built-in WebFetch, run headless via `claude -p`."""
+    import shutil, subprocess
+    cmd = [shutil.which("claude"), "-p", CLAUDE_PROMPT.format(url=url),
+           "--tools", "WebFetch", "--allowedTools", "WebFetch",
+           "--strict-mcp-config", "--setting-sources", "",
+           "--no-session-persistence", "--output-format", "json"]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                       timeout=TIMEOUT * 2, cwd=ROOT)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout)[:500])
+    d = json.loads(r.stdout)
+    if d.get("is_error"):
+        raise RuntimeError(str(d.get("result"))[:500])
+    return d.get("result") or ""
+
+
 def _keenable_key():
     return os.environ["KEENABLE_API_KEY"]
 
@@ -143,9 +168,9 @@ class Firefox:
 
 
 # ---------------------------------------------------------------- runner
-SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live}
+SYNC = {"jina": jina, "firecrawl": firecrawl, "exa": exa, "exa_live": exa_live, "claude_webfetch": claude_webfetch}
 ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
-ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live"]
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox", "exa", "exa_live", "claude_webfetch"]
 
 
 async def run_tool(tool, pages):

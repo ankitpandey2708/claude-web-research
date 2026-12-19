@@ -1,6 +1,6 @@
 # Crawl benchmark — full-page content extraction (run 2026-12-19)
 
-Tools: Exa `/contents` (cached, and `livecrawl=always`), Jina Reader (r.jina.ai), Firecrawl (cloud API, defaults), Crawl4AI 0.9.6 (installed Google Chrome,
+Tools: Claude Code's built-in WebFetch (headless via `claude -p`, WebFetch as the only tool), Exa `/contents` (cached, and `livecrawl=always`), Jina Reader (r.jina.ai), Firecrawl (cloud API, defaults), Crawl4AI 0.9.6 (installed Google Chrome,
 `scan_full_page=True`), Keenable MCP (default and `max_chars=2,000,000`), firefox-devtools MCP 0.10.7
 (navigate, scroll until the page stops growing, then `get_page_text`).
 
@@ -16,6 +16,7 @@ Score = hand-picked canary phrases (top / mid / bottom / tail) found in each out
 | crawl4ai | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 3/5 | 4/4 | blocked (DataDome) | 4/4 | 8/8 | 46/53 | 7.7 |
 | jina | 7/7 | 7/7 | 5/5 | 3/3 | 5/5 | 1/5 | 4/4 | 0/5 captcha | 0/4 403 | 8/8 | 40/53 | 3.4 |
 | keenable (default 20k cap) | 2/7 | 1/7 | 1/5 | 3/3 | 2/5 | 1/5 | 2/4 | 4/5 | 4/4 | 8/8 | 28/53 | 2.4 |
+| claude -p + WebFetch (Claude Code 2.1.353) | 0/7 | 0/7 | 0/5 | 0/3 | 0/5 | 0/5 | 0/4 | 0/5 403 | 0/4 403 | 0/8 | 0/53 | 14.2 |
 
 ## Reproduce
 ```
@@ -31,6 +32,10 @@ Needs Google Chrome (Crawl4AI) and Firefox + Node (firefox-devtools MCP via npx)
 Raw page copies (`outputs/`) are not committed: they are third-party content; `run.py` regenerates them.
 
 ## Caveats
+- Claude Code WebFetch is built to answer questions about a page, not return it: asked for the page verbatim, it
+  replied with summaries ("I can't reproduce the full page verbatim"), did not render JS, and got 403 on G2/Medium.
+  WebFetch also truncates long pages before the model sees them ("[Content truncated due to length...]").
+  Same result on 2.1.337 (1/53, `results/claude_webfetch_2.1.337.json`) and 2.1.353 (0/53).
 - One run per tool/page; timings are single samples from one network.
 - Canaries were picked from the Firefox text (plus Firecrawl/Keenable for G2, where Firefox was blocked).
 - G2 hides review bodies from all anonymous clients; G2 canaries are review titles.

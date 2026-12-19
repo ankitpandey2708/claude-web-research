@@ -990,5 +990,129 @@
       "seconds": 0.41,
       "error": null
     }
+  },
+  "claude_webfetch": {
+    "wiki_long": {
+      "found": 0,
+      "total": 7,
+      "by_pos": {
+        "top": "0/2",
+        "mid": "0/2",
+        "bottom": "0/2",
+        "tail": "0/1"
+      },
+      "chars": 2735,
+      "seconds": 20.02,
+      "error": null
+    },
+    "docs_long": {
+      "found": 0,
+      "total": 7,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/3",
+        "tail": "0/1"
+      },
+      "chars": 3495,
+      "seconds": 22.07,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/1",
+        "bottom": "0/3"
+      },
+      "chars": 1326,
+      "seconds": 13.04,
+      "error": null
+    },
+    "js_render": {
+      "found": 0,
+      "total": 3,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/1",
+        "bottom": "0/1"
+      },
+      "chars": 260,
+      "seconds": 9.17,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/1",
+        "bottom": "0/3"
+      },
+      "chars": 3850,
+      "seconds": 21.07,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 387,
+      "seconds": 9.28,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 0,
+      "total": 4,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/1",
+        "bottom": "0/2"
+      },
+      "chars": 1566,
+      "seconds": 16.2,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 215,
+      "seconds": 5.3,
+      "error": null
+    },
+    "medium": {
+      "found": 0,
+      "total": 4,
+      "by_pos": {
+        "top": "0/2",
+        "mid": "0/1",
+        "bottom": "0/1"
+      },
+      "chars": 215,
+      "seconds": 6.0,
+      "error": null
+    },
+    "sahaj_blog": {
+      "found": 0,
+      "total": 8,
+      "by_pos": {
+        "top": "0/2",
+        "mid": "0/3",
+        "bottom": "0/3"
+      },
+      "chars": 2329,
+      "seconds": 19.66,
+      "error": null
+    }
   }
 }
