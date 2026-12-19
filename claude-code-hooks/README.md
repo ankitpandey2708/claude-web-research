@@ -1,9 +1,75 @@
-# Claude Code hooks: search with Keenable, read pages in full
+# The best web-research setup for Claude Code
 
-Hooks that make Claude Code search with Keenable and read web pages with headless Firefox first,
-falling back to Exa, then Keenable, then WebFetch. The order comes from the two benchmarks in this repo.
+Claude Code's built-in web tools return less than the page. `WebFetch` gives Claude a model-written summary,
+not the page itself, and `WebSearch` missed more of the expected pages than Keenable search in our test.
+Claude then answers from snippets and summaries, and you can't tell what it actually read.
 
-## What it enforces
+This setup fixes that with a few hooks and two MCP servers. Install it once, and every Claude Code session:
+
+- **searches with Keenable**, which found the expected page more often than WebSearch, and faster
+- **reads whole pages** with headless Firefox, falling back to Exa, then Keenable, then WebFetch
+- **can't answer from snippets alone**: if Claude searched but didn't read the sources, it is sent back once to
+  read them, or to say why snippets are enough
+
+Each choice comes from a benchmark in this repo. Nothing here needs you to change how you prompt.
+
+## Why these tools
+
+**Reading pages** ([benchmark](../README.md), 10 pages, score = known phrases found in the output, out of 53):
+
+| tool | score | what went wrong |
+|---|---|---|
+| headless Firefox | 48 | G2 returned an empty page |
+| Exa | 48 | an infinite-scroll page (1 of 5 phrases) |
+| Keenable (full) | 47 | an infinite-scroll page, one Wikipedia phrase |
+| Claude Code `WebFetch` | 0 | returns a summary, so none of the exact phrases came through |
+
+Firefox and Exa fail on different pages, so Firefox first and Exa second covers both. Exa is also the fastest
+(0.7 s per page against Firefox's 4.0 s), but Firefox is the one that handles scrolling pages.
+
+**Searching** ([benchmark](../search/README.md), 21 queries with a known right page):
+
+| tool | right page in results | at #1 | median time |
+|---|---|---|---|
+| Keenable | 18/21 | 12/21 | 1.4 s |
+| WebSearch (extended) | 16/21 | 8/21 | 4.5 s |
+| WebSearch (standard) | 13/21 | 8/21 | 4.5 s |
+
+## What it looks like in use
+
+Seen in real Claude Code sessions with these hooks:
+
+- Claude asked Firefox for 2,500–6,000 characters of a page; the hook raised the limit and Claude got the whole
+  page (5,188–20,762 characters).
+- Firefox returned an empty G2 page; Claude moved to Exa and got 27,408 characters.
+- A Reddit login wall (491 characters) was not counted as a page read.
+- Claude ran 3 searches and answered from snippets; the end check sent it back. The user had asked for
+  snippets only, so Claude said so and finished. The end check sends Claude back at most once per reply.
+- In 5 research questions without that instruction, Claude read one page per search on its own every time.
+
+Each hook call takes about 150 ms on Windows 11, most of it Python startup.
+
+## Install
+
+You need Python 3 with `requests`, Node.js, Firefox, and an [Exa](https://exa.ai) API key.
+
+1. Add the two MCP servers:
+   ```
+   claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp --header "<your Keenable API key header>"
+   claude mcp add --scope user firefox-devtools -- npx @mozilla/firefox-devtools-mcp-moz@0.10.7 --headless
+   ```
+   Keenable's own instructions say calls without a key are rate-limited per IP address; drop `--header` to try
+   it keyless. For Firefox you can instead merge `mcp.snippet.json` into `mcpServers` in `~/.claude.json`.
+2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
+3. Create `~/.claude/hooks/.env` containing `EXA_API_KEY=...`.
+4. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, and replace
+   `C:/Users/<you>` with your home folder.
+5. Start a new Claude Code session. `/hooks` shows the hooks and can turn them off.
+
+Tested on Windows 11 with Claude Code 2.1.353, Python 3.14 and Firefox 162. It hasn't been tried on macOS or
+Linux: the paths in step 4 must match your system, and `python` in the snippet may need to be `python3`.
+
+## What each hook does
 
 | when | rule |
 |---|---|
@@ -17,7 +83,8 @@ falling back to Exa, then Keenable, then WebFetch. The order comes from the two 
 Page reading order: Firefox → Exa (`python web_read_guard.py exa <url>`, via Bash) → Keenable → WebFetch.
 
 "Keenable not connected" is read from the session transcript's `deferred_tools_delta` entries (tools added or
-removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed.
+removed, failed MCP servers). If the transcript can't be read, WebSearch is allowed, so a broken setup never
+leaves Claude without search.
 
 State (which tool tried which URL, and this turn's searches and pages keyed by `prompt_id`) is kept per session in
 `~/.claude/hooks/state/`, deleted after 7 days. The end check takes the larger count from that state and from the
@@ -43,33 +110,25 @@ Constants at the top of `web_read_guard.py`:
 - The transcript check for WebSearch caches its result and offset, and reads only what was appended since.
 - Measured on Windows 11: Python startup is about 120 ms of each hook call; the script adds about 25 ms.
 
-## Not enforced
+## Limits
 
 - The end check counts pages, not whether they cover the answer: one page per search (up to 3) can still miss a
   source. Reading the same page twice counts once. A `type: "prompt"` Stop hook could judge coverage with a
-  model, at the cost of a model call on every reply; not used here. One-search answers are not checked. A clear prompt still helps, e.g. "read each source page in full,
-  don't answer from search snippets, cite the link for every number".
+  model, at the cost of a model call on every reply; not used here. One-search answers are not checked. A clear
+  prompt still helps, e.g. "read each source page in full, don't answer from search snippets, cite the link for
+  every number".
 - Page reads counted by the end check: Firefox `get_page_text`/`evaluate_script`, the Exa command, Keenable fetch,
   WebFetch, the web-fetch agent, and Bash/PowerShell commands that run curl/wget/Invoke-WebRequest.
 - A blank or blocked page in Firefox is not blocked: Claude has to notice it and move to Exa (it did, live, on G2).
   It doesn't count as a page read for the end check (under `MIN_PAGE_CHARS`), so ignoring it doesn't help Claude pass.
+- A real page shorter than 500 characters doesn't count either; the cost is one unneeded send-back.
 - A failed Keenable search is detected by an error result or "too many requests" / "rate limit" in the text.
+- The benchmarks are one run each, on pages and queries chosen by Claude; see their Method sections.
 
 ## Files
 
-| file | goes to |
+| file | what it is |
 |---|---|
-| `web_read_guard.py` | `~/.claude/hooks/`. With no arguments it is the hook (every event). `exa <url>...` fetches pages via Exa `/contents`; pages over 20,000 chars are saved to a temp file |
-| `settings.snippet.json` | merge `hooks` and `permissions.allow` into `~/.claude/settings.json` |
-| `mcp.snippet.json` | merge into `mcpServers` in `~/.claude.json` (headless Firefox, pinned 0.10.7) |
-
-## Install
-
-1. Copy `web_read_guard.py` to `~/.claude/hooks/`.
-2. Create `~/.claude/hooks/.env` with `EXA_API_KEY=...`.
-3. Merge `settings.snippet.json` into `~/.claude/settings.json`; replace `C:/Users/<you>` with your home folder.
-4. Merge `mcp.snippet.json` into `~/.claude.json`.
-5. Requires Python with `requests`, Node.js (for npx), Firefox, and the Keenable MCP server.
-6. Start a new Claude Code session. `/hooks` shows or disables them.
-
-Tested on Windows 11 with Claude Code 2.1.353, Python 3.14, Firefox 162.
+| `web_read_guard.py` | every hook in one script. With no arguments it is the hook (all events). `exa <url>...` fetches pages via Exa `/contents`; pages over 20,000 chars are saved to a temp file |
+| `settings.snippet.json` | the `hooks` and `permissions.allow` to merge into `~/.claude/settings.json` |
+| `mcp.snippet.json` | headless Firefox MCP server (pinned 0.10.7), to merge into `mcpServers` in `~/.claude.json` |
