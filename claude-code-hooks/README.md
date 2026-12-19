@@ -51,15 +51,19 @@ Each hook call takes about 150 ms on Windows 11, most of it Python startup.
 
 ## Install
 
-You need Python 3 with `requests`, Node.js, Firefox, and an [Exa](https://exa.ai) API key.
+You need Python 3 with `requests`, Node.js, Firefox, and an [Exa](https://exa.ai) API key. A Keenable key is optional.
 
 1. Add the two MCP servers:
    ```
-   claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp --header "<your Keenable API key header>"
+   claude mcp add --scope user --transport http keenable https://api.keenable.ai/mcp
    claude mcp add --scope user firefox-devtools -- npx @mozilla/firefox-devtools-mcp-moz@0.10.7 --headless
    ```
-   Keenable's own instructions say calls without a key are rate-limited per IP address; drop `--header` to try
-   it keyless. For Firefox you can instead merge `mcp.snippet.json` into `mcpServers` in `~/.claude.json`.
+   Keenable works without a key (tested 2026-12-19): search and page fetch both answered in under 1 s.
+   Keyless calls share a limit of 10 per second per IP address; past it Keenable answers "Too many requests",
+   which the hook treats as a failed search, so WebSearch takes over for 10 minutes. A free key from
+   [app.keenable.ai](https://app.keenable.ai/signup) includes 100,000 requests a month with your own limit; to use
+   one, add `--header "X-API-Key: <your key>"` to the Keenable command.
+   For Firefox you can instead merge `mcp.snippet.json` into `mcpServers` in `~/.claude.json`.
 2. Copy `web_read_guard.py` to `~/.claude/hooks/`.
 3. Create `~/.claude/hooks/.env` containing `EXA_API_KEY=...`.
 4. Merge `hooks` and `permissions.allow` from `settings.snippet.json` into `~/.claude/settings.json`, and replace
