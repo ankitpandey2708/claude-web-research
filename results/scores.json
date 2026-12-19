@@ -1,0 +1,674 @@
+{
+  "jina": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 186237,
+      "seconds": 1.35,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 323410,
+      "seconds": 1.8,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 95595,
+      "seconds": 1.53,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 2806,
+      "seconds": 0.77,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 69368,
+      "seconds": 2.35,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 1,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 2863,
+      "seconds": 2.03,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 55474,
+      "seconds": 2.23,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 191,
+      "seconds": 15.74,
+      "error": null
+    },
+    "medium": {
+      "found": 0,
+      "total": 4,
+      "by_pos": {
+        "top": "0/2",
+        "mid": "0/1",
+        "bottom": "0/1"
+      },
+      "chars": 248,
+      "seconds": 0.74,
+      "error": null
+    }
+  },
+  "firecrawl": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 482766,
+      "seconds": 4.1,
+      "error": null
+    },
+    "docs_long": {
+      "found": 6,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "0/1"
+      },
+      "chars": 276324,
+      "seconds": 4.04,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 81631,
+      "seconds": 5.13,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1505,
+      "seconds": 1.12,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 45224,
+      "seconds": 3.23,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 1,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 1505,
+      "seconds": 2.08,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 43225,
+      "seconds": 2.87,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 38128,
+      "seconds": 6.46,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 15887,
+      "seconds": 5.76,
+      "error": null
+    }
+  },
+  "crawl4ai": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 716377,
+      "seconds": 9.91,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 328977,
+      "seconds": 8.04,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 100621,
+      "seconds": 7.93,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1666,
+      "seconds": 4.36,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 69332,
+      "seconds": 7.75,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 3,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "0/2"
+      },
+      "chars": 8833,
+      "seconds": 8.73,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 58568,
+      "seconds": 8.38,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 0,
+      "seconds": 1.78,
+      "error": "RuntimeError: Blocked by anti-bot protection: DataDome captcha"
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 24865,
+      "seconds": 8.26,
+      "error": null
+    }
+  },
+  "keenable": {
+    "wiki_long": {
+      "found": 2,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "0/2",
+        "bottom": "0/2",
+        "tail": "0/1"
+      },
+      "chars": 20465,
+      "seconds": 2.52,
+      "error": null
+    },
+    "docs_long": {
+      "found": 1,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/2",
+        "bottom": "0/3",
+        "tail": "0/1"
+      },
+      "chars": 20426,
+      "seconds": 1.82,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 1,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/1",
+        "bottom": "0/3"
+      },
+      "chars": 20586,
+      "seconds": 2.37,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1252,
+      "seconds": 1.72,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 2,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/1",
+        "bottom": "1/3"
+      },
+      "chars": 20440,
+      "seconds": 1.68,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 1,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 1255,
+      "seconds": 4.62,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 2,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "0/2"
+      },
+      "chars": 20468,
+      "seconds": 1.9,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 4,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 9082,
+      "seconds": 3.23,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 14564,
+      "seconds": 1.65,
+      "error": null
+    }
+  },
+  "keenable_full": {
+    "wiki_long": {
+      "found": 6,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "0/1"
+      },
+      "chars": 117033,
+      "seconds": 1.88,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 227398,
+      "seconds": 2.1,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 78792,
+      "seconds": 1.97,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1249,
+      "seconds": 1.52,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 65641,
+      "seconds": 1.69,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 1,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 1257,
+      "seconds": 1.47,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 29825,
+      "seconds": 1.62,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 4,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 9080,
+      "seconds": 3.64,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 14568,
+      "seconds": 1.95,
+      "error": null
+    }
+  },
+  "firefox": {
+    "wiki_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "2/2",
+        "bottom": "2/2",
+        "tail": "1/1"
+      },
+      "chars": 186071,
+      "seconds": 4.6,
+      "error": null
+    },
+    "docs_long": {
+      "found": 7,
+      "total": 7,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "3/3",
+        "tail": "1/1"
+      },
+      "chars": 197845,
+      "seconds": 2.1,
+      "error": null
+    },
+    "gh_readme": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 37551,
+      "seconds": 2.51,
+      "error": null
+    },
+    "js_render": {
+      "found": 3,
+      "total": 3,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 1499,
+      "seconds": 3.52,
+      "error": null
+    },
+    "spa_docs": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "3/3"
+      },
+      "chars": 38588,
+      "seconds": 2.13,
+      "error": null
+    },
+    "inf_scroll": {
+      "found": 5,
+      "total": 5,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "2/2",
+        "bottom": "2/2"
+      },
+      "chars": 16816,
+      "seconds": 8.61,
+      "error": null
+    },
+    "hn_thread": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "1/1",
+        "mid": "1/1",
+        "bottom": "2/2"
+      },
+      "chars": 29027,
+      "seconds": 3.15,
+      "error": null
+    },
+    "g2_reviews": {
+      "found": 0,
+      "total": 5,
+      "by_pos": {
+        "top": "0/1",
+        "mid": "0/2",
+        "bottom": "0/2"
+      },
+      "chars": 0,
+      "seconds": 2.24,
+      "error": null
+    },
+    "medium": {
+      "found": 4,
+      "total": 4,
+      "by_pos": {
+        "top": "2/2",
+        "mid": "1/1",
+        "bottom": "1/1"
+      },
+      "chars": 14560,
+      "seconds": 3.48,
+      "error": null
+    }
+  }
+}

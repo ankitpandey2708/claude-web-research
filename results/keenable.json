@@ -1,0 +1,56 @@
+[
+  {
+    "page": "wiki_long",
+    "seconds": 2.52,
+    "chars": 20465,
+    "error": null
+  },
+  {
+    "page": "docs_long",
+    "seconds": 1.82,
+    "chars": 20426,
+    "error": null
+  },
+  {
+    "page": "gh_readme",
+    "seconds": 2.37,
+    "chars": 20586,
+    "error": null
+  },
+  {
+    "page": "js_render",
+    "seconds": 1.72,
+    "chars": 1252,
+    "error": null
+  },
+  {
+    "page": "spa_docs",
+    "seconds": 1.68,
+    "chars": 20440,
+    "error": null
+  },
+  {
+    "page": "inf_scroll",
+    "seconds": 4.62,
+    "chars": 1255,
+    "error": null
+  },
+  {
+    "page": "hn_thread",
+    "seconds": 1.9,
+    "chars": 20468,
+    "error": null
+  },
+  {
+    "page": "g2_reviews",
+    "seconds": 3.23,
+    "chars": 9082,
+    "error": null
+  },
+  {
+    "page": "medium",
+    "seconds": 1.65,
+    "chars": 14564,
+    "error": null
+  }
+]

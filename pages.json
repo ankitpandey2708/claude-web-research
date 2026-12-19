@@ -1,0 +1,11 @@
+[
+  {"id": "wiki_long",   "category": "long page",       "url": "https://en.wikipedia.org/wiki/History_of_the_United_States"},
+  {"id": "docs_long",   "category": "long page",       "url": "https://docs.python.org/3/library/stdtypes.html"},
+  {"id": "gh_readme",   "category": "long page",       "url": "https://github.com/sindresorhus/awesome"},
+  {"id": "js_render",   "category": "JS-rendered",     "url": "https://quotes.toscrape.com/js/"},
+  {"id": "spa_docs",    "category": "JS-rendered",     "url": "https://react.dev/reference/react/useEffect"},
+  {"id": "inf_scroll",  "category": "infinite scroll", "url": "https://quotes.toscrape.com/scroll"},
+  {"id": "hn_thread",   "category": "long thread",     "url": "https://news.ycombinator.com/item?id=8863"},
+  {"id": "g2_reviews",  "category": "bot-protected",   "url": "https://www.g2.com/products/slack/reviews"},
+  {"id": "medium",      "category": "bot-protected",   "url": "https://karpathy.medium.com/software-2-0-a64152b37c35"}
+]

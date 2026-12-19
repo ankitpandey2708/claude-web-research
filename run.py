@@ -1,0 +1,177 @@
+"""Crawl benchmark harness.
+
+Usage:  .venv/Scripts/python run.py [--tools a,b] [--pages x,y]
+Tools:  jina, firecrawl, crawl4ai, keenable, keenable_full, firefox
+Writes: outputs/<tool>/<page>.md  and  results/<tool>.json
+Secrets: FIRECRAWL_API_KEY from .env; keenable key read from ~/.claude.json at runtime (never printed).
+"""
+import argparse, asyncio, json, os, time, traceback
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).parent
+load_dotenv(ROOT / ".env")
+PAGES = json.loads((ROOT / "pages.json").read_text(encoding="utf-8"))
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+TIMEOUT = 180
+
+# Scroll until the page stops growing (max ~40 rounds) so lazy content loads.
+SCROLL_JS = """async () => {
+  let last = -1;
+  for (let i = 0; i < 40; i++) {
+    window.scrollTo(0, document.body.scrollHeight);
+    await new Promise(r => setTimeout(r, 800));
+    const h = document.body.scrollHeight;
+    if (h === last) break;
+    last = h;
+  }
+  window.scrollTo(0, 0);
+  return last;
+}"""
+
+
+# ---------------------------------------------------------------- tools
+def jina(url):
+    r = requests.get("https://r.jina.ai/" + url, timeout=TIMEOUT,
+                     headers={"X-Return-Format": "markdown"})
+    r.raise_for_status()
+    return r.text
+
+
+def firecrawl(url):
+    from firecrawl import Firecrawl
+    fc = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
+    doc = fc.scrape(url, formats=["markdown"])  # defaults: onlyMainContent=True
+    return doc.markdown or ""
+
+
+async def crawl4ai(url):
+    from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
+    # Use the installed Google Chrome, not a Playwright-downloaded Chromium.
+    bcfg = BrowserConfig(browser_type="chromium", channel="chrome",
+                         chrome_channel="chrome", headless=True, verbose=False)
+    rcfg = CrawlerRunConfig(cache_mode=CacheMode.BYPASS, scan_full_page=True,
+                            scroll_delay=0.5, page_timeout=TIMEOUT * 1000, verbose=False)
+    async with AsyncWebCrawler(config=bcfg) as c:
+        res = await c.arun(url, config=rcfg)
+    if not res.success:
+        raise RuntimeError(res.error_message)
+    md = res.markdown
+    return getattr(md, "raw_markdown", None) or str(md)
+
+
+def _keenable_key():
+    cfg = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))
+    return cfg["mcpServers"]["keenable"]["headers"]["X-API-Key"]
+
+
+async def _keenable(url, full):
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client, create_mcp_http_client
+    import httpx2
+    args = {"urls": [url]}
+    if full:
+        args["max_chars"] = 2_000_000
+    http = create_mcp_http_client(headers={"X-API-Key": _keenable_key()},
+                                  timeout=httpx2.Timeout(TIMEOUT))
+    async with http, streamable_http_client("https://api.keenable.ai/mcp", http_client=http,
+                                            max_sse_event_size=64 * 1024 * 1024) as (r, w):
+        async with ClientSession(r, w) as s:
+            await s.initialize()
+            out = await s.call_tool("fetch_page_content", args)
+    text = "\n".join(c.text for c in out.content if getattr(c, "text", None))
+    if out.is_error:
+        raise RuntimeError(text[:500])
+    return text
+
+
+async def keenable(url):      return await _keenable(url, False)
+async def keenable_full(url): return await _keenable(url, True)
+
+
+class Firefox:
+    """Drives the real firefox-devtools MCP server over stdio."""
+    async def __aenter__(self):
+        from contextlib import AsyncExitStack
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+        self.stack = AsyncExitStack()
+        p = StdioServerParameters(command="npx.cmd", args=["@mozilla/firefox-devtools-mcp-moz"], cwd=str(ROOT))
+        r, w = await self.stack.enter_async_context(stdio_client(p))
+        self.s = await self.stack.enter_async_context(ClientSession(r, w))
+        await self.s.initialize()
+        return self
+
+    async def __aexit__(self, *a):
+        try:
+            await self.s.call_tool("close_firefox_session", {})
+        except Exception:
+            pass
+        await self.stack.aclose()
+
+    async def call(self, name, args):
+        out = await self.s.call_tool(name, args)
+        text = "\n".join(c.text for c in out.content if getattr(c, "text", None))
+        if out.is_error:
+            raise RuntimeError(f"{name}: {text[:300]}")
+        return text
+
+    async def fetch(self, url, dest):
+        await self.call("navigate_page", {"url": url, "wait": "complete"})
+        await self.call("evaluate_script", {"function": SCROLL_JS, "timeout": 60000})
+        await self.call("get_page_text", {"saveTo": dest.relative_to(ROOT).as_posix()})
+        return dest.read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- runner
+SYNC = {"jina": jina, "firecrawl": firecrawl}
+ASYNC = {"crawl4ai": crawl4ai, "keenable": keenable, "keenable_full": keenable_full}
+ALL = ["jina", "firecrawl", "crawl4ai", "keenable", "keenable_full", "firefox"]
+
+
+async def run_tool(tool, pages):
+    outdir = ROOT / "outputs" / tool
+    outdir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    ff = await Firefox().__aenter__() if tool == "firefox" else None
+    try:
+        for p in pages:
+            dest = outdir / f"{p['id']}.md"
+            t0 = time.perf_counter()
+            err, text = None, ""
+            try:
+                if ff:
+                    text = await asyncio.wait_for(ff.fetch(p["url"], dest), TIMEOUT)
+                elif tool in SYNC:
+                    text = await asyncio.to_thread(SYNC[tool], p["url"])
+                else:
+                    text = await asyncio.wait_for(ASYNC[tool](p["url"]), TIMEOUT)
+            except Exception as e:
+                err = f"{type(e).__name__}: {e}"[:500]
+                traceback.print_exc()
+            dt = round(time.perf_counter() - t0, 2)
+            dest.write_text(text, encoding="utf-8")
+            rows.append({"page": p["id"], "seconds": dt, "chars": len(text), "error": err})
+            print(f"{tool:14} {p['id']:12} {dt:7.2f}s {len(text):9,d} chars {'ERR ' + err[:80] if err else ''}", flush=True)
+    finally:
+        if ff:
+            await ff.__aexit__(None, None, None)
+    res = ROOT / "results"
+    res.mkdir(exist_ok=True)
+    (res / f"{tool}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+
+
+async def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tools", default=",".join(ALL))
+    ap.add_argument("--pages", default="")
+    a = ap.parse_args()
+    pages = [p for p in PAGES if not a.pages or p["id"] in a.pages.split(",")]
+    for t in a.tools.split(","):
+        await run_tool(t, pages)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

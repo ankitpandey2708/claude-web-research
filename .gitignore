@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+
+# local environment
+.venv/
+__pycache__/
+*.pyc
+
+# raw scraped page copies (third-party content; regenerate with run.py)
+outputs/
+results/run.log

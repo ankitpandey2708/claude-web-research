@@ -1,0 +1,56 @@
+[
+  {
+    "page": "wiki_long",
+    "seconds": 9.91,
+    "chars": 716377,
+    "error": null
+  },
+  {
+    "page": "docs_long",
+    "seconds": 8.04,
+    "chars": 328977,
+    "error": null
+  },
+  {
+    "page": "gh_readme",
+    "seconds": 7.93,
+    "chars": 100621,
+    "error": null
+  },
+  {
+    "page": "js_render",
+    "seconds": 4.36,
+    "chars": 1666,
+    "error": null
+  },
+  {
+    "page": "spa_docs",
+    "seconds": 7.75,
+    "chars": 69332,
+    "error": null
+  },
+  {
+    "page": "inf_scroll",
+    "seconds": 8.73,
+    "chars": 8833,
+    "error": null
+  },
+  {
+    "page": "hn_thread",
+    "seconds": 8.38,
+    "chars": 58568,
+    "error": null
+  },
+  {
+    "page": "g2_reviews",
+    "seconds": 1.78,
+    "chars": 0,
+    "error": "RuntimeError: Blocked by anti-bot protection: DataDome captcha"
+  },
+  {
+    "page": "medium",
+    "seconds": 8.26,
+    "chars": 24865,
+    "error": null
+  }
+]
