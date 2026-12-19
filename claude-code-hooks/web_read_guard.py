@@ -1,4 +1,4 @@
-"""Claude Code hook: Keenable search, and an enforced order for reading web pages. Two read orders (WEB_READ_FIRST):
+"""Claude Code hook: Exa search (Keenable, then WebSearch, as fallbacks), and an enforced order for reading web pages. Two read orders (WEB_READ_FIRST):
   browser  (default) browser (Firefox, else Chrome) -> Exa -> Firecrawl -> Keenable -> WebFetch. Claude gets the
            page itself.
   webfetch WebFetch first; when WebFetch fails on a site, browser -> Exa -> Firecrawl -> Keenable, and the host is
@@ -11,6 +11,9 @@ Two modes:
   python web_read_guard.py exa <url>... fetch full page text via Exa /contents (EXA_API_KEY in ./.env),
                                         or without a key via Exa's hosted MCP server (web_fetch_exa, all chunks);
                                         pages over 20,000 chars are saved to a temp file whose path is printed
+  python web_read_guard.py search "<query>" [--num N] [--site example.com] [--after YYYY-MM-DD]
+                                        web search via Exa /search (EXA_API_KEY in ./.env; without a key Exa's hosted
+                                        MCP web_search_exa, rate limited). Exits 1 with "EXA SEARCH FAILED" on failure
   python web_read_guard.py firecrawl <url>... page markdown via Firecrawl /v2/scrape: keyless (free, daily per-IP
                                         cap), or FIRECRAWL_API_KEY in ./.env; same output as exa
 
@@ -28,9 +31,11 @@ One script for every event (configured in ~/.claude/settings.json):
                                                otherwise lift the 20,000-char cap, drop `prompt`
   PreToolUse WebFetch / web-fetch agent     -> on a learned host, deny until the learned tool and the steps
                                                after it were tried; elsewhere allow (WebFetch is the first step)
-  PostToolUse/Failure keenable search       -> record a failed search (error / rate limit)
-  PreToolUse WebSearch                      -> deny unless a Keenable search failed in the last 10 min,
-                                               or Keenable is not connected in this session (fail open)
+  PostToolUse/Failure Bash "... search"     -> record a failed Exa search (exit 1 / "EXA SEARCH FAILED")
+  PostToolUse/Failure keenable search       -> record a failed Keenable search (error / rate limit)
+  PreToolUse keenable search_web_pages      -> deny unless an Exa search failed in the last 10 min
+  PreToolUse WebSearch                      -> deny unless a Keenable search failed in the last 10 min, or Keenable
+                                               is not connected (or can't tell) and an Exa search failed
   PostToolUse/Failure searches and reads    -> count this turn's searches and distinct pages (state, per prompt_id)
   Stop                                      -> if this turn made MIN_SEARCHES+ searches but read fewer than one
                                                different page per search (up to MAX_PAGES), send Claude back once
@@ -45,13 +50,15 @@ STATE = os.path.join(HOOKS, "state")
 PY = "python" if sys.platform == "win32" else "python3"  # must match the `if` filters in settings.json
 EXA = '%s "%s" exa' % (PY, SELF)
 FIRECRAWL = '%s "%s" firecrawl' % (PY, SELF)
+SEARCH = '%s "%s" search' % (PY, SELF)
+SEARCH_RE = re.compile(r"web_read_guard\.py\"?\s+search\s")  # Claude running the Exa search
 SCRIPT_RE = re.compile(r"web_read_guard\.py\"?\s+(exa|firecrawl)\s")  # Claude running a read step of this script
 INLINE_MAX = 20000
 FULL = 5_000_000
 URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]{}`]+")
 KEENABLE = "mcp__keenable__fetch_page_content"
 KSEARCH = "mcp__keenable__search_web_pages"
-SEARCH_FALLBACK_SECS = 600   # WebSearch allowed this long after a Keenable search fails
+SEARCH_FALLBACK_SECS = 600   # the next search tool is allowed this long after one fails (Exa -> Keenable -> WebSearch)
 MIN_SEARCHES = 2             # end check applies to turns with at least this many searches
 MAX_PAGES = 3                # ...and requires one different page read per search, up to this many
 MIN_PAGE_CHARS = 500         # a read that returned less text than this (blank/blocked page) doesn't count
@@ -96,7 +103,7 @@ READ_STEPS = {
 4. Only if Firecrawl also failed: Keenable {KEENABLE}, one URL per call.
 5. Only if Keenable also failed: WebFetch (it returns a summary, not the full page).
 A hook enforces this: Keenable page fetches are blocked until the browser, Exa and Firecrawl tried the URL, and WebFetch
-and the web-fetch agent are blocked until Keenable tried it. Keenable search (search_web_pages) is not affected.
+and the web-fetch agent are blocked until Keenable tried it. Searching is not affected by these reading rules.
 """,
     "webfetch": f"""To read a web page (e.g. URLs found with WebSearch or Keenable search during research):
 1. WebFetch, with a specific question as its prompt. It returns a small model's answer about the page, not
@@ -117,13 +124,17 @@ and the web-fetch agent are blocked until Keenable tried it. Keenable search (se
 A hook enforces this: the browser, Exa and Firecrawl are blocked for a URL until WebFetch tried it, and Keenable
 page fetches until the browser, Exa and Firecrawl did. It remembers sites where WebFetch didn't work (it saw you move on to
 another tool for the same URL) and there sends you straight to the tool used instead. Local and private
-addresses are not affected, nor is Keenable search (search_web_pages).
+addresses are not affected, nor is searching.
 """,
 }
 
 POLICY = f"""Web search and page reading policy (set by the user via hooks):
-To search the web, use Keenable ({KSEARCH}). WebSearch is blocked by a hook unless a Keenable search
-just failed (error or rate limit), when it is allowed for 10 minutes, or Keenable is not connected.
+To search the web, use Exa via Bash: {SEARCH} "<query>"
+  options: --num N (default 10), --site example.com, --after YYYY-MM-DD (published after). No double quotes
+  inside the query. It prints titles, URLs, dates and highlights.
+Only if it fails (EXA SEARCH FAILED: error or rate limit): Keenable ({KSEARCH}); only if that fails too: WebSearch.
+A hook enforces this: Keenable search is blocked unless an Exa search failed in the last 10 minutes, and WebSearch
+unless a Keenable search failed in the last 10 minutes (or Keenable is not connected and Exa failed).
 {READ_STEPS[FIRST]}Read pages completely: if a tool result was saved to a file because it was large, Read the whole file
 (every chunk, using offset/limit), do not grep or sample it.
 If you search {MIN_SEARCHES} or more times in a turn, read at least one different source page per search (up to {MAX_PAGES})
@@ -418,7 +429,8 @@ def turn_tool_uses(transcript_path):
 
 
 def is_search(u):
-    return u.get("name") in (KSEARCH, "WebSearch")
+    return u.get("name") in (KSEARCH, "WebSearch") or (
+        u.get("name") in ("Bash", "PowerShell") and bool(SEARCH_RE.search((u.get("input") or {}).get("command", ""))))
 
 
 def result_chars(res):
@@ -494,7 +506,7 @@ def note_turn(sid, d, tool, ti):
         return
     s = load(sid)
     t = turn_state(s, pid)
-    if tool in (KSEARCH, "WebSearch"):
+    if is_search({"name": tool, "input": ti}):
         t["searches"] += 1
     elif tool in OPEN_TOOLS and ti.get("url"):
         s["ff_page"] = norm(ti["url"])
@@ -553,6 +565,12 @@ def main():
         if kind and urls:
             record(sid, kind, urls)
             learn(sid, kind, urls)
+        elif tool in ("Bash", "PowerShell") and SEARCH_RE.search(ti.get("command") or ""):
+            resp = json.dumps(d.get("tool_response") or d.get("error") or "")
+            if ev == "PostToolUseFailure" or "EXA SEARCH FAILED" in resp:
+                s = load(sid)
+                s["esearch_failed_at"] = time.time()
+                save(sid, s)
         elif tool == KSEARCH:
             resp = json.dumps(d.get("tool_response") or d.get("error") or "")[:3000].lower()
             failed = ev == "PostToolUseFailure" or any(w in resp for w in (
@@ -563,18 +581,28 @@ def main():
                 save(sid, s)
 
     elif ev == "PreToolUse":
+        if tool == KSEARCH:
+            s = load(sid)
+            if time.time() - s.get("esearch_failed_at", 0) > SEARCH_FALLBACK_SECS:
+                out("deny", "Blocked by the user's web-search hook: search with Exa first, via Bash: "
+                    f'{SEARCH} "<same query>" (options --num, --site, --after). Keenable search is allowed only '
+                    f"for {SEARCH_FALLBACK_SECS // 60} minutes after an Exa search fails.")
+            return
         if tool == "WebSearch":
             s = load(sid)
-            failed_at = s.get("ksearch_failed_at", 0)
+            now = time.time()
             connected = mcp_connected(d.get("transcript_path"), s, "kconn")
             save(sid, s)
-            if connected is not True:
-                return  # Keenable not connected (or can't tell): fail open, allow WebSearch
-            if time.time() - failed_at > SEARCH_FALLBACK_SECS:
-                out("deny", "Blocked by the user's web-search hook: search with Keenable first "
-                    f"({KSEARCH}, same query). WebSearch is allowed only for "
-                    f"{SEARCH_FALLBACK_SECS // 60} minutes after a Keenable search fails, or when Keenable "
-                    "is not connected.")
+            if now - s.get("ksearch_failed_at", 0) <= SEARCH_FALLBACK_SECS:
+                return  # Keenable failed: WebSearch is the next step
+            if connected is not True and now - s.get("esearch_failed_at", 0) <= SEARCH_FALLBACK_SECS:
+                return  # no Keenable (or can't tell) and Exa failed
+            nxt = (f"Keenable ({KSEARCH}, same query), because an Exa search just failed"
+                   if connected is True and now - s.get("esearch_failed_at", 0) <= SEARCH_FALLBACK_SECS
+                   else f'Exa first, via Bash: {SEARCH} "<same query>"')
+            out("deny", f"Blocked by the user's web-search hook: search with {nxt}. WebSearch is allowed only "
+                f"for {SEARCH_FALLBACK_SECS // 60} minutes after a Keenable search fails (or, without Keenable, "
+                "after an Exa search fails).")
             return
         if tool in OPEN_TOOLS and ti.get("url"):
             why = webfetch_first(sid, [ti["url"]], "the browser")
@@ -702,6 +730,55 @@ def exa(urls):
         print("EXA returned no results")
 
 
+def exa_search(argv):
+    """Web search via Exa. Prints numbered results; on failure prints EXA SEARCH FAILED and exits 1."""
+    import argparse, requests
+    ap = argparse.ArgumentParser(prog="web_read_guard.py search")
+    ap.add_argument("query", nargs="+")
+    ap.add_argument("--num", type=int, default=10)
+    ap.add_argument("--site", action="append")
+    ap.add_argument("--after")
+    a = ap.parse_args(argv)
+    q, key = " ".join(a.query), exa_key()
+    try:
+        if key:
+            body = {"query": q, "numResults": a.num, "contents": {"highlights": True}}
+            if a.site:
+                body["includeDomains"] = a.site
+            if a.after:
+                body["startPublishedDate"] = a.after
+            r = requests.post("https://api.exa.ai/search", timeout=60, json=body,
+                              headers={"x-api-key": key, "Content-Type": "application/json"})
+            if r.status_code != 200:
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
+            res = r.json().get("results") or []
+            if not res:
+                print(f"No results for: {q}")
+            for n, x in enumerate(res, 1):
+                hl = re.sub(r"(?m)^#+\s*", "", "\n".join(h.strip() for h in x.get("highlights") or []))
+                print(f"## {n}. {x.get('title') or ''}\nURL: {x.get('url')}\n"
+                      + (f"Published: {x['publishedDate'][:10]}\n" if x.get("publishedDate") else "") + f"{hl}\n")
+        else:
+            if a.site:
+                q += " " + " ".join(f"site:{d}" for d in a.site)
+            r = requests.post(EXA_MCP, timeout=60,
+                              headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+                              json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+                                  "name": "web_search_exa", "arguments": {"query": q, "numResults": a.num}}})
+            if r.status_code != 200:
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
+            r.encoding = "utf-8"
+            data = [l[6:] for l in r.text.splitlines() if l.startswith("data: ")]
+            res = json.loads(data[-1] if data else r.text).get("result") or {}
+            text = "".join(c.get("text", "") for c in res.get("content", []))
+            if res.get("isError") or "rate limit" in text[:300].lower():
+                raise RuntimeError(text[:300])
+            print(text)
+    except Exception as e:
+        print(f"EXA SEARCH FAILED: {e}")
+        sys.exit(1)
+
+
 def firecrawl(urls):
     """Page markdown via Firecrawl /v2/scrape. Without FIRECRAWL_API_KEY it runs keyless: free, capped per IP per
     day (429 when used up). The Authorization header must be left out entirely to be keyless."""
@@ -725,10 +802,10 @@ def firecrawl(urls):
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        if sys.argv[1] not in ("exa", "firecrawl") or len(sys.argv) < 3:
+        if sys.argv[1] not in ("exa", "firecrawl", "search") or len(sys.argv) < 3:
             sys.exit(__doc__)
         sys.stdout.reconfigure(encoding="utf-8")
-        (exa if sys.argv[1] == "exa" else firecrawl)(sys.argv[2:])
+        {"exa": exa, "firecrawl": firecrawl, "search": exa_search}[sys.argv[1]](sys.argv[2:])
         sys.exit(0)
     try:
         main()

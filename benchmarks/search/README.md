@@ -70,6 +70,8 @@ Per query (`#n` = rank of the first expected URL, `F` = fact found, `f-` = fact 
 
 - **Exa found the most** (20/21, 18 at #1, every fact), keyless Exa nearly the same. Keenable was next (18/21,
   12 at #1). Exa and Keenable were run on the same day; Exa's runs were a few hours later.
+- A second run the same day (keenable, exa, exa_nokey; not stored here) gave the same results: Keenable's ranks
+  identical, Exa's one change chrome_mcp_repo #4 → #2, keyless Exa rate-limited once more (wiki_ushist).
 - Keyless Firecrawl search found 7/21. Its results are a general web search with short descriptions; it missed
   most known pages and fresh facts.
 - `toscrape` ("quotes to scrape javascript"): only Exa (#1) and Firecrawl (#6) found the site; the others

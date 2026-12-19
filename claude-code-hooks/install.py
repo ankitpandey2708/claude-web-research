@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 SCRIPT = "web_read_guard.py"
 PRE_MATCHER = "|".join([
     "WebFetch", "WebSearch", "mcp__firefox-devtools__get_page_text", "mcp__keenable__fetch_page_content",
+    "mcp__keenable__search_web_pages",
     "mcp__firefox-devtools__navigate_page", "mcp__firefox-devtools__new_page",
     "mcp__chrome-devtools__navigate_page", "mcp__chrome-devtools__new_page"])
 POST_MATCHER = "|".join([
@@ -48,7 +49,7 @@ def build(py, target):
     def h(**extra):
         return {"type": "command", "command": py, "args": [target], "timeout": 10, **extra}
     shells = ["Bash"] + (["PowerShell"] if sys.platform == "win32" else [])
-    # Claude running the script's read steps (exa, firecrawl): `{py} "{target}" <step> <url>`
+    # Claude running the script's search and read steps: `{py} "{target}" search|exa|firecrawl ...`
     exa = {sh: f'{sh}({py} "{target}" *)' for sh in shells}
     post = [{"matcher": POST_MATCHER, "hooks": [h()]}] + \
            [{"matcher": sh, "hooks": [h(**{"if": exa[sh]})]} for sh in shells]

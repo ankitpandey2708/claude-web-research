@@ -18,7 +18,7 @@ Where Claude Code's built-in web tools fall short, measured, and a hook setup th
   returned verbatim (outside pre-approved sites, quotes are capped at 125 characters).
 - **`WebSearch` finds the right page less often than Keenable or Exa.** Exa found the most in our run.
 
-So the [hooks](claude-code-hooks/README.md) route search to Keenable and read pages in one of two orders: browser
+So the [hooks](claude-code-hooks/README.md) route search to Exa (Keenable, then `WebSearch`, as fallbacks) and read pages in one of two orders: browser
 first (default: Claude reads the page itself, faster, costs more), or `WebFetch` first with a browser → Exa → Firecrawl →
 Keenable fallback and per-site memory (about half the cost, slower).
 
